@@ -335,6 +335,30 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                         },
                       ),
                       SizedBox(height: size * 0.03),
+                      Row(
+                        children: [
+                          Text(
+                            'Gender',
+                            style: AppTextStyles.caption(context, fontWeight: FontWeight.bold),
+                          ),
+                          ...controller.genderList.map((gender) {
+                            return Expanded(
+                              child: RadioListTile<String>(
+                                value: gender,
+                                groupValue: controller.selectedGender,
+                                activeColor: AppColors.primary,
+                                contentPadding: EdgeInsets.zero,
+                                title: Text(gender, style: AppTextStyles.caption(context)),
+                                onChanged: (val) {
+                                  controller.selectedGender = val;
+                                  controller.update();
+                                },
+                              ),
+                            );
+                          }),
+                        ],
+                      ),
+                      SizedBox(height: size * 0.03),
                       CustomTextField(
                         hint: "Clinic Name",
                         icon: Icons.location_on,
@@ -416,6 +440,7 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                         hint: "Google map Link",
                         icon: Icons.location_on,
                         controller: loginController.locationController,
+                        validator: (value) => null,
                         // fillColor: AppColors.white,
                         // borderColor: AppColors.grey,
                       ),
@@ -424,6 +449,7 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                         hint: "Website Link",
                         icon: Icons.web,
                         controller: loginController.websiteController,
+                        validator: (value) => null,
                         // fillColor: AppColors.white,
                         // borderColor: AppColors.grey,
                       ),
@@ -560,6 +586,55 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                                     controller: controller.otherDegreeController,
                                   ),
                                 ],
+                                SizedBox(height: size * 0.03),
+                              ],
+                            );
+                          },
+                        ),
+
+                      if (loginController.selectedUserType == 'Dental Clinic' ||
+                          loginController.selectedUserType == 'Dental Consultant')
+                        GetBuilder<LoginController>(
+                          builder: (controller) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Course', style: AppTextStyles.caption(context, fontWeight: FontWeight.bold)),
+                                Row(
+                                  children: controller.courseList.map((course) {
+                                    return Expanded(
+                                      child: RadioListTile<String>(
+                                        value: course,
+                                        groupValue: controller.selectedCourse,
+                                        activeColor: AppColors.primary,
+                                        contentPadding: EdgeInsets.zero,
+                                        title: Text(course, style: AppTextStyles.caption(context)),
+                                        onChanged: (val) {
+                                          controller.selectedCourse = val;
+                                          if (val != 'Others') {
+                                            controller.otherCourseController.clear();
+                                          }
+                                          controller.update();
+                                        },
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                                if (controller.selectedCourse == 'Others') ...[
+                                  SizedBox(height: size * 0.03),
+                                  CustomTextField(
+                                    hint: "Specify Course",
+                                    icon: Icons.edit,
+                                    controller: controller.otherCourseController,
+                                  ),
+                                ],
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint: "Dental Council Registration Number",
+                                  icon: Icons.badge_outlined,
+                                  controller: controller.registrationNumberController,
+                                  validator: (value) => null,
+                                ),
                                 SizedBox(height: size * 0.03),
                               ],
                             );
@@ -1120,15 +1195,22 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
                                     latitude: loginController.latitude.toString()??"",
                                     longitude: loginController.longitude.toString()??"",
                                     // specialisation: loginController.specialisationController.text,
-                                    details: (loginController.selectedUserType == 'Dental Consultant' ||
-                                            loginController.selectedUserType == 'Dental Lab')
-                                        ? {
-                                            "availableTiming": loginController.buildAvailableTimingPayload(),
-                                            "availableLocations": loginController.selectedAvailableLocations,
-                                            "degreeName": loginController.selectedDegree ?? "",
-                                            "otherDegree": loginController.otherDegreeController.text,
-                                          }
-                                        : null,
+                                    details: {
+                                      "gender": loginController.selectedGender ?? "",
+                                      if (loginController.selectedUserType == 'Dental Clinic' ||
+                                          loginController.selectedUserType == 'Dental Consultant') ...{
+                                        "course": loginController.selectedCourse ?? "",
+                                        "otherCourse": loginController.otherCourseController.text,
+                                        "registrationNumber": loginController.registrationNumberController.text,
+                                      },
+                                      if (loginController.selectedUserType == 'Dental Consultant' ||
+                                          loginController.selectedUserType == 'Dental Lab') ...{
+                                        "availableTiming": loginController.buildAvailableTimingPayload(),
+                                        "availableLocations": loginController.selectedAvailableLocations,
+                                        "degreeName": loginController.selectedDegree ?? "",
+                                        "otherDegree": loginController.otherDegreeController.text,
+                                      },
+                                    },
                                     context: context,
                                   );
                                 }

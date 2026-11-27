@@ -351,6 +351,31 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 },
               ),
               SizedBox(height: size * 0.03),
+              Row(
+                children: [
+                  Text(
+                    'Gender',
+                    style: AppTextStyles.caption(context, fontWeight: FontWeight.bold),
+                  ),
+                  ...loginController.genderList.map((gender) {
+                    return Expanded(
+                      child: RadioListTile<String>(
+                        value: gender,
+                        groupValue: loginController.selectedGender,
+                        activeColor: AppColors.primary,
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(gender, style: AppTextStyles.caption(context)),
+                        onChanged: (val) {
+                          setState(() {
+                            loginController.selectedGender = val;
+                          });
+                        },
+                      ),
+                    );
+                  }),
+                ],
+              ),
+              SizedBox(height: size * 0.03),
               CustomTextField(
                   hint: "Email",
                   icon: Icons.email,
@@ -832,6 +857,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     }).toList();
 
                     Map<String, dynamic> finalJson = {
+                      "gender": loginController.selectedGender ?? "",
                       "collegeDetails": {
                         "ugDegree": {
                           "name": loginController.ugCollege.text ?? "",

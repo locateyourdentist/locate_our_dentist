@@ -1370,6 +1370,14 @@ class SuperAdminProfileCard extends StatelessWidget {
                                   "Mobile Number: ${profile.mobileNumber}",
                                   style: AppTextStyles.caption(context),
                                 ),
+                              if ((planActive == true &&
+                                      profile.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                          true) ||
+                                  isAdminUser)
+                                Text(
+                                  "Email: ${profile.email}",
+                                  style: AppTextStyles.caption(context),
+                                ),
                             ],
                           ),
                         ],

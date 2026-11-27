@@ -67,11 +67,9 @@ class _ForgotChangePasswordState extends State<ForgotChangePassword> {
           child: Padding(
             padding: const EdgeInsets.all(15.0),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-
-
                 SizedBox(height: size * 0.06),
                 Text(
                   'new Password',
@@ -91,18 +89,18 @@ class _ForgotChangePasswordState extends State<ForgotChangePassword> {
                     if (value == null || value.isEmpty) {
                       return "Password cannot be empty";
                     }
-                    if (value.length < 6) {
-                      return "Password must be at least 6 characters";
+                    if (value.length < 4) {
+                      return "Password must be at least 4 characters";
                     }
-                    if (!RegExp(r'[a-z]').hasMatch(value)) {
-                      return "Password must contain at least one lowercase letter";
-                    }
-                    if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                      return "Password must contain at least one uppercase letter";
-                    }
-                    if (!RegExp(r'[0-9]').hasMatch(value)) {
-                      return "Password must contain at least one number";
-                    }
+                    // if (!RegExp(r'[a-z]').hasMatch(value)) {
+                    //   return "Password must contain at least one lowercase letter";
+                    // }
+                    // if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                    //   return "Password must contain at least one uppercase letter";
+                    // }
+                    // if (!RegExp(r'[0-9]').hasMatch(value)) {
+                    //   return "Password must contain at least one number";
+                    // }
                     if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
                       return "Password must contain at least one special character";
                     }
@@ -137,7 +135,7 @@ class _ForgotChangePasswordState extends State<ForgotChangePassword> {
                     width: size,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [AppColors.primary, AppColors.secondary],
+                        colors: [AppColors.primary, AppColors.primary],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),

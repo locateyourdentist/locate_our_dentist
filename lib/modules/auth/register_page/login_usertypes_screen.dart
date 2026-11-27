@@ -52,8 +52,8 @@ class _DentalProfessionalRegisterPageState
           key == "dentalLab" ||
           key == "dentalShop" ||
           key == "dentalMechanic" ||
-          key == "Job Seekers" ||
-          key == "Dental Consultant";
+          key == "Dental jobSeekers" ||
+          key == "Dental Professionals";
     }).toList();
   }
 
@@ -106,7 +106,7 @@ class _DentalProfessionalRegisterPageState
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      Api.userInfo.write('userType',key);
+      Api.userInfo.write('userType', value);
       // Store KEY
       await prefs.setString(professionalKeyStorage, key);
 
@@ -309,10 +309,6 @@ class _DentalProfessionalRegisterPageState
     );
   }
 
-  // ============================================================
-  // LOGO
-  // ============================================================
-
   Widget _buildLogoBlock() {
     return Column(
       children: [
@@ -327,18 +323,13 @@ class _DentalProfessionalRegisterPageState
             child: Image.asset(
               'assets/images/logolyd.jpg',
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => const Icon(
-                Icons.local_hospital,
-                color: primaryBlue,
-              ),
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.local_hospital, color: primaryBlue),
             ),
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          "LYD",
-          style: AppTextStyles.headline1(context, color: darkText),
-        ),
+        Text("LYD", style: AppTextStyles.headline1(context, color: darkText)),
         Text(
           "Locate Your Dentist",
           style: AppTextStyles.caption(
@@ -389,10 +380,6 @@ class _DentalProfessionalRegisterPageState
       ],
     );
   }
-
-  // ============================================================
-  // CATEGORY GRID
-  // ============================================================
 
   Widget _buildCategoryList() {
     return GridView.count(

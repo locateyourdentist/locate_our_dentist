@@ -236,11 +236,11 @@ class _AddBranchesWebState extends State<AddBranchesWeb> {
                     builder: (controller) {
                       return IconButton(
                         icon:  Icon(Icons.edit, color: Colors.red,size: MediaQuery.of(context).size.width*0.012,),
-                        onPressed: () {
+                        onPressed: () async {
                           print('id ${exp.userId ?? ""}');
 
                           if (exp.userId != null && exp.userId!.isNotEmpty) {
-                            loginController.getProfileByUserId(exp.userId!, context);
+                            await loginController.getProfileByUserId(exp.userId!, context);
                             Get.toNamed('/registerPageWeb',);
                           } else {
                             print("UserId is null");
@@ -254,36 +254,43 @@ class _AddBranchesWebState extends State<AddBranchesWeb> {
             CustomTextField(
               hint: "Branch Name",
               controller: exp.branchName,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
             CustomTextField(
               hint: "State",
               controller: exp.state,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
             CustomTextField(
               hint: "District",
               controller: exp.district,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
             CustomTextField(
               hint: "City",
               controller: exp.city,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
             CustomTextField(
               hint: "Area",
               controller: exp.area,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
             CustomTextField(
               hint: "Pin Code",
               controller: exp.pincode,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
             CustomTextField(
               hint: "Location",
               controller: exp.location,
+              readOnly: true,
             ),
             SizedBox(height: size * 0.01),
 

@@ -584,14 +584,14 @@ class _ViewPlanState extends State<ViewPlan> {
                                               0.7,
                                           child: TabBarView(
                                             children: [
-                                              AnimationLimiter(
+                                              SingleChildScrollView(
+                                                child: AnimationLimiter(
                                                 child: ListView.builder(
                                                   itemCount: planController
                                                       .basePlanList
                                                       .length,
-                                                  physics:
-                                                      const NeverScrollableScrollPhysics(),
-                                                  //shrinkWrap: true,
+                                                  shrinkWrap: true,
+                                                  physics: const NeverScrollableScrollPhysics(),
                                                   itemBuilder: (BuildContext context, int index) {
                                                     final plan = planController
                                                         .basePlanList[index];
@@ -1007,16 +1007,19 @@ class _ViewPlanState extends State<ViewPlan> {
                                                     );
                                                   },
                                                 ),
+                                                ),
                                               ),
 
                                               GetBuilder<PlanController>(
                                                 builder: (controller) {
-                                                  return AnimationLimiter(
+                                                  return SingleChildScrollView(
+                                                    child: AnimationLimiter(
                                                     child: ListView.builder(
                                                       itemCount: planController
                                                           .addOnsPlanList
                                                           .length,
-                                                      //shrinkWrap: true,
+                                                      shrinkWrap: true,
+                                                      physics: const NeverScrollableScrollPhysics(),
                                                       //physics: const NeverScrollableScrollPhysics(),
                                                       itemBuilder:
                                                           (
@@ -1496,19 +1499,21 @@ class _ViewPlanState extends State<ViewPlan> {
                                                             );
                                                           },
                                                     ),
+                                                  ),
                                                   );
                                                 },
                                               ),
 
                                               GetBuilder<PlanController>(
                                                 builder: (controller) {
-                                                  return AnimationLimiter(
+                                                  return SingleChildScrollView(
+                                                    child: AnimationLimiter(
                                                     child: ListView.builder(
                                                       itemCount: planController
                                                           .jobPlanList
                                                           .length,
-                                                      //shrinkWrap: true,
-                                                      //physics: const NeverScrollableScrollPhysics(),
+                                                      shrinkWrap: true,
+                                                      physics: const NeverScrollableScrollPhysics(),
                                                       itemBuilder:
                                                           (
                                                             BuildContext
@@ -1972,18 +1977,20 @@ class _ViewPlanState extends State<ViewPlan> {
                                                             );
                                                           },
                                                     ),
+                                                  ),
                                                   );
                                                 },
                                               ),
                                               GetBuilder<PlanController>(
                                                 builder: (controller) {
-                                                  return AnimationLimiter(
+                                                  return SingleChildScrollView(
+                                                    child: AnimationLimiter(
                                                     child: ListView.builder(
                                                       itemCount: planController
                                                           .webinarPlanList
                                                           .length,
-                                                      //shrinkWrap: true,
-                                                      //physics: const NeverScrollableScrollPhysics(),
+                                                      shrinkWrap: true,
+                                                      physics: const NeverScrollableScrollPhysics(),
                                                       itemBuilder:
                                                           (
                                                             BuildContext
@@ -2431,18 +2438,20 @@ class _ViewPlanState extends State<ViewPlan> {
                                                             );
                                                           },
                                                     ),
+                                                  ),
                                                   );
                                                 },
                                               ),
                                               GetBuilder<PlanController>(
                                                 builder: (controller) {
-                                                  return AnimationLimiter(
+                                                  return SingleChildScrollView(
+                                                    child: AnimationLimiter(
                                                     child: ListView.builder(
                                                       itemCount: planController
                                                           .postImagePlanList
                                                           .length,
-                                                      //shrinkWrap: true,
-                                                      //physics: const NeverScrollableScrollPhysics(),
+                                                      shrinkWrap: true,
+                                                      physics: const NeverScrollableScrollPhysics(),
                                                       itemBuilder:
                                                           (
                                                             BuildContext
@@ -2875,6 +2884,7 @@ class _ViewPlanState extends State<ViewPlan> {
                                                             );
                                                           },
                                                     ),
+                                                  ),
                                                   );
                                                 },
                                               ),

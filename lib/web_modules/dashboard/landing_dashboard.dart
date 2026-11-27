@@ -328,7 +328,6 @@ class _LandingPageState extends State<LandingPage>
     try {
       bool serviceEnabled;
       LocationPermission permission;
-
       serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
       if (!serviceEnabled) {
@@ -934,191 +933,200 @@ class _LandingPageState extends State<LandingPage>
                           builder: (controller) {
                             return buildFilterBox(
                               icon: Icons.map,
-                      child: CustomDropdown<String>.search(
-                        hintText: "State",
-                        items: controller.states
-                            .map((e) => e.toString())
-                            .toList(),
-                        controller: _stateCtrl,
-                        onChanged: (val) async {
-                          if (val != null) {
-                            controller.selectedState = val;
-                            await controller.fetchDistricts(val);
-                            controller.update();
-                          }
-                        },
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 16),
-                GetBuilder<LoginController>(
-                  builder: (controller) {
-                    return buildFilterBox(
-                      icon: Icons.location_city,
-                      child: MultiSelectDialogField<String>(
-                        checkColor: AppColors.primary,
-                        buttonIcon: const Icon(
-                          Icons.arrow_drop_down,
-                          color: AppColors.white,
-                          size: 2,
-                        ),
-                        items: loginController.districts
-                            .toSet()
-                            .map(
-                              (e) => MultiSelectItem<String>(
-                                e.toString(),
-                                e.toString(),
+                              child: CustomDropdown<String>.search(
+                                hintText: "State",
+                                items: controller.states
+                                    .map((e) => e.toString())
+                                    .toList(),
+                                controller: _stateCtrl,
+                                onChanged: (val) async {
+                                  if (val != null) {
+                                    controller.selectedState = val;
+                                    await controller.fetchDistricts(val);
+                                    controller.update();
+                                  }
+                                },
                               ),
-                            )
-                            .toList(),
-                        title: Center(
-                          child: Text(
-                            "Select Districts",
-                            style: AppTextStyles.body(context),
-                          ),
+                            );
+                          },
                         ),
-                        buttonText: Text(
-                          loginController.selectedDistricts.isEmpty
-                              ? "District"
-                              : loginController.selectedDistricts.length == 1
-                              ? loginController.selectedDistricts.first
-                              : "${loginController.selectedDistricts.first} +${loginController.selectedDistricts.length - 1}",
-                          style: AppTextStyles.caption(
-                            context,
-                            color: AppColors.grey,
-                          ),
-                        ),
-                        decoration: const BoxDecoration(),
-                        searchable: true,
-                        dialogHeight: 400,
-                        dialogWidth: 120,
-                        initialValue: loginController.selectedDistricts,
-                        onConfirm: (values) async {
-                          loginController.selectedDistricts = values
-                              .map((e) => e.toString())
-                              .toList();
-                          await loginController.fetchTalukas(
-                            loginController.selectedDistricts,
-                          );
-                          loginController.update();
-                        },
-                        chipDisplay: MultiSelectChipDisplay.none(),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 16),
-                GetBuilder<LoginController>(
-                  builder: (controller) {
-                    return buildFilterBox(
-                      icon: Icons.account_balance,
-                      child: MultiSelectDialogField<String>(
-                        checkColor: AppColors.primary,
-                        buttonIcon: const Icon(
-                          Icons.arrow_drop_down,
-                          color: AppColors.white,
-                          size: 2,
-                        ),
-                        items: loginController.talukas
-                            .toSet()
-                            .map(
-                              (e) => MultiSelectItem<String>(
-                                e.toString(),
-                                e.toString(),
+                        const SizedBox(height: 16),
+                        GetBuilder<LoginController>(
+                          builder: (controller) {
+                            return buildFilterBox(
+                              icon: Icons.location_city,
+                              child: MultiSelectDialogField<String>(
+                                checkColor: AppColors.primary,
+                                buttonIcon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  color: AppColors.white,
+                                  size: 2,
+                                ),
+                                items: loginController.districts
+                                    .toSet()
+                                    .map(
+                                      (e) => MultiSelectItem<String>(
+                                        e.toString(),
+                                        e.toString(),
+                                      ),
+                                    )
+                                    .toList(),
+                                title: Center(
+                                  child: Text(
+                                    "Select Districts",
+                                    style: AppTextStyles.body(context),
+                                  ),
+                                ),
+                                buttonText: Text(
+                                  loginController.selectedDistricts.isEmpty
+                                      ? "District"
+                                      : loginController
+                                                .selectedDistricts
+                                                .length ==
+                                            1
+                                      ? loginController.selectedDistricts.first
+                                      : "${loginController.selectedDistricts.first} +${loginController.selectedDistricts.length - 1}",
+                                  style: AppTextStyles.caption(
+                                    context,
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                                decoration: const BoxDecoration(),
+                                searchable: true,
+                                dialogHeight: 400,
+                                dialogWidth: 120,
+                                initialValue: loginController.selectedDistricts,
+                                onConfirm: (values) async {
+                                  loginController.selectedDistricts = values
+                                      .map((e) => e.toString())
+                                      .toList();
+                                  await loginController.fetchTalukas(
+                                    loginController.selectedDistricts,
+                                  );
+                                  loginController.update();
+                                },
+                                chipDisplay: MultiSelectChipDisplay.none(),
                               ),
-                            )
-                            .toList(),
-                        title: Center(
-                          child: Text(
-                            "Select Taluka",
-                            style: AppTextStyles.body(context),
-                          ),
+                            );
+                          },
                         ),
-                        buttonText: Text(
-                          loginController.selectedTalukas.isEmpty
-                              ? "Taluka"
-                              : loginController.selectedTalukas.length == 1
-                              ? loginController.selectedTalukas.first
-                              : "${loginController.selectedTalukas.first} +${loginController.selectedTalukas.length - 1}",
-                          style: AppTextStyles.caption(
-                            context,
-                            color: AppColors.grey,
-                          ),
-                        ),
-                        decoration: const BoxDecoration(),
-                        searchable: true,
-                        dialogHeight: 400,
-                        dialogWidth: 120,
-                        initialValue: loginController.selectedTalukas,
-                        onConfirm: (values) async {
-                          loginController.selectedTalukas = values
-                              .map((e) => e.toString())
-                              .toList();
-                          await loginController.fetchVillages(
-                            loginController.selectedTalukas,
-                          );
-                          loginController.update();
-                        },
-                        chipDisplay: MultiSelectChipDisplay.none(),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 16),
-                GetBuilder<LoginController>(
-                  builder: (controller) {
-                    return buildFilterBox(
-                      icon: Icons.place,
-                      child: MultiSelectDialogField<String>(
-                        checkColor: AppColors.primary,
-                        buttonIcon: const Icon(
-                          Icons.arrow_drop_down,
-                          color: AppColors.white,
-                          size: 2,
-                        ),
-                        items: loginController.villages
-                            .toSet()
-                            .map(
-                              (e) => MultiSelectItem<String>(
-                                e.toString(),
-                                e.toString(),
+                        const SizedBox(height: 16),
+                        GetBuilder<LoginController>(
+                          builder: (controller) {
+                            return buildFilterBox(
+                              icon: Icons.account_balance,
+                              child: MultiSelectDialogField<String>(
+                                checkColor: AppColors.primary,
+                                buttonIcon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  color: AppColors.white,
+                                  size: 2,
+                                ),
+                                items: loginController.talukas
+                                    .toSet()
+                                    .map(
+                                      (e) => MultiSelectItem<String>(
+                                        e.toString(),
+                                        e.toString(),
+                                      ),
+                                    )
+                                    .toList(),
+                                title: Center(
+                                  child: Text(
+                                    "Select Taluka",
+                                    style: AppTextStyles.body(context),
+                                  ),
+                                ),
+                                buttonText: Text(
+                                  loginController.selectedTalukas.isEmpty
+                                      ? "Taluka"
+                                      : loginController
+                                                .selectedTalukas
+                                                .length ==
+                                            1
+                                      ? loginController.selectedTalukas.first
+                                      : "${loginController.selectedTalukas.first} +${loginController.selectedTalukas.length - 1}",
+                                  style: AppTextStyles.caption(
+                                    context,
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                                decoration: const BoxDecoration(),
+                                searchable: true,
+                                dialogHeight: 400,
+                                dialogWidth: 120,
+                                initialValue: loginController.selectedTalukas,
+                                onConfirm: (values) async {
+                                  loginController.selectedTalukas = values
+                                      .map((e) => e.toString())
+                                      .toList();
+                                  await loginController.fetchVillages(
+                                    loginController.selectedTalukas,
+                                  );
+                                  loginController.update();
+                                },
+                                chipDisplay: MultiSelectChipDisplay.none(),
                               ),
-                            )
-                            .toList(),
-                        title: Center(
-                          child: Text(
-                            "Select Areas",
-                            style: AppTextStyles.body(context),
-                          ),
+                            );
+                          },
                         ),
-                        buttonText: Text(
-                          loginController.selectedVillages.isEmpty
-                              ? "Areas"
-                              : loginController.selectedVillages.length == 1
-                              ? loginController.selectedVillages.first
-                              : "${loginController.selectedVillages.first} +${loginController.selectedVillages.length - 1}",
-                          style: AppTextStyles.caption(
-                            context,
-                            color: AppColors.grey,
-                          ),
+                        const SizedBox(height: 16),
+                        GetBuilder<LoginController>(
+                          builder: (controller) {
+                            return buildFilterBox(
+                              icon: Icons.place,
+                              child: MultiSelectDialogField<String>(
+                                checkColor: AppColors.primary,
+                                buttonIcon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  color: AppColors.white,
+                                  size: 2,
+                                ),
+                                items: loginController.villages
+                                    .toSet()
+                                    .map(
+                                      (e) => MultiSelectItem<String>(
+                                        e.toString(),
+                                        e.toString(),
+                                      ),
+                                    )
+                                    .toList(),
+                                title: Center(
+                                  child: Text(
+                                    "Select Areas",
+                                    style: AppTextStyles.body(context),
+                                  ),
+                                ),
+                                buttonText: Text(
+                                  loginController.selectedVillages.isEmpty
+                                      ? "Areas"
+                                      : loginController
+                                                .selectedVillages
+                                                .length ==
+                                            1
+                                      ? loginController.selectedVillages.first
+                                      : "${loginController.selectedVillages.first} +${loginController.selectedVillages.length - 1}",
+                                  style: AppTextStyles.caption(
+                                    context,
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                                decoration: const BoxDecoration(),
+                                searchable: true,
+                                dialogHeight: 400,
+                                dialogWidth: 120,
+                                initialValue: loginController.selectedVillages,
+                                onConfirm: (values) {
+                                  loginController.selectedVillages = values
+                                      .map((e) => e.toString())
+                                      .toList();
+                                  loginController.update();
+                                },
+                                chipDisplay: MultiSelectChipDisplay.none(),
+                              ),
+                            );
+                          },
                         ),
-                        decoration: const BoxDecoration(),
-                        searchable: true,
-                        dialogHeight: 400,
-                        dialogWidth: 120,
-                        initialValue: loginController.selectedVillages,
-                        onConfirm: (values) {
-                          loginController.selectedVillages = values
-                              .map((e) => e.toString())
-                              .toList();
-                          loginController.update();
-                        },
-                        chipDisplay: MultiSelectChipDisplay.none(),
-                      ),
-                    );
-                  },
-                ),
                         const SizedBox(height: 16),
                         GetBuilder<LoginController>(
                           builder: (controller) {
@@ -1410,6 +1418,7 @@ class _LandingPageState extends State<LandingPage>
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
     double size = MediaQuery.of(context).size.width;

@@ -1394,13 +1394,20 @@ Widget scrollingAdsBannerMobile(BuildContext context) {
 // screens. Returns an empty widget when none of those are set.
 Widget buildProfessionalDetailsCard(BuildContext context, dynamic user) {
   if (user == null) return const SizedBox.shrink();
-  if (user.userType != 'Dental Consultant' && user.userType != 'Dental Lab') {
+  if (user.userType != 'Dental Consultant' &&
+      user.userType != 'Dental Lab' &&
+      user.userType != 'Dental Clinic') {
     return const SizedBox.shrink();
   }
 
   final Map details = user.details ?? {};
   final String degree = (details["degreeName"] ?? "").toString();
   final String otherDegree = (details["otherDegree"] ?? "").toString();
+  final String gender = (details["gender"] ?? "").toString();
+  final String course = (details["course"] ?? "").toString();
+  final String otherCourse = (details["otherCourse"] ?? "").toString();
+  final String registrationNumber =
+      (details["registrationNumber"] ?? "").toString();
   final List locations = details["availableLocations"] is List
       ? details["availableLocations"] as List
       : [];
@@ -1408,7 +1415,12 @@ Widget buildProfessionalDetailsCard(BuildContext context, dynamic user) {
       ? details["availableTiming"] as List
       : [];
 
-  if (degree.isEmpty && locations.isEmpty && timings.isEmpty) {
+  if (degree.isEmpty &&
+      gender.isEmpty &&
+      course.isEmpty &&
+      registrationNumber.isEmpty &&
+      locations.isEmpty &&
+      timings.isEmpty) {
     return const SizedBox.shrink();
   }
 
@@ -1438,6 +1450,32 @@ Widget buildProfessionalDetailsCard(BuildContext context, dynamic user) {
               degree == 'Other Specialities' && otherDegree.isNotEmpty
                   ? "Degree: $degree ($otherDegree)"
                   : "Degree: $degree",
+              style: AppTextStyles.caption(context, color: AppColors.black),
+            ),
+          ),
+        if (gender.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              "Gender: $gender",
+              style: AppTextStyles.caption(context, color: AppColors.black),
+            ),
+          ),
+        if (course.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              course == 'Others' && otherCourse.isNotEmpty
+                  ? "Course: $course ($otherCourse)"
+                  : "Course: $course",
+              style: AppTextStyles.caption(context, color: AppColors.black),
+            ),
+          ),
+        if (registrationNumber.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              "Registration No: $registrationNumber",
               style: AppTextStyles.caption(context, color: AppColors.black),
             ),
           ),

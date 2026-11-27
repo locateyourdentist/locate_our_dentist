@@ -218,6 +218,10 @@ class Api {
       "availableLocations": details?["availableLocations"] ?? [],
       "degreeName": details?["degreeName"] ?? "",
       "otherDegree": details?["otherDegree"] ?? "",
+      "gender": details?["gender"] ?? "",
+      "course": details?["course"] ?? "",
+      "otherCourse": details?["otherCourse"] ?? "",
+      "registrationNumber": details?["registrationNumber"] ?? "",
     };
 
     request.fields['details'] = jsonEncode(detailsData);

@@ -66,6 +66,7 @@ class _RegisterPageState extends State<RegisterPage> {
     }
     return imageText;
   }
+
   List<Map<String, String>> get filteredItems {
     final String? userType = Api.userInfo.read('userType');
 
@@ -78,18 +79,15 @@ class _RegisterPageState extends State<RegisterPage> {
         return allItems;
 
       case "admin":
-        return allItems
-            .where((e) => e["key"] != "superAdmin")
-            .toList();
+        return allItems.where((e) => e["key"] != "superAdmin").toList();
 
       default:
         return allItems
-            .where((e) =>
-        e["key"] != "admin" &&
-            e["key"] != "superAdmin")
+            .where((e) => e["key"] != "admin" && e["key"] != "superAdmin")
             .toList();
     }
   }
+
   String userTypes(String userType) {
     String prefix;
     switch (userType) {
@@ -385,10 +383,7 @@ class _RegisterPageState extends State<RegisterPage> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
               ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 8,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             ),
             icon: const Icon(Icons.upload_outlined, size: 16),
             label: Text(
@@ -535,313 +530,529 @@ class _RegisterPageState extends State<RegisterPage> {
                     constraints: BoxConstraints(
                       minHeight: constraints.maxHeight,
                     ),
-                    child: IntrinsicHeight(
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 10),
-                            Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(height: size * 0.03),
-
-                                  Stack(
-                                    clipBehavior: Clip.none,
-                                    children: [
-                                      Positioned(
-                                        top: -6,
-                                        right: 0,
-                                        child: Icon(
-                                          Icons.local_hospital_outlined,
-                                          size: size * 0.12,
-                                          color: AppColors.primaryLight2
-                                              .withOpacity(0.5),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: double.infinity,
-                                        child: Column(
-                                          children: [
-                                            Container(
-                                              width: size * 0.18,
-                                              height: size * 0.18,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
-                                                  color: AppColors.primary,
-                                                  width: 2,
-                                                ),
-                                              ),
-                                              child: ClipOval(
-                                                child: Image.asset(
-                                                  'assets/images/logolyd.jpg',
-                                                  fit: BoxFit.cover,
-                                                  errorBuilder:
-                                                      (context, error, stackTrace) =>
-                                                          const Icon(
-                                                    Icons.local_hospital,
-                                                    color: AppColors.primary,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            SizedBox(height: size * 0.015),
-                                            Text(
-                                              "LYD",
-                                              style: AppTextStyles.headline1(
-                                                context,
-                                                color: AppColors.black,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                            Text(
-                                              "Locate Your Dentist",
-                                              style: AppTextStyles.caption(
-                                                context,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 10),
+                          Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    // Positioned(
+                                    //   top: -6,
+                                    //   right: 0,
+                                    //   child: Icon(
+                                    //     Icons.local_hospital_outlined,
+                                    //     size: size * 0.12,
+                                    //     color: AppColors.primaryLight2
+                                    //         .withOpacity(0.5),
+                                    //   ),
+                                    // ),
+                                    SizedBox(
+                                      width: double.infinity,
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            width: size * 0.22,
+                                            height: size * 0.22,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              border: Border.all(
                                                 color: AppColors.primary,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                            SizedBox(height: size * 0.04),
-                                            Text(
-                                              registrationTitle(
-                                                loginController
-                                                    .selectedUserType,
-                                              ),
-                                              style: AppTextStyles.subtitle(
-                                                context,
-                                                color: AppColors.black,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                            SizedBox(height: size * 0.01),
-                                            Text(
-                                              registrationSubtitle(
-                                                loginController
-                                                    .selectedUserType,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                              style: AppTextStyles.caption(
-                                                context,
-                                                color: AppColors.grey,
+                                                width: 2,
                                               ),
                                             ),
-                                          ],
+                                            child: ClipOval(
+                                              child: Image.asset(
+                                                'assets/images/logolyd.jpg',
+                                                fit: BoxFit.cover,
+                                                errorBuilder:
+                                                    (
+                                                      context,
+                                                      error,
+                                                      stackTrace,
+                                                    ) => const Icon(
+                                                      Icons.local_hospital,
+                                                      color: AppColors.primary,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(height: size * 0.015),
+                                          Text(
+                                            "LYD",
+                                            style: AppTextStyles.headline1(
+                                              context,
+                                              color: AppColors.black,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          Text(
+                                            "Locate Your Dentist",
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              color: AppColors.primary,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          SizedBox(height: size * 0.04),
+                                          Text(
+                                            registrationTitle(
+                                              loginController.selectedUserType,
+                                            ),
+                                            style: AppTextStyles.subtitle(
+                                              context,
+                                              color: AppColors.black,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          SizedBox(height: size * 0.01),
+                                          Text(
+                                            registrationSubtitle(
+                                              loginController.selectedUserType,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              color: AppColors.grey,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: size * 0.04),
+
+                                CustomTextField(
+                                  hint: "Name",
+                                  prefixIcon: Icons.person_outline,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller:
+                                      loginController.fullNameController,
+                                ),
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint: "Date of Birth",
+                                  prefixIcon: Icons.calendar_today_outlined,
+                                  controller: loginController.dobController,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  readOnly: true,
+                                  onTap: () async {
+                                    DateTime? pickedDate = await showDatePicker(
+                                      context: context,
+                                      initialDate: DateTime(2000),
+                                      firstDate: DateTime(1900),
+                                      lastDate: DateTime.now(),
+                                    );
+                                    if (pickedDate != null) {
+                                      loginController.dobController.text =
+                                          "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
+                                    }
+                                  },
+                                ),
+                                SizedBox(height: size * 0.03),
+                                Row(
+                                  children: [
+                                    Text(
+                                      "Gender",
+                                      style: AppTextStyles.caption(
+                                        context,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    ...loginController.genderList.map(
+                                      (gender) => Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 12,
+                                        ),
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            setState(() {
+                                              loginController.selectedGender =
+                                                  gender;
+                                            });
+                                          },
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Radio<String>(
+                                                value: gender,
+                                                groupValue: loginController
+                                                    .selectedGender,
+                                                activeColor: AppColors.primary,
+                                                materialTapTargetSize:
+                                                    MaterialTapTargetSize
+                                                        .shrinkWrap,
+                                                onChanged: (val) {
+                                                  setState(() {
+                                                    loginController
+                                                            .selectedGender =
+                                                        val;
+                                                  });
+                                                },
+                                              ),
+                                              Text(
+                                                gender,
+                                                style: AppTextStyles.caption(
+                                                  context,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                  SizedBox(height: size * 0.04),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint: "Email",
+                                  prefixIcon: Icons.email_outlined,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller: loginController.emailController,
+                                  keyboardType: TextInputType.emailAddress,
+                                ),
+                                SizedBox(height: size * 0.03),
 
-                                  CustomTextField(
-                                    hint: "Name",
-                                    prefixIcon: Icons.person_outline,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller:
-                                        loginController.fullNameController,
-                                  ),
-                                  SizedBox(height: size * 0.03),
-                                  CustomTextField(
-                                    hint: "Date of Birth",
-                                    prefixIcon: Icons.calendar_today_outlined,
-                                    controller: loginController.dobController,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    readOnly: true,
-                                    onTap: () async {
-                                      DateTime? pickedDate =
-                                          await showDatePicker(
-                                            context: context,
-                                            initialDate: DateTime(2000),
-                                            firstDate: DateTime(1900),
-                                            lastDate: DateTime.now(),
-                                          );
-                                      if (pickedDate != null) {
-                                        loginController.dobController.text =
-                                            "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
-                                      }
-                                    },
-                                  ),
-                                  SizedBox(height: size * 0.03),
-                                  CustomTextField(
-                                    hint: "Email",
-                                    prefixIcon: Icons.email_outlined,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller: loginController.emailController,
-                                    keyboardType: TextInputType.emailAddress,
-                                  ),
-                                  SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint: "Mobile Number",
+                                  prefixIcon: Icons.phone_outlined,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller: loginController.mobileController,
+                                  keyboardType: TextInputType.number,
+                                  maxLength: 10,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Mobile Number cannot be empty";
+                                    }
+                                    if (!RegExp(
+                                      r'^[6-9]\d{9}$',
+                                    ).hasMatch(value)) {
+                                      return "Enter a valid 10-digit mobile number starting with 6-9";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint: "Password",
+                                  prefixIcon: Icons.lock_outline,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  isPassword: true,
+                                  controller:
+                                      loginController.passwordController,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return "Password cannot be empty";
+                                    }
 
-                                  CustomTextField(
-                                    hint: "Mobile Number",
-                                    prefixIcon: Icons.phone_outlined,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller:
-                                        loginController.mobileController,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 10,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "Mobile Number cannot be empty";
-                                      }
-                                      if (!RegExp(
-                                        r'^[6-9]\d{9}$',
-                                      ).hasMatch(value)) {
-                                        return "Enter a valid 10-digit mobile number starting with 6-9";
-                                      }
-                                      return null;
-                                    },
-                                  ),
-                                  SizedBox(height: size * 0.03),
-                                  CustomTextField(
-                                    hint: "Password",
-                                    prefixIcon: Icons.lock_outline,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    isPassword: true,
-                                    controller:
+                                    if (value.length < 4) {
+                                      return "Password must be at least 4 characters";
+                                    }
+                                    if (!RegExp(
+                                      r'[!@#$%^&*(),.?":{}|<>]',
+                                    ).hasMatch(value)) {
+                                      return "Password must contain at least one special character";
+                                    }
+
+                                    return null;
+                                  },
+                                ),
+                                SizedBox(height: size * 0.03),
+
+                                CustomTextField(
+                                  hint: "Confirm Password",
+                                  isPassword: true,
+                                  prefixIcon: Icons.lock_outline,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller:
+                                      loginController.confirmPasswordController,
+                                  validator: (value) =>
+                                      confirmPasswordValidator(
+                                        value,
                                         loginController.passwordController,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "Password cannot be empty";
-                                      }
+                                      ),
+                                ),
 
-                                      if (value.length < 4) {
-                                        return "Password must be at least 4 characters";
-                                      }
-                                      if (!RegExp(
-                                        r'[!@#$%^&*(),.?":{}|<>]',
-                                      ).hasMatch(value)) {
-                                        return "Password must contain at least one special character";
-                                      }
+                                SizedBox(height: size * 0.03),
+                                // CustomDropdownField(
+                                //   hint: "User Type",
+                                //   items: filteredItems.map((e) => e["key"]!).toList(),
+                                //   selectedValue: _selectedUserTypeKey,
+                                //   onChanged: (value) {
+                                //     setState(() {
+                                //       _selectedUserTypeKey = value;
+                                //
+                                //       final selected = filteredItems.firstWhere(
+                                //             (e) => e["key"] == value,
+                                //       );
+                                //
+                                //       loginController.selectedUserType = selected["value"]!;
+                                //
+                                //       print(loginController.selectedUserType); // dentist
+                                //     });
+                                //   },
+                                // ),
+                                // const SizedBox(height: 15),
 
-                                      return null;
-                                    },
-                                  ),
-                                  SizedBox(height: size * 0.03),
+                                // if(userType!='superAdmin')
+                                // CustomDropdownField(
+                                //  hint: "User Type",
+                                // items: dropdownItems
+                                // .map((e) => e["value"]!)
+                                //       .toList(),
+                                //   selectedValue:
+                                //       loginController.selectedUserType,
+                                //   onChanged: (v) {
+                                //     setState(() {
+                                //       loginController.selectedUserType = v;
+                                //     });
+                                //   },
+                                // ),
+                                // CustomDropdownField(
+                                //   hint: "Select UserType",
+                                //   items: dropdownItems
+                                //       .map((e) => e["value"]!)
+                                //       .toList(),
+                                //   selectedValue: loginController.selectedUserType,
+                                //   onChanged: (v) {
+                                //     setState(() {
+                                //       loginController.selectedUserType = v;
+                                //     });
+                                //   },
+                                // ),
+                                // if (loginController.selectedUserType !=
+                                //         null &&
+                                //     loginController
+                                //         .selectedUserType!
+                                //         .isNotEmpty &&
+                                //     loginController.selectedUserType !=
+                                //         'Job Seekers')
+                                //   Column(
+                                //     children: [
+                                //       SizedBox(height: size * 0.03),
+                                //       // if(loginController.selectedUserType !='Job Seekers')
+                                //       CustomTextField(
+                                //         hint:
+                                //             loginController
+                                //                     .selectedUserType ==
+                                //                 'Dental Shop'
+                                //             ? "College Name"
+                                //             : "${loginController.selectedUserType?.split(' ').sublist(1).join(' ')} Name",
+                                //         icon: Icons.store,
+                                //         controller: loginController
+                                //             .typeNameController,
+                                //       ),
+                                //     ],
+                                //   ),
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint:
+                                      "Address Line 1 (House No, Street Name)",
+                                  prefixIcon: Icons.location_on_outlined,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller:
+                                      loginController.addressLine1Controller,
+                                ),
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint:
+                                      "Address Line 2 (Landmark, Area, Building)",
+                                  prefixIcon: Icons.location_on_outlined,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller:
+                                      loginController.addressLine2Controller,
+                                ),
+                                SizedBox(height: size * 0.03),
 
-                                  CustomTextField(
-                                    hint: "Confirm Password",
-                                    isPassword: true,
-                                    prefixIcon: Icons.lock_outline,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller: loginController
-                                        .confirmPasswordController,
-                                    validator: (value) =>
-                                        confirmPasswordValidator(
-                                          value,
-                                          loginController.passwordController,
+                                GetBuilder<LoginController>(
+                                  builder: (controller) {
+                                    return CustomDropdown<String>.search(
+                                      hintText: "Select State",
+                                      decoration: CustomDropdownDecoration(
+                                        closedFillColor: Colors.white,
+                                        expandedFillColor: Colors.white,
+                                        closedBorder: Border.all(
+                                          color: AppColors.primaryLight2,
+                                          width: 1.5,
                                         ),
-                                  ),
+                                        expandedBorder: Border.all(
+                                          color: AppColors.primary,
+                                          width: 2,
+                                        ),
+                                        closedBorderRadius:
+                                            BorderRadius.circular(10),
+                                        expandedBorderRadius:
+                                            BorderRadius.circular(10),
+                                        prefixIcon: const Icon(
+                                          Icons.map_outlined,
+                                          color: AppColors.grey,
+                                        ),
+                                        hintStyle: AppTextStyles.caption(
+                                          context,
+                                          color: AppColors.grey,
+                                        ),
+                                        headerStyle: AppTextStyles.caption(
+                                          context,
+                                          color: Colors.black,
+                                        ),
+                                        listItemStyle: AppTextStyles.caption(
+                                          context,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                      items: controller.states
+                                          .map((s) => s.toString())
+                                          .toList(),
+                                      initialItem:
+                                          controller.states.contains(
+                                            controller.selectedState,
+                                          )
+                                          ? controller.selectedState
+                                          : null,
+                                      onChanged: (val) async {
+                                        if (val != null) {
+                                          controller.selectedState = val;
+                                          controller.districts.clear();
+                                          controller.selectedDistrict = null;
+                                          controller.selectedTaluka = null;
+                                          controller.selectedVillage = null;
+                                          final state = controller.states
+                                              .firstWhere((s) => s == val);
+                                          print('state  selected$state');
+                                          await controller.fetchDistricts(
+                                            state.toString(),
+                                          );
+                                          controller.update();
+                                        }
+                                      },
+                                    );
+                                  },
+                                ),
 
-                                  SizedBox(height: size * 0.03),
-                                  // CustomDropdownField(
-                                  //   hint: "User Type",
-                                  //   items: filteredItems.map((e) => e["key"]!).toList(),
-                                  //   selectedValue: _selectedUserTypeKey,
-                                  //   onChanged: (value) {
-                                  //     setState(() {
-                                  //       _selectedUserTypeKey = value;
-                                  //
-                                  //       final selected = filteredItems.firstWhere(
-                                  //             (e) => e["key"] == value,
-                                  //       );
-                                  //
-                                  //       loginController.selectedUserType = selected["value"]!;
-                                  //
-                                  //       print(loginController.selectedUserType); // dentist
-                                  //     });
-                                  //   },
-                                  // ),
-                                  // const SizedBox(height: 15),
+                                SizedBox(height: size * 0.03),
 
-                                  // if(userType!='superAdmin')
-                                  // CustomDropdownField(
-                                  //  hint: "User Type",
-                                  // items: dropdownItems
-                                  // .map((e) => e["value"]!)
-                                  //       .toList(),
-                                  //   selectedValue:
-                                  //       loginController.selectedUserType,
-                                  //   onChanged: (v) {
-                                  //     setState(() {
-                                  //       loginController.selectedUserType = v;
-                                  //     });
-                                  //   },
-                                  // ),
-                                  // CustomDropdownField(
-                                  //   hint: "Select UserType",
-                                  //   items: dropdownItems
-                                  //       .map((e) => e["value"]!)
-                                  //       .toList(),
-                                  //   selectedValue: loginController.selectedUserType,
-                                  //   onChanged: (v) {
-                                  //     setState(() {
-                                  //       loginController.selectedUserType = v;
-                                  //     });
-                                  //   },
-                                  // ),
-                                  // if (loginController.selectedUserType !=
-                                  //         null &&
-                                  //     loginController
-                                  //         .selectedUserType!
-                                  //         .isNotEmpty &&
-                                  //     loginController.selectedUserType !=
-                                  //         'Job Seekers')
-                                  //   Column(
-                                  //     children: [
-                                  //       SizedBox(height: size * 0.03),
-                                  //       // if(loginController.selectedUserType !='Job Seekers')
-                                  //       CustomTextField(
-                                  //         hint:
-                                  //             loginController
-                                  //                     .selectedUserType ==
-                                  //                 'Dental Shop'
-                                  //             ? "College Name"
-                                  //             : "${loginController.selectedUserType?.split(' ').sublist(1).join(' ')} Name",
-                                  //         icon: Icons.store,
-                                  //         controller: loginController
-                                  //             .typeNameController,
-                                  //       ),
-                                  //     ],
-                                  //   ),
-                                  SizedBox(height: size * 0.03),
-                                  CustomTextField(
-                                    hint:
-                                        "Address Line 1 (House No, Street Name)",
-                                    prefixIcon: Icons.location_on_outlined,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller:
-                                        loginController.addressLine1Controller,
-                                  ),
-                                  SizedBox(height: size * 0.03),
-                                  CustomTextField(
-                                    hint:
-                                        "Address Line 2 (Landmark, Area, Building)",
-                                    prefixIcon: Icons.location_on_outlined,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller:
-                                        loginController.addressLine2Controller,
-                                  ),
-                                  SizedBox(height: size * 0.03),
+                                GetBuilder<LoginController>(
+                                  builder: (controller) {
+                                    return CustomDropdown<String>.search(
+                                      hintText: "Select District",
+                                      items: controller.districts
+                                          .map((d) => d.toString())
+                                          .toList(),
+                                      initialItem:
+                                          controller.districts.contains(
+                                            controller.selectedDistrict,
+                                          )
+                                          ? controller.selectedDistrict
+                                          : null,
+                                      decoration: CustomDropdownDecoration(
+                                        hintStyle: AppTextStyles.caption(
+                                          context,
+                                          color: AppColors.grey,
+                                        ),
+                                        headerStyle: AppTextStyles.caption(
+                                          context,
+                                          color: Colors.black,
+                                        ),
+                                        listItemStyle: AppTextStyles.caption(
+                                          context,
+                                          color: Colors.black,
+                                        ),
+                                        closedFillColor: Colors.white,
+                                        expandedFillColor: Colors.white,
+                                        closedBorder: Border.all(
+                                          color: AppColors.primaryLight2,
+                                          width: 1.5,
+                                        ),
+                                        expandedBorder: Border.all(
+                                          color: AppColors.primary,
+                                          width: 2,
+                                        ),
+                                        closedBorderRadius:
+                                            BorderRadius.circular(10),
+                                        expandedBorderRadius:
+                                            BorderRadius.circular(10),
+                                        prefixIcon: const Icon(
+                                          Icons.location_city_outlined,
+                                          color: AppColors.grey,
+                                        ),
+                                      ),
+                                      onChanged: (val) async {
+                                        if (val != null) {
+                                          controller.selectedDistrict = val;
+                                          controller.talukas.clear();
+                                          controller.selectedTaluka = null;
+                                          controller.selectedVillage = null;
+                                          final district = controller.districts
+                                              .firstWhere((d) => d == val);
+                                          print(
+                                            'sub district selected$district',
+                                          );
+                                          await controller.fetchTalukas([
+                                            district,
+                                          ]);
+                                          controller.update();
+                                        }
+                                      },
+                                    );
+                                  },
+                                ),
 
-                                  GetBuilder<LoginController>(
-                                    builder: (controller) {
-                                      return CustomDropdown<String>.search(
-                                        hintText: "Select State",
+                                SizedBox(height: size * 0.03),
+
+                                GetBuilder<LoginController>(
+                                  builder: (controller) {
+                                    final items = loginController.talukas
+                                        .map((t) => t.toString())
+                                        .toList();
+                                    final initialItem =
+                                        items.contains(
+                                          loginController.selectedTaluka,
+                                        )
+                                        ? loginController.selectedTaluka
+                                        : null;
+                                    return DefaultTextStyle(
+                                      style: AppTextStyles.caption(
+                                        context,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.normal,
+                                      ),
+                                      child: CustomDropdown<String>.search(
+                                        hintText: "Select  taluka/town",
+                                        items: items,
+                                        initialItem: initialItem,
+
                                         decoration: CustomDropdownDecoration(
+                                          hintStyle: AppTextStyles.caption(
+                                            context,
+                                            color: AppColors.grey,
+                                          ),
+                                          headerStyle: AppTextStyles.caption(
+                                            context,
+                                            color: Colors.black,
+                                          ),
+                                          listItemStyle: AppTextStyles.caption(
+                                            context,
+                                            color: Colors.black,
+                                          ),
                                           closedFillColor: Colors.white,
                                           expandedFillColor: Colors.white,
                                           closedBorder: Border.all(
@@ -857,764 +1068,798 @@ class _RegisterPageState extends State<RegisterPage> {
                                           expandedBorderRadius:
                                               BorderRadius.circular(10),
                                           prefixIcon: const Icon(
-                                            Icons.map_outlined,
-                                            color: AppColors.grey,
-                                          ),
-                                          hintStyle: AppTextStyles.caption(
-                                            context,
-                                            color: AppColors.grey,
-                                          ),
-                                          headerStyle: AppTextStyles.caption(
-                                            context,
-                                            color: Colors.black,
-                                          ),
-                                          listItemStyle: AppTextStyles.caption(
-                                            context,
-                                            color: Colors.black,
-                                          ),
-                                        ),
-                                        items: controller.states
-                                            .map((s) => s.toString())
-                                            .toList(),
-                                        initialItem:
-                                            controller.states.contains(
-                                              controller.selectedState,
-                                            )
-                                            ? controller.selectedState
-                                            : null,
-                                        onChanged: (val) async {
-                                          if (val != null) {
-                                            controller.selectedState = val;
-                                            controller.districts.clear();
-                                            controller.selectedDistrict = null;
-                                            controller.selectedTaluka = null;
-                                            controller.selectedVillage = null;
-                                            final state = controller.states
-                                                .firstWhere((s) => s == val);
-                                            print('state  selected$state');
-                                            await controller.fetchDistricts(
-                                              state.toString(),
-                                            );
-                                            controller.update();
-                                          }
-                                        },
-                                      );
-                                    },
-                                  ),
-
-                                  SizedBox(height: size * 0.03),
-
-                                  GetBuilder<LoginController>(
-                                    builder: (controller) {
-                                      return CustomDropdown<String>.search(
-                                        hintText: "Select District",
-                                        items: controller.districts
-                                            .map((d) => d.toString())
-                                            .toList(),
-                                        initialItem:
-                                            controller.districts.contains(
-                                              controller.selectedDistrict,
-                                            )
-                                            ? controller.selectedDistrict
-                                            : null,
-                                        decoration: CustomDropdownDecoration(
-                                          hintStyle: AppTextStyles.caption(
-                                            context,
-                                            color: AppColors.grey,
-                                          ),
-                                          headerStyle: AppTextStyles.caption(
-                                            context,
-                                            color: Colors.black,
-                                          ),
-                                          listItemStyle: AppTextStyles.caption(
-                                            context,
-                                            color: Colors.black,
-                                          ),
-                                          closedFillColor: Colors.white,
-                                          expandedFillColor: Colors.white,
-                                          closedBorder: Border.all(
-                                            color: AppColors.primaryLight2,
-                                            width: 1.5,
-                                          ),
-                                          expandedBorder: Border.all(
-                                            color: AppColors.primary,
-                                            width: 2,
-                                          ),
-                                          closedBorderRadius:
-                                              BorderRadius.circular(10),
-                                          expandedBorderRadius:
-                                              BorderRadius.circular(10),
-                                          prefixIcon: const Icon(
-                                            Icons.location_city_outlined,
+                                            Icons.holiday_village_outlined,
                                             color: AppColors.grey,
                                           ),
                                         ),
                                         onChanged: (val) async {
+                                          setState(
+                                            () =>
+                                                loginController.selectedTaluka =
+                                                    val,
+                                          );
                                           if (val != null) {
-                                            controller.selectedDistrict = val;
-                                            controller.talukas.clear();
-                                            controller.selectedTaluka = null;
-                                            controller.selectedVillage = null;
-                                            final district = controller
-                                                .districts
-                                                .firstWhere((d) => d == val);
-                                            print(
-                                              'sub district selected$district',
-                                            );
-                                            await controller.fetchTalukas([
-                                              district,
-                                            ]);
-                                            controller.update();
-                                          }
-                                        },
-                                      );
-                                    },
-                                  ),
-
-                                  SizedBox(height: size * 0.03),
-
-                                  GetBuilder<LoginController>(
-                                    builder: (controller) {
-                                      final items = loginController.talukas
-                                          .map((t) => t.toString())
-                                          .toList();
-                                      final initialItem =
-                                          items.contains(
-                                            loginController.selectedTaluka,
-                                          )
-                                          ? loginController.selectedTaluka
-                                          : null;
-                                      return DefaultTextStyle(
-                                        style: AppTextStyles.caption(
-                                          context,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                        child: CustomDropdown<String>.search(
-                                          hintText: "Select  taluka/town",
-                                          items: items,
-                                          initialItem: initialItem,
-
-                                          decoration: CustomDropdownDecoration(
-                                            hintStyle: AppTextStyles.caption(
-                                              context,
-                                              color: AppColors.grey,
-                                            ),
-                                            headerStyle: AppTextStyles.caption(
-                                              context,
-                                              color: Colors.black,
-                                            ),
-                                            listItemStyle:
-                                                AppTextStyles.caption(
-                                                  context,
-                                                  color: Colors.black,
-                                                ),
-                                            closedFillColor: Colors.white,
-                                            expandedFillColor: Colors.white,
-                                            closedBorder: Border.all(
-                                              color: AppColors.primaryLight2,
-                                              width: 1.5,
-                                            ),
-                                            expandedBorder: Border.all(
-                                              color: AppColors.primary,
-                                              width: 2,
-                                            ),
-                                            closedBorderRadius:
-                                                BorderRadius.circular(10),
-                                            expandedBorderRadius:
-                                                BorderRadius.circular(10),
-                                            prefixIcon: const Icon(
-                                              Icons.holiday_village_outlined,
-                                              color: AppColors.grey,
-                                            ),
-                                          ),
-                                          onChanged: (val) async {
-                                            setState(
-                                              () =>
-                                                  loginController
-                                                          .selectedTaluka =
-                                                      val,
-                                            );
-                                            if (val != null) {
-                                              final taluka = loginController
-                                                  .talukas
-                                                  .firstWhere((t) => t == val);
-                                              controller.villages.clear();
-                                              await loginController
-                                                  .fetchVillages(taluka);
-                                              loginController.update();
-                                              print(
-                                                'taluka${loginController.selectedTaluka}',
-                                              );
-                                            }
-                                          },
-                                        ),
-                                      );
-                                    },
-                                  ),
-
-                                  SizedBox(height: size * 0.03),
-                                  GetBuilder<LoginController>(
-                                    builder: (controller) {
-                                      final items = controller.villages
-                                          .map((v) => v.toString())
-                                          .toList();
-                                      final initialItem =
-                                          items.contains(
-                                            controller.selectedVillage,
-                                          )
-                                          ? controller.selectedVillage
-                                          : null;
-                                      return DefaultTextStyle(
-                                        style: AppTextStyles.caption(
-                                          context,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                        child: CustomDropdown<String>.search(
-                                          hintText: "Select Area",
-                                          items: items,
-                                          initialItem: initialItem,
-                                          decoration: CustomDropdownDecoration(
-                                            hintStyle: AppTextStyles.caption(
-                                              context,
-                                              color: AppColors.grey,
-                                            ),
-                                            headerStyle: AppTextStyles.caption(
-                                              context,
-                                              color: Colors.black,
-                                            ),
-                                            listItemStyle:
-                                                AppTextStyles.caption(
-                                                  context,
-                                                  color: Colors.black,
-                                                ),
-                                            closedFillColor: Colors.white,
-                                            expandedFillColor: Colors.white,
-                                            closedBorder: Border.all(
-                                              color: AppColors.primaryLight2,
-                                              width: 1.5,
-                                            ),
-                                            expandedBorder: Border.all(
-                                              color: AppColors.primary,
-                                              width: 2,
-                                            ),
-                                            closedBorderRadius:
-                                                BorderRadius.circular(10),
-                                            expandedBorderRadius:
-                                                BorderRadius.circular(10),
-                                            prefixIcon: const Icon(
-                                              Icons.pin_drop_outlined,
-                                              color: AppColors.grey,
-                                            ),
-                                          ),
-                                          onChanged: (val) {
-                                            setState(
-                                              () =>
-                                                  loginController
-                                                          .selectedVillage =
-                                                      val,
+                                            final taluka = loginController
+                                                .talukas
+                                                .firstWhere((t) => t == val);
+                                            controller.villages.clear();
+                                            await loginController.fetchVillages(
+                                              [taluka],
                                             );
                                             loginController.update();
                                             print(
-                                              'Area${loginController.selectedArea}',
+                                              'taluka${loginController.selectedTaluka}',
                                             );
-                                          },
+                                          }
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+
+                                SizedBox(height: size * 0.03),
+                                GetBuilder<LoginController>(
+                                  builder: (controller) {
+                                    final items = controller.villages
+                                        .map((v) => v.toString())
+                                        .toList();
+                                    final initialItem =
+                                        items.contains(
+                                          controller.selectedVillage,
+                                        )
+                                        ? controller.selectedVillage
+                                        : null;
+                                    return DefaultTextStyle(
+                                      style: AppTextStyles.caption(
+                                        context,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.normal,
+                                      ),
+                                      child: CustomDropdown<String>.search(
+                                        hintText: "Select Area",
+                                        items: items,
+                                        initialItem: initialItem,
+                                        decoration: CustomDropdownDecoration(
+                                          hintStyle: AppTextStyles.caption(
+                                            context,
+                                            color: AppColors.grey,
+                                          ),
+                                          headerStyle: AppTextStyles.caption(
+                                            context,
+                                            color: Colors.black,
+                                          ),
+                                          listItemStyle: AppTextStyles.caption(
+                                            context,
+                                            color: Colors.black,
+                                          ),
+                                          closedFillColor: Colors.white,
+                                          expandedFillColor: Colors.white,
+                                          closedBorder: Border.all(
+                                            color: AppColors.primaryLight2,
+                                            width: 1.5,
+                                          ),
+                                          expandedBorder: Border.all(
+                                            color: AppColors.primary,
+                                            width: 2,
+                                          ),
+                                          closedBorderRadius:
+                                              BorderRadius.circular(10),
+                                          expandedBorderRadius:
+                                              BorderRadius.circular(10),
+                                          prefixIcon: const Icon(
+                                            Icons.pin_drop_outlined,
+                                            color: AppColors.grey,
+                                          ),
                                         ),
+                                        onChanged: (val) {
+                                          setState(
+                                            () =>
+                                                loginController
+                                                        .selectedVillage =
+                                                    val,
+                                          );
+                                          loginController.update();
+                                          print(
+                                            'Area${loginController.selectedArea}',
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                                SizedBox(height: size * 0.03),
+                                CustomTextField(
+                                  hint: "PinCode",
+                                  prefixIcon: Icons.pin_outlined,
+                                  fillColor: Colors.white,
+                                  borderColor: AppColors.primaryLight2,
+                                  controller: loginController.pinCodeController,
+                                  keyboardType: TextInputType.number,
+                                  maxLength: 6,
+                                ),
+                                if (loginController.selectedUserType ==
+                                    "Job Seekers")
+                                  Column(
+                                    children: [
+                                      SizedBox(height: size * 0.03),
+                                      Text(
+                                        "Job Category Preferences",
+                                        style: AppTextStyles.caption(
+                                          fontWeight: FontWeight.bold,
+                                          context,
+                                        ),
+                                      ),
+                                      SizedBox(height: size * 0.01),
+                                      GetBuilder<JobController>(
+                                        builder: (jobController) {
+                                          final List<MultiSelectItem<String>>
+                                          categoryItems = jobController!
+                                              .jobCategoryAdmin
+                                              .map(
+                                                (e) => MultiSelectItem<String>(
+                                                  e.name.trim(),
+                                                  e.name.trim(),
+                                                ),
+                                              )
+                                              .toList();
+                                          return MultiSelectDialogField<String>(
+                                            items: categoryItems,
+                                            selectedColor: AppColors.primary,
+                                            initialValue: loginController
+                                                .selectedCategories,
+
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey[100],
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              border: Border.all(
+                                                color: AppColors.grey,
+                                                width: 0.1,
+                                              ),
+                                            ),
+                                            buttonText: Text(
+                                              "Select Job Categories",
+                                              style: AppTextStyles.caption(
+                                                context,
+                                                color: AppColors.grey,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                            ),
+                                            onConfirm: (results) {
+                                              loginController
+                                                      .selectedCategories =
+                                                  results;
+                                              loginController.update();
+                                            },
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                SizedBox(height: size * 0.01),
+
+                                // if (loginController.selectedUserType !=
+                                //     "Job Seekers"&&Api.userInfo.read('userType')!=null)
+                                //   CustomTextField(
+                                //     hint: "location Link",
+                                //     prefixIcon: Icons.pin_drop_outlined,
+                                //     fillColor: Colors.white,
+                                //     borderColor: AppColors.primaryLight2,
+                                //     controller:
+                                //         loginController.locationController,
+                                //   ),
+                                // SizedBox(height: size * 0.03),
+                                // if (loginController.selectedUserType !=
+                                //     "Job Seekers"&&Api.userInfo.read('userType')!=null)
+                                // CustomTextField(
+                                //   hint: "Website Link",
+                                //   prefixIcon: Icons.language_outlined,
+                                //   fillColor: Colors.white,
+                                //   borderColor: AppColors.primaryLight2,
+                                //   controller:
+                                //       loginController.websiteController,
+                                // ),
+                                // Text(
+                                //   '**Not Mandatory **',
+                                //   style: AppTextStyles.caption(
+                                //     context,
+                                //     color: Colors.redAccent,
+                                //   ),
+                                // ),
+
+                                // SizedBox(height: size * 0.01),
+                                if (loginController.selectedUserType ==
+                                    'Dental Consultant')
+                                  GetBuilder<LoginController>(
+                                    builder: (controller) {
+                                      return Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Available Timing',
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          SizedBox(height: size * 0.01),
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: ['Morning', 'Evening'].map((
+                                              timing,
+                                            ) {
+                                              final selected = controller
+                                                  .selectedAvailableTiming
+                                                  .contains(timing);
+                                              return Padding(
+                                                padding: EdgeInsets.only(
+                                                  bottom: size * 0.02,
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    FilterChip(
+                                                      label: Text(timing),
+                                                      selected: selected,
+                                                      onSelected: (val) {
+                                                        if (val) {
+                                                          controller
+                                                              .selectedAvailableTiming
+                                                              .add(timing);
+                                                        } else {
+                                                          controller
+                                                              .selectedAvailableTiming
+                                                              .remove(timing);
+                                                          controller.timingFrom
+                                                              .remove(timing);
+                                                          controller.timingTo
+                                                              .remove(timing);
+                                                        }
+                                                        controller.update();
+                                                      },
+                                                    ),
+                                                    if (selected) ...[
+                                                      SizedBox(
+                                                        height: size * 0.015,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          Expanded(
+                                                            child: OutlinedButton(
+                                                              onPressed: () =>
+                                                                  controller
+                                                                      .pickTiming(
+                                                                        context,
+                                                                        timing,
+                                                                        true,
+                                                                      ),
+                                                              child: Text(
+                                                                controller.timingFrom[timing] !=
+                                                                        null
+                                                                    ? controller.formatTimeOfDay(
+                                                                        controller
+                                                                            .timingFrom[timing],
+                                                                      )
+                                                                    : "From",
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          SizedBox(
+                                                            width: size * 0.02,
+                                                          ),
+                                                          Expanded(
+                                                            child: OutlinedButton(
+                                                              onPressed: () =>
+                                                                  controller
+                                                                      .pickTiming(
+                                                                        context,
+                                                                        timing,
+                                                                        false,
+                                                                      ),
+                                                              child: Text(
+                                                                controller.timingTo[timing] !=
+                                                                        null
+                                                                    ? controller.formatTimeOfDay(
+                                                                        controller
+                                                                            .timingTo[timing],
+                                                                      )
+                                                                    : "To",
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ],
+                                                ),
+                                              );
+                                            }).toList(),
+                                          ),
+                                          SizedBox(height: size * 0.03),
+                                          Text(
+                                            'Available Location (min 2, max 5)',
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          SizedBox(height: size * 0.01),
+                                          if (controller
+                                              .selectedAvailableLocations
+                                              .isNotEmpty)
+                                            Wrap(
+                                              spacing: 8,
+                                              runSpacing: 8,
+                                              children: controller
+                                                  .selectedAvailableLocations
+                                                  .map((loc) {
+                                                    return Chip(
+                                                      label: Text(loc),
+                                                      onDeleted: () => controller
+                                                          .removeAvailableLocation(
+                                                            loc,
+                                                          ),
+                                                    );
+                                                  })
+                                                  .toList(),
+                                            ),
+                                          if (controller
+                                                  .selectedAvailableLocations
+                                                  .length <
+                                              5) ...[
+                                            SizedBox(height: size * 0.01),
+                                            Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                Expanded(
+                                                  child: CustomTextField(
+                                                    hint: "Add a location",
+                                                    prefixIcon: Icons
+                                                        .location_on_outlined,
+                                                    fillColor: Colors.white,
+                                                    borderColor:
+                                                        AppColors.primaryLight2,
+                                                    controller: loginController
+                                                        .availableLocationController,
+                                                  ),
+                                                ),
+                                                IconButton(
+                                                  icon: Icon(
+                                                    Icons.add_circle,
+                                                    color: AppColors.primary,
+                                                  ),
+                                                  onPressed: () => controller
+                                                      .addAvailableLocation(),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                          SizedBox(height: size * 0.03),
+                                          DefaultTextStyle(
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.normal,
+                                            ),
+                                            child: CustomDropdown<String>.search(
+                                              hintText: "Select Degree",
+                                              items: controller.degreeList,
+                                              initialItem:
+                                                  controller.degreeList
+                                                      .contains(
+                                                        controller
+                                                            .selectedDegree,
+                                                      )
+                                                  ? controller.selectedDegree
+                                                  : null,
+                                              decoration:
+                                                  CustomDropdownDecoration(
+                                                    hintStyle:
+                                                        AppTextStyles.caption(
+                                                          context,
+                                                          color: AppColors.grey,
+                                                        ),
+                                                    headerStyle:
+                                                        AppTextStyles.caption(
+                                                          context,
+                                                          color: Colors.black,
+                                                        ),
+                                                    listItemStyle:
+                                                        AppTextStyles.caption(
+                                                          context,
+                                                          color: Colors.black,
+                                                        ),
+                                                    closedFillColor:
+                                                        Colors.grey[100],
+                                                    expandedFillColor:
+                                                        Colors.white,
+                                                    closedBorder: Border.all(
+                                                      color: AppColors.white,
+                                                      width: 1.5,
+                                                    ),
+                                                    expandedBorder: Border.all(
+                                                      color: AppColors.primary,
+                                                      width: 1.5,
+                                                    ),
+                                                  ),
+                                              onChanged: (val) {
+                                                controller.selectedDegree = val;
+                                                if (val !=
+                                                    'Other Specialities') {
+                                                  controller
+                                                      .otherDegreeController
+                                                      .clear();
+                                                }
+                                                controller.update();
+                                              },
+                                            ),
+                                          ),
+                                          if (controller.selectedDegree ==
+                                              'Other Specialities') ...[
+                                            SizedBox(height: size * 0.03),
+                                            CustomTextField(
+                                              hint: "Specify Speciality",
+                                              prefixIcon: Icons.edit_outlined,
+                                              fillColor: Colors.white,
+                                              borderColor:
+                                                  AppColors.primaryLight2,
+                                              controller: controller
+                                                  .otherDegreeController,
+                                            ),
+                                          ],
+                                          SizedBox(height: size * 0.03),
+                                        ],
                                       );
                                     },
                                   ),
-                                  SizedBox(height: size * 0.03),
-                                  CustomTextField(
-                                    hint: "PinCode",
-                                    prefixIcon: Icons.pin_outlined,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller:
-                                        loginController.pinCodeController,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 6,
-                                  ),
-                                  if (loginController.selectedUserType ==
-                                      "Job Seekers")
-                                    Column(
-                                      children: [
-                                        SizedBox(height: size * 0.03),
-                                        Text(
-                                          "Job Category Preferences",
-                                          style: AppTextStyles.caption(
-                                            fontWeight: FontWeight.bold,
-                                            context,
-                                          ),
-                                        ),
-                                        SizedBox(height: size * 0.01),
-                                        GetBuilder<JobController>(
-                                          builder: (jobController) {
-                                            final List<MultiSelectItem<String>>
-                                            categoryItems = jobController!
-                                                .jobCategoryAdmin
-                                                .map(
-                                                  (e) =>
-                                                      MultiSelectItem<String>(
-                                                        e.name.trim(),
-                                                        e.name.trim(),
-                                                      ),
-                                                )
-                                                .toList();
-                                            return MultiSelectDialogField<
-                                              String
-                                            >(
-                                              items: categoryItems,
-                                              selectedColor: AppColors.primary,
-                                              initialValue: loginController
-                                                  .selectedCategories,
 
-                                              decoration: BoxDecoration(
-                                                color: Colors.grey[100],
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                border: Border.all(
-                                                  color: AppColors.grey,
-                                                  width: 0.1,
-                                                ),
-                                              ),
-                                              buttonText: Text(
-                                                "Select Job Categories",
-                                                style: AppTextStyles.caption(
-                                                  context,
-                                                  color: AppColors.grey,
-                                                  fontWeight: FontWeight.normal,
-                                                ),
-                                              ),
-                                              onConfirm: (results) {
-                                                loginController
-                                                        .selectedCategories =
-                                                    results;
-                                                loginController.update();
-                                              },
-                                            );
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                  SizedBox(height: size * 0.01),
-                                  if (loginController.selectedUserType !=
-                                      "Job Seekers"&&Api.userInfo.read('userType')!=null)
-                                    CustomTextField(
-                                      hint: "location Link",
-                                      prefixIcon: Icons.pin_drop_outlined,
-                                      fillColor: Colors.white,
-                                      borderColor: AppColors.primaryLight2,
-                                      controller:
-                                          loginController.locationController,
-                                    ),
-                                  SizedBox(height: size * 0.03),
-                                  if (loginController.selectedUserType !=
-                                      "Job Seekers"&&Api.userInfo.read('userType')!=null)
-                                  CustomTextField(
-                                    hint: "Website Link",
-                                    prefixIcon: Icons.language_outlined,
-                                    fillColor: Colors.white,
-                                    borderColor: AppColors.primaryLight2,
-                                    controller:
-                                        loginController.websiteController,
+                                if (loginController.selectedUserType ==
+                                        'Dental Clinic' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Consultant')
+                                  GetBuilder<LoginController>(
+                                    builder: (controller) {
+                                      return Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Course',
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          Row(
+                                            children: controller.courseList
+                                                .map(
+                                                  (course) => Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          right: 12,
+                                                        ),
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        controller
+                                                                .selectedCourse =
+                                                            course;
+                                                        if (course !=
+                                                            'Others') {
+                                                          controller
+                                                              .otherCourseController
+                                                              .clear();
+                                                        }
+                                                        controller.update();
+                                                      },
+                                                      child: Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Radio<String>(
+                                                            value: course,
+                                                            groupValue: controller
+                                                                .selectedCourse,
+                                                            activeColor:
+                                                                AppColors
+                                                                    .primary,
+                                                            materialTapTargetSize:
+                                                                MaterialTapTargetSize
+                                                                    .shrinkWrap,
+                                                            onChanged: (val) {
+                                                              controller
+                                                                      .selectedCourse =
+                                                                  val;
+                                                              if (val !=
+                                                                  'Others') {
+                                                                controller
+                                                                    .otherCourseController
+                                                                    .clear();
+                                                              }
+                                                              controller
+                                                                  .update();
+                                                            },
+                                                          ),
+                                                          Text(
+                                                            course,
+                                                            style:
+                                                                AppTextStyles.caption(
+                                                                  context,
+                                                                ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                                .toList(),
+                                          ),
+                                          if (controller.selectedCourse ==
+                                              'Others') ...[
+                                            SizedBox(height: size * 0.02),
+                                            CustomTextField(
+                                              hint: "Specify Course",
+                                              prefixIcon: Icons.edit_outlined,
+                                              fillColor: Colors.white,
+                                              borderColor:
+                                                  AppColors.primaryLight2,
+                                              controller: controller
+                                                  .otherCourseController,
+                                            ),
+                                          ],
+                                          SizedBox(height: size * 0.03),
+                                          CustomTextField(
+                                            hint:
+                                                "Dental Council Registration Number",
+                                            prefixIcon: Icons.badge_outlined,
+                                            fillColor: Colors.white,
+                                            borderColor:
+                                                AppColors.primaryLight2,
+                                            controller: controller
+                                                .registrationNumberController,
+                                            validator: (value) => null,
+                                          ),
+                                          SizedBox(height: size * 0.03),
+                                        ],
+                                      );
+                                    },
                                   ),
+
+                                if (loginController.selectedUserType != null &&
+                                    loginController.selectedUserType !=
+                                        "Dental Mechanic") ...[
+                                  SizedBox(height: size * 0.02),
+                                  _fileUploadCard(
+                                    title: userTypes(
+                                      loginController.selectedUserType
+                                          .toString(),
+                                    ),
+                                    subtitle: "PDF, JPG or PNG • up to 3 files",
+                                    onTap: () async {
+                                      pickCertificates();
+                                    },
+                                  ),
+                                  SizedBox(height: size * 0.01),
+                                ],
+                                if (loginController.selectedUserType != null &&
+                                    loginController.selectedUserType !=
+                                        "Dental Mechanic") ...[
+                                  SizedBox(
+                                    height:
+                                        loginController.certificates.isNotEmpty
+                                        ? size * 0.35
+                                        : 30,
+                                    child: loginController.certificates.isEmpty
+                                        ? Center(
+                                            child: Text(
+                                              "No certificate selected",
+                                              style: AppTextStyles.caption(
+                                                context,
+                                                color: AppColors.black,
+                                              ),
+                                            ),
+                                          )
+                                        : GridView.builder(
+                                            padding: const EdgeInsets.all(10),
+                                            gridDelegate:
+                                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                                  crossAxisCount: 3,
+                                                  crossAxisSpacing: 10,
+                                                  mainAxisSpacing: 10,
+                                                ),
+                                            itemCount: loginController
+                                                .certificates
+                                                .length,
+                                            itemBuilder: (context, index) {
+                                              final file = loginController
+                                                  .certificates[index];
+                                              final path = file.path;
+                                              final isPdf = path
+                                                  .toLowerCase()
+                                                  .endsWith(".pdf");
+                                              return Stack(
+                                                children: [
+                                                  GestureDetector(
+                                                    onTap: () {
+                                                      Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (_) =>
+                                                              ViewPDFPage(
+                                                                pdfUrl: path,
+                                                              ),
+                                                        ),
+                                                      );
+                                                    },
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            10,
+                                                          ),
+                                                      child: isPdf
+                                                          ? Container(
+                                                              color: Colors
+                                                                  .grey[300],
+                                                              child: const Center(
+                                                                child: Icon(
+                                                                  Icons
+                                                                      .picture_as_pdf,
+                                                                  size: 40,
+                                                                  color: Colors
+                                                                      .red,
+                                                                ),
+                                                              ),
+                                                            )
+                                                          : Image.file(
+                                                              file,
+                                                              fit: BoxFit.cover,
+                                                              width: double
+                                                                  .infinity,
+                                                              height: double
+                                                                  .infinity,
+                                                            ),
+                                                    ),
+                                                  ),
+                                                  Positioned(
+                                                    right: 0,
+                                                    top: 0,
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        setState(() {
+                                                          loginController
+                                                              .certificates
+                                                              .removeAt(index);
+                                                        });
+                                                      },
+                                                      child: const Icon(
+                                                        Icons.cancel,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          ),
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      "** maximum 3 images/pdf allowed",
+                                      style: TextStyle(
+                                        color: Colors.redAccent,
+                                        fontSize: size * 0.019,
+                                        fontWeight: FontWeight.normal,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 5),
                                   Text(
-                                    '**Not Mandatory **',
+                                    '* This field is optional. You can upload your certificate after registration.',
                                     style: AppTextStyles.caption(
                                       context,
                                       color: Colors.redAccent,
                                     ),
                                   ),
-
-                                  SizedBox(height: size * 0.01),
-
-                                  if (loginController.selectedUserType ==
-                                      'Dental Consultant')
-                                    GetBuilder<LoginController>(
-                                      builder: (controller) {
-                                        return Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Available Timing',
+                                ],
+                                //SizedBox(height: size * 0.03),
+                                if (loginController.selectedUserType ==
+                                        'Dental Clinic' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Shop' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Mechanic' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Lab') ...[
+                                  SizedBox(height: size * 0.02),
+                                  _fileUploadCard(
+                                    title: uploadImages(
+                                      loginController.selectedUserType
+                                          .toString(),
+                                    ),
+                                    subtitle: "JPG or PNG • up to 3 images",
+                                    onTap: () async {
+                                      pickImages();
+                                    },
+                                  ),
+                                  SizedBox(height: size * 0.03),
+                                ],
+                                if (loginController.selectedUserType ==
+                                        'Dental Clinic' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Shop' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Mechanic' ||
+                                    loginController.selectedUserType ==
+                                        'Dental Lab') ...[
+                                  SizedBox(
+                                    height: loginController.images.isNotEmpty
+                                        ? size * 0.35
+                                        : 30,
+                                    child: loginController.images.isEmpty
+                                        ? Center(
+                                            child: Text(
+                                              "No images selected",
                                               style: AppTextStyles.caption(
                                                 context,
-                                                fontWeight: FontWeight.bold,
+                                                color: AppColors.black,
                                               ),
                                             ),
-                                            SizedBox(height: size * 0.01),
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: ['Morning', 'Evening'].map((
-                                                timing,
-                                              ) {
-                                                final selected = controller
-                                                    .selectedAvailableTiming
-                                                    .contains(timing);
-                                                return Padding(
-                                                  padding: EdgeInsets.only(
-                                                    bottom: size * 0.02,
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      FilterChip(
-                                                        label: Text(timing),
-                                                        selected: selected,
-                                                        onSelected: (val) {
-                                                          if (val) {
-                                                            controller
-                                                                .selectedAvailableTiming
-                                                                .add(timing);
-                                                          } else {
-                                                            controller
-                                                                .selectedAvailableTiming
-                                                                .remove(timing);
-                                                            controller
-                                                                .timingFrom
-                                                                .remove(timing);
-                                                            controller.timingTo
-                                                                .remove(timing);
-                                                          }
-                                                          controller.update();
-                                                        },
-                                                      ),
-                                                      if (selected) ...[
-                                                        SizedBox(
-                                                          height: size * 0.015,
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            Expanded(
-                                                              child: OutlinedButton(
-                                                                onPressed: () =>
-                                                                    controller
-                                                                        .pickTiming(
-                                                                          context,
-                                                                          timing,
-                                                                          true,
-                                                                        ),
-                                                                child: Text(
-                                                                  controller.timingFrom[timing] !=
-                                                                          null
-                                                                      ? controller.formatTimeOfDay(
-                                                                          controller
-                                                                              .timingFrom[timing],
-                                                                        )
-                                                                      : "From",
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            SizedBox(
-                                                              width:
-                                                                  size * 0.02,
-                                                            ),
-                                                            Expanded(
-                                                              child: OutlinedButton(
-                                                                onPressed: () =>
-                                                                    controller
-                                                                        .pickTiming(
-                                                                          context,
-                                                                          timing,
-                                                                          false,
-                                                                        ),
-                                                                child: Text(
-                                                                  controller.timingTo[timing] !=
-                                                                          null
-                                                                      ? controller.formatTimeOfDay(
-                                                                          controller
-                                                                              .timingTo[timing],
-                                                                        )
-                                                                      : "To",
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ],
-                                                  ),
-                                                );
-                                              }).toList(),
-                                            ),
-                                            SizedBox(height: size * 0.03),
-                                            Text(
-                                              'Available Location (min 2, max 5)',
-                                              style: AppTextStyles.caption(
-                                                context,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            SizedBox(height: size * 0.01),
-                                            if (controller
-                                                .selectedAvailableLocations
-                                                .isNotEmpty)
-                                              Wrap(
-                                                spacing: 8,
-                                                runSpacing: 8,
-                                                children: controller
-                                                    .selectedAvailableLocations
-                                                    .map((loc) {
-                                                      return Chip(
-                                                        label: Text(loc),
-                                                        onDeleted: () => controller
-                                                            .removeAvailableLocation(
-                                                              loc,
-                                                            ),
-                                                      );
-                                                    })
-                                                    .toList(),
-                                              ),
-                                            if (controller
-                                                    .selectedAvailableLocations
-                                                    .length <
-                                                5) ...[
-                                              SizedBox(height: size * 0.01),
-                                              Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
+                                          )
+                                        : GridView.builder(
+                                            padding: const EdgeInsets.all(10),
+                                            gridDelegate:
+                                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                                  crossAxisCount: 3,
+                                                  crossAxisSpacing: 10,
+                                                  mainAxisSpacing: 10,
+                                                ),
+                                            itemCount:
+                                                loginController.images.length,
+                                            itemBuilder: (context, index) {
+                                              return Stack(
                                                 children: [
-                                                  Expanded(
-                                                    child: CustomTextField(
-                                                      hint: "Add a location",
-                                                      prefixIcon:
-                                                          Icons.location_on_outlined,
-                                                      fillColor: Colors.white,
-                                                      borderColor:
-                                                          AppColors.primaryLight2,
-                                                      controller: loginController
-                                                          .availableLocationController,
+                                                  ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
+                                                    child: Image.file(
+                                                      loginController
+                                                          .images[index],
+                                                      fit: BoxFit.cover,
+                                                      width: double.infinity,
+                                                      height: double.infinity,
                                                     ),
                                                   ),
-                                                  IconButton(
-                                                    icon: Icon(
-                                                      Icons.add_circle,
-                                                      color: AppColors.primary,
+                                                  Positioned(
+                                                    right: 0,
+                                                    top: 0,
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        setState(() {
+                                                          loginController.images
+                                                              .removeAt(index);
+                                                        });
+                                                      },
+                                                      child: const Icon(
+                                                        Icons.cancel,
+                                                        color: Colors.white,
+                                                      ),
                                                     ),
-                                                    onPressed: () => controller
-                                                        .addAvailableLocation(),
                                                   ),
                                                 ],
-                                              ),
-                                            ],
-                                            SizedBox(height: size * 0.03),
-                                            DefaultTextStyle(
-                                              style: AppTextStyles.caption(
-                                                context,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal,
-                                              ),
-                                              child: CustomDropdown<String>.search(
-                                                hintText: "Select Degree",
-                                                items: controller.degreeList,
-                                                initialItem:
-                                                    controller.degreeList
-                                                        .contains(
-                                                          controller
-                                                              .selectedDegree,
-                                                        )
-                                                    ? controller.selectedDegree
-                                                    : null,
-                                                decoration:
-                                                    CustomDropdownDecoration(
-                                                      hintStyle:
-                                                          AppTextStyles.caption(
-                                                            context,
-                                                            color:
-                                                                AppColors.grey,
-                                                          ),
-                                                      headerStyle:
-                                                          AppTextStyles.caption(
-                                                            context,
-                                                            color: Colors.black,
-                                                          ),
-                                                      listItemStyle:
-                                                          AppTextStyles.caption(
-                                                            context,
-                                                            color: Colors.black,
-                                                          ),
-                                                      closedFillColor:
-                                                          Colors.grey[100],
-                                                      expandedFillColor:
-                                                          Colors.white,
-                                                      closedBorder: Border.all(
-                                                        color: AppColors.white,
-                                                        width: 1.5,
-                                                      ),
-                                                      expandedBorder:
-                                                          Border.all(
-                                                            color: AppColors
-                                                                .primary,
-                                                            width: 1.5,
-                                                          ),
-                                                    ),
-                                                onChanged: (val) {
-                                                  controller.selectedDegree =
-                                                      val;
-                                                  if (val !=
-                                                      'Other Specialities') {
-                                                    controller
-                                                        .otherDegreeController
-                                                        .clear();
-                                                  }
-                                                  controller.update();
-                                                },
-                                              ),
-                                            ),
-                                            if (controller.selectedDegree ==
-                                                'Other Specialities') ...[
-                                              SizedBox(height: size * 0.03),
-                                              CustomTextField(
-                                                hint: "Specify Speciality",
-                                                prefixIcon:
-                                                    Icons.edit_outlined,
-                                                fillColor: Colors.white,
-                                                borderColor:
-                                                    AppColors.primaryLight2,
-                                                controller: controller
-                                                    .otherDegreeController,
-                                              ),
-                                            ],
-                                            SizedBox(height: size * 0.03),
-                                          ],
-                                        );
-                                      },
-                                    ),
-
+                                              );
+                                            },
+                                          ),
+                                  ),
                                   if (loginController.selectedUserType !=
-                                          null &&
-                                      loginController.selectedUserType !=
-                                          "Dental Mechanic") ...[
-                                    SizedBox(height: size * 0.02),
-                                    _fileUploadCard(
-                                      title: userTypes(
-                                        loginController.selectedUserType
-                                            .toString(),
-                                      ),
-                                      subtitle:
-                                          "PDF, JPG or PNG • up to 3 files",
-                                      onTap: () async {
-                                        pickCertificates();
-                                      },
-                                    ),
-                                    SizedBox(height: size * 0.01),
-                                  ],
-                                  if (loginController.selectedUserType !=
-                                          null &&
-                                      loginController.selectedUserType !=
-                                          "Dental Mechanic") ...[
-                                    SizedBox(
-                                      height:
-                                          loginController
-                                              .certificates
-                                              .isNotEmpty
-                                          ? size * 0.35
-                                          : 30,
-                                      child:
-                                          loginController.certificates.isEmpty
-                                          ? Center(
-                                              child: Text(
-                                                "No certificate selected",
-                                                style: AppTextStyles.caption(
-                                                  context,
-                                                  color: AppColors.black,
-                                                ),
-                                              ),
-                                            )
-                                          : GridView.builder(
-                                              padding: const EdgeInsets.all(10),
-                                              gridDelegate:
-                                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                                    crossAxisCount: 3,
-                                                    crossAxisSpacing: 10,
-                                                    mainAxisSpacing: 10,
-                                                  ),
-                                              itemCount: loginController
-                                                  .certificates
-                                                  .length,
-                                              itemBuilder: (context, index) {
-                                                final file = loginController
-                                                    .certificates[index];
-                                                final path = file.path;
-                                                final isPdf = path
-                                                    .toLowerCase()
-                                                    .endsWith(".pdf");
-                                                return Stack(
-                                                  children: [
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                            builder: (_) =>
-                                                                ViewPDFPage(
-                                                                  pdfUrl: path,
-                                                                ),
-                                                          ),
-                                                        );
-                                                      },
-                                                      child: ClipRRect(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              10,
-                                                            ),
-                                                        child: isPdf
-                                                            ? Container(
-                                                                color: Colors
-                                                                    .grey[300],
-                                                                child: const Center(
-                                                                  child: Icon(
-                                                                    Icons
-                                                                        .picture_as_pdf,
-                                                                    size: 40,
-                                                                    color: Colors
-                                                                        .red,
-                                                                  ),
-                                                                ),
-                                                              )
-                                                            : Image.file(
-                                                                file,
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                                width: double
-                                                                    .infinity,
-                                                                height: double
-                                                                    .infinity,
-                                                              ),
-                                                      ),
-                                                    ),
-                                                    Positioned(
-                                                      right: 0,
-                                                      top: 0,
-                                                      child: GestureDetector(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            loginController
-                                                                .certificates
-                                                                .removeAt(
-                                                                  index,
-                                                                );
-                                                          });
-                                                        },
-                                                        child: const Icon(
-                                                          Icons.cancel,
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                );
-                                              },
-                                            ),
-                                    ),
+                                      "Job Seekers")
                                     Center(
                                       child: Text(
-                                        "** maximum 3 images/pdf allowed",
+                                        "** maximum 3 images allowed **",
                                         style: TextStyle(
                                           color: Colors.redAccent,
                                           fontSize: size * 0.019,
@@ -1622,545 +1867,481 @@ class _RegisterPageState extends State<RegisterPage> {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 5),
-                                    Text(
-                                      '* This field is optional. You can upload your certificate after registration.',
-                                      style: AppTextStyles.caption(
-                                        context,
-                                        color: Colors.redAccent,
-                                      ),
-                                    ),
-                                  ],
-                                  //SizedBox(height: size * 0.03),
-                                  if (loginController.selectedUserType ==
-                                          'Dental Clinic' ||
-                                      loginController.selectedUserType ==
-                                          'Dental Shop' ||
-                                      loginController.selectedUserType ==
-                                          'Dental Mechanic' ||
-                                      loginController.selectedUserType ==
-                                          'Dental Lab') ...[
-                                    SizedBox(height: size * 0.02),
-                                    _fileUploadCard(
-                                      title: uploadImages(
-                                        loginController.selectedUserType
-                                            .toString(),
-                                      ),
-                                      subtitle:
-                                          "JPG or PNG • up to 3 images",
-                                      onTap: () async {
-                                        pickImages();
-                                      },
-                                    ),
-                                    SizedBox(height: size * 0.03),
-                                  ],
-                                  if (loginController.selectedUserType ==
-                                          'Dental Clinic' ||
-                                      loginController.selectedUserType ==
-                                          'Dental Shop' ||
-                                      loginController.selectedUserType ==
-                                          'Dental Mechanic' ||
-                                      loginController.selectedUserType ==
-                                          'Dental Lab') ...[
-                                    SizedBox(
-                                      height: loginController.images.isNotEmpty
-                                          ? size * 0.35
-                                          : 30,
-                                      child: loginController.images.isEmpty
-                                          ? Center(
-                                              child: Text(
-                                                "No images selected",
-                                                style: AppTextStyles.caption(
-                                                  context,
-                                                  color: AppColors.black,
-                                                ),
-                                              ),
+                                ],
+                                SizedBox(height: size * 0.03),
+                                GetBuilder<LoginController>(
+                                  builder: (controller) {
+                                    final bool hasLogoImage =
+                                        controller.logoImages.isNotEmpty ||
+                                        controller.logoImage.isNotEmpty;
+                                    if (!hasLogoImage) {
+                                      return _fileUploadCard(
+                                        title:
+                                            loginController.selectedUserType ==
+                                                "Job Seekers"
+                                            ? "Upload Profile Image"
+                                            : "Upload Logo Image",
+                                        subtitle: "JPG or PNG • 1 image",
+                                        onTap: () => pickSingleImage1(),
+                                      );
+                                    }
+                                    return SizedBox(
+                                      height: size * 0.35,
+                                      child: controller.logoImages.isNotEmpty
+                                          ? _buildSingleImageWidget1(
+                                              file: controller.logoImages.first,
                                             )
-                                          : GridView.builder(
-                                              padding: const EdgeInsets.all(10),
-                                              gridDelegate:
-                                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                                    crossAxisCount: 3,
-                                                    crossAxisSpacing: 10,
-                                                    mainAxisSpacing: 10,
-                                                  ),
-                                              itemCount:
-                                                  loginController.images.length,
-                                              itemBuilder: (context, index) {
-                                                return Stack(
-                                                  children: [
-                                                    ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            10,
-                                                          ),
-                                                      child: Image.file(
-                                                        loginController
-                                                            .images[index],
-                                                        fit: BoxFit.cover,
-                                                        width: double.infinity,
-                                                        height: double.infinity,
-                                                      ),
-                                                    ),
-                                                    Positioned(
-                                                      right: 0,
-                                                      top: 0,
-                                                      child: GestureDetector(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            loginController
-                                                                .images
-                                                                .removeAt(
-                                                                  index,
-                                                                );
-                                                          });
-                                                        },
-                                                        child: const Icon(
-                                                          Icons.cancel,
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                );
-                                              },
+                                          : _buildSingleImageWidget1(
+                                              url: controller.logoImage.first,
                                             ),
-                                    ),
-                                    if (loginController.selectedUserType !=
-                                        "Job Seekers")
-                                      Center(
-                                        child: Text(
-                                          "** maximum 3 images allowed **",
-                                          style: TextStyle(
-                                            color: Colors.redAccent,
-                                            fontSize: size * 0.019,
-                                            fontWeight: FontWeight.normal,
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                  SizedBox(height: size * 0.03),
-                                  Text(
-                                    loginController.selectedUserType ==
-                                            "Job Seekers"
-                                        ? "Upload Profile Image"
-                                        : "Upload Logo Image",
-                                    style: AppTextStyles.caption(
-                                      fontWeight: FontWeight.bold,
-                                      context,
-                                    ),
-                                  ),
-                                  SizedBox(height: size * 0.03),
+                                    );
+                                  },
+                                ),
+                                SizedBox(height: size * 0.03),
 
-                                  SizedBox(
-                                    height: size * 0.5,
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 54,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      color: AppColors.primary,
+                                    ),
                                     child: GetBuilder<LoginController>(
                                       builder: (controller) {
-                                        if (controller.logoImages.isNotEmpty) {
-                                          final File file =
-                                              controller.logoImages.first;
-                                          return _buildSingleImageWidget1(
-                                            file: file,
-                                          );
-                                        }
-                                        if (controller.logoImage.isNotEmpty) {
-                                          //final AppImage img = controller.logoImage.first;
-                                          final img =
-                                              controller.logoImage.first;
-                                          return _buildSingleImageWidget1(
-                                            url: img,
-                                          );
-                                        }
-                                        return GestureDetector(
-                                          onTap: () => pickSingleImage1(),
-                                          child: Container(
-                                            decoration: BoxDecoration(
+                                        return ElevatedButton(
+                                          onPressed: controller.isLoading
+                                              ? null
+                                              : () async {
+                                                  if (_formKeyRegister
+                                                      .currentState!
+                                                      .validate()) {
+                                                    final position =
+                                                        await LocationService.getCurrentLocation();
+                                                    if (position == null) {
+                                                      return;
+                                                    }
+                                                    debugPrint(
+                                                      'User location: Lat ${position.latitude}, Lng ${position.longitude}',
+                                                    );
+                                                    print(
+                                                      "FULL NAME = ${loginController.fullNameController.text}",
+                                                    );
+                                                    print(
+                                                      "MOBILE = ${loginController.mobileController.text}",
+                                                    );
+                                                    print(
+                                                      "EMAIL = ${loginController.emailController.text}",
+                                                    );
+                                                    print(
+                                                      "STATE = ${loginController.selectedState.toString()}",
+                                                    );
+                                                    print(
+                                                      "DISTRICT = ${loginController.selectedDistrict.toString()}",
+                                                    );
+                                                    print(
+                                                      "CITY = ${loginController.selectedTaluka.toString()}",
+                                                    );
+                                                    print(
+                                                      "PINCODE = ${loginController.selectedVillage.toString()}",
+                                                    );
+                                                    print(
+                                                      "LAB NAME = ${loginController.typeNameController.text}",
+                                                    );
+                                                    print(
+                                                      "IMAGES = ${loginController.images}",
+                                                    );
+                                                    print(
+                                                      'logo${loginController.logoImages}',
+                                                    );
+                                                    print(
+                                                      "CERTIFICATES = ${loginController.certificates}",
+                                                    );
+                                                    print(
+                                                      'dob ${loginController.dobController}',
+                                                    );
+                                                    if (loginController
+                                                            .selectedUserType ==
+                                                        null) {
+                                                      showCustomToast(
+                                                        context,
+                                                        "Please Select usertype",
+                                                      );
+                                                    }
+                                                    if (loginController
+                                                            .selectedState ==
+                                                        null) {
+                                                      showCustomToast(
+                                                        context,
+                                                        "Please  Select State",
+                                                      );
+                                                    }
+                                                    if (loginController
+                                                            .selectedDistrict ==
+                                                        null) {
+                                                      showCustomToast(
+                                                        context,
+                                                        "Please Select District",
+                                                      );
+                                                    }
+                                                    if (loginController
+                                                            .selectedTaluka ==
+                                                        null) {
+                                                      showCustomToast(
+                                                        context,
+                                                        "Please Select Taluka",
+                                                      );
+                                                    }
+                                                    if (loginController
+                                                            .selectedVillage ==
+                                                        null) {
+                                                      showCustomToast(
+                                                        context,
+                                                        "Please Select Village",
+                                                      );
+                                                    }
+                                                    if ((loginController
+                                                                .selectedUserType ==
+                                                            'Dental Consultant'
+                                                        // loginController
+                                                        //         .selectedUserType ==
+                                                        //     'Dental Lab'
+                                                        ) &&
+                                                        loginController
+                                                                .selectedAvailableLocations
+                                                                .length <
+                                                            2) {
+                                                      showCustomToast(
+                                                        context,
+                                                        "Please add at least 2 available locations",
+                                                      );
+                                                      return;
+                                                    }
+                                                    Future<List<Uint8List>>
+                                                    convertFilesToBytes(
+                                                      List<File> files,
+                                                    ) async {
+                                                      return await Future.wait(
+                                                        files.map(
+                                                          (file) => file
+                                                              .readAsBytes(),
+                                                        ),
+                                                      );
+                                                    }
+
+                                                    final imageBytes =
+                                                        loginController
+                                                                .selectedUserType ==
+                                                            "Job Seekers"
+                                                        ? await convertFilesToBytes(
+                                                            controller
+                                                                .logoImages,
+                                                          )
+                                                        : await convertFilesToBytes(
+                                                            loginController
+                                                                .images,
+                                                          );
+
+                                                    final logoBytes =
+                                                        loginController
+                                                                .selectedUserType !=
+                                                            "Job Seekers"
+                                                        ? await convertFilesToBytes(
+                                                            controller
+                                                                .logoImages,
+                                                          )
+                                                        : [];
+                                                    final certBytes =
+                                                        await convertFilesToBytes(
+                                                          loginController
+                                                              .certificates,
+                                                        );
+                                                    // final userType1 =
+                                                    //     loginController
+                                                    //         .selectedUserType ??
+                                                    //     "";
+                                                    // print(
+                                                    //   'curreNT USER${userType1}',
+                                                    // );
+                                                    final prefs =
+                                                        await SharedPreferences.getInstance();
+                                                    await prefs.remove(
+                                                      professionalKeyStorage,
+                                                    );
+                                                    await prefs.remove(
+                                                      professionalTypeStorage,
+                                                    );
+                                                    //print('usertype${loginController.selectedUserType} married${loginController.selectedMartialStatus!}');
+                                                    final confirmed =
+                                                        await _showConfirmDetailsDialog();
+                                                    if (!confirmed) return;
+                                                    await loginController.registerUser(
+                                                      userId: "0",
+                                                      userType: Api.userInfo
+                                                          .read('userType'),
+                                                      //userType1,
+                                                      fullName: loginController
+                                                          .fullNameController
+                                                          .text,
+                                                      dob: loginController
+                                                          .dobController
+                                                          .text,
+                                                      mobile: loginController
+                                                          .mobileController
+                                                          .text,
+                                                      email: loginController
+                                                          .emailController
+                                                          .text,
+                                                      confirmPassword:
+                                                          loginController
+                                                              .confirmPasswordController
+                                                              .text,
+                                                      addressLine1:
+                                                          loginController
+                                                              .addressLine1Controller
+                                                              .text ??
+                                                          '',
+                                                      addressLine2:
+                                                          loginController
+                                                              .addressLine2Controller
+                                                              .text ??
+                                                          '',
+                                                      taluk:
+                                                          loginController
+                                                              .selectedState ??
+                                                          '',
+                                                      district:
+                                                          loginController
+                                                              .selectedDistrict ??
+                                                          '',
+                                                      city:
+                                                          loginController
+                                                              .selectedTaluka ??
+                                                          '',
+                                                      area:
+                                                          loginController
+                                                              .selectedVillage ??
+                                                          '',
+                                                      pinCode: loginController
+                                                          .pinCodeController
+                                                          .text,
+                                                      // typeName:
+                                                      //     loginController
+                                                      //         .typeNameController
+                                                      //         .text ??
+                                                      //     "",
+                                                      //image: loginController.selectedUserType=="Job Seekers"?controller.logoImages ?? []:loginController.images ?? [],
+                                                      image:
+                                                          loginController
+                                                                  .selectedUserType ==
+                                                              "Job Seekers"
+                                                          ? logoBytes ?? []
+                                                          : imageBytes ?? [],
+                                                      certificate: certBytes,
+                                                      //loginController.certificates ?? [],
+                                                      // location: loginController.locationController.text,
+                                                      // website: loginController.websiteController.text,
+                                                      description:
+                                                          loginController
+                                                              .descriptionController
+                                                              .text ??
+                                                          "N/A",
+                                                      //logoImage: loginController.selectedUserType!="Job Seekers"?controller.logoImages ?? []:[],
+                                                      logoImage:
+                                                          loginController
+                                                                  .selectedUserType !=
+                                                              "Job Seekers"
+                                                          ? logoBytes ?? []
+                                                          : [],
+                                                      latitude:
+                                                          loginController
+                                                              .latitude
+                                                              .toString() ??
+                                                          "",
+                                                      longitude:
+                                                          loginController
+                                                              .longitude
+                                                              .toString() ??
+                                                          "",
+                                                      jobCategory: loginController
+                                                          .selectedCategories,
+                                                      isAdmin: "false",
+                                                      details: {
+                                                        "gender":
+                                                            loginController
+                                                                .selectedGender ??
+                                                            "",
+                                                        if (loginController
+                                                                    .selectedUserType ==
+                                                                'Dental Clinic' ||
+                                                            loginController
+                                                                    .selectedUserType ==
+                                                                'Dental Consultant') ...{
+                                                          "course":
+                                                              loginController
+                                                                  .selectedCourse ??
+                                                              "",
+                                                          "otherCourse":
+                                                              loginController
+                                                                  .otherCourseController
+                                                                  .text,
+                                                          "registrationNumber":
+                                                              loginController
+                                                                  .registrationNumberController
+                                                                  .text,
+                                                        },
+                                                        if (loginController
+                                                                    .selectedUserType ==
+                                                                'Dental Consultant' ||
+                                                            loginController
+                                                                    .selectedUserType ==
+                                                                'Dental Lab') ...{
+                                                          "availableTiming":
+                                                              loginController
+                                                                  .buildAvailableTimingPayload(),
+                                                          "availableLocations":
+                                                              loginController
+                                                                  .selectedAvailableLocations,
+                                                          "degreeName":
+                                                              loginController
+                                                                  .selectedDegree ??
+                                                              "",
+                                                          "otherDegree":
+                                                              loginController
+                                                                  .otherDegreeController
+                                                                  .text,
+                                                        },
+                                                      },
+                                                      context: context,
+                                                    );
+                                                  }
+                                                },
+                                          style: ElevatedButton.styleFrom(
+                                            shape: RoundedRectangleBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(10),
-                                              border: Border.all(
-                                                color: Colors.grey,
-                                              ),
-                                              color: Colors.grey.shade200,
+                                                  BorderRadius.circular(14),
                                             ),
-                                            child: const Center(
-                                              child: Icon(
-                                                Icons.add,
-                                                size: 40,
-                                                color: Colors.grey,
-                                              ),
-                                            ),
+                                            backgroundColor:
+                                                AppColors.transparent,
                                           ),
+                                          child: controller.isLoading
+                                              ? const SizedBox(
+                                                  height: 22,
+                                                  width: 22,
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                        strokeWidth: 2,
+                                                        color: Colors.white,
+                                                      ),
+                                                )
+                                              : Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      "Register",
+                                                      style: AppTextStyles.body(
+                                                        context,
+                                                        color: AppColors.white,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    const Icon(
+                                                      Icons
+                                                          .arrow_forward_rounded,
+                                                      color: AppColors.white,
+                                                      size: 18,
+                                                    ),
+                                                  ],
+                                                ),
                                         );
                                       },
                                     ),
                                   ),
-                                  SizedBox(height: size * 0.03),
+                                ),
+                                SizedBox(height: size * 0.03),
 
-                                  SizedBox(
-                                    width: double.infinity,
-                                    height: 54,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
-                                        color: AppColors.primary,
-                                      ),
-                                      child: GetBuilder<LoginController>(
-                                        builder: (controller) {
-                                          return ElevatedButton(
-                                            onPressed: controller.isLoading
-                                                ? null
-                                                : () async {
-                                                    if (_formKeyRegister
-                                                        .currentState!
-                                                        .validate()) {
-                                                      final position =
-                                                          await LocationService.getCurrentLocation();
-                                                      if (position == null) {
-                                                        return;
-                                                      }
-                                                      debugPrint(
-                                                        'User location: Lat ${position.latitude}, Lng ${position.longitude}',
-                                                      );
-                                                      print(
-                                                        "FULL NAME = ${loginController.fullNameController.text}",
-                                                      );
-                                                      print(
-                                                        "MOBILE = ${loginController.mobileController.text}",
-                                                      );
-                                                      print(
-                                                        "EMAIL = ${loginController.emailController.text}",
-                                                      );
-                                                      print(
-                                                        "STATE = ${loginController.selectedState.toString()}",
-                                                      );
-                                                      print(
-                                                        "DISTRICT = ${loginController.selectedDistrict.toString()}",
-                                                      );
-                                                      print(
-                                                        "CITY = ${loginController.selectedTaluka.toString()}",
-                                                      );
-                                                      print(
-                                                        "PINCODE = ${loginController.selectedVillage.toString()}",
-                                                      );
-                                                      print(
-                                                        "LAB NAME = ${loginController.typeNameController.text}",
-                                                      );
-                                                      print(
-                                                        "IMAGES = ${loginController.images}",
-                                                      );
-                                                      print(
-                                                        'logo${loginController.logoImages}',
-                                                      );
-                                                      print(
-                                                        "CERTIFICATES = ${loginController.certificates}",
-                                                      );
-                                                      print(
-                                                        'dob ${loginController.dobController}',
-                                                      );
-                                                      if (loginController
-                                                              .selectedUserType ==
-                                                          null) {
-                                                        showCustomToast(
-                                                          context,
-                                                          "Please Select usertype",
-                                                        );
-                                                      }
-                                                      if (loginController
-                                                              .selectedState ==
-                                                          null) {
-                                                        showCustomToast(
-                                                          context,
-                                                          "Please  Select State",
-                                                        );
-                                                      }
-                                                      if (loginController
-                                                              .selectedDistrict ==
-                                                          null) {
-                                                        showCustomToast(
-                                                          context,
-                                                          "Please Select District",
-                                                        );
-                                                      }
-                                                      if (loginController
-                                                              .selectedTaluka ==
-                                                          null) {
-                                                        showCustomToast(
-                                                          context,
-                                                          "Please Select Taluka",
-                                                        );
-                                                      }
-                                                      if (loginController
-                                                              .selectedVillage ==
-                                                          null) {
-                                                        showCustomToast(
-                                                          context,
-                                                          "Please Select Village",
-                                                        );
-                                                      }
-                                                      if ((loginController
-                                                                      .selectedUserType ==
-                                                                  'Dental Consultant' ||
-                                                              loginController
-                                                                      .selectedUserType ==
-                                                                  'Dental Lab') &&
-                                                          loginController
-                                                                  .selectedAvailableLocations
-                                                                  .length <
-                                                              2) {
-                                                        showCustomToast(
-                                                          context,
-                                                          "Please add at least 2 available locations",
-                                                        );
-                                                        return;
-                                                      }
-                                                      Future<List<Uint8List>>
-                                                      convertFilesToBytes(
-                                                        List<File> files,
-                                                      ) async {
-                                                        return await Future.wait(
-                                                          files.map(
-                                                            (file) => file
-                                                                .readAsBytes(),
-                                                          ),
-                                                        );
-                                                      }
-
-                                                      final imageBytes =
-                                                          loginController
-                                                                  .selectedUserType ==
-                                                              "Job Seekers"
-                                                          ? await convertFilesToBytes(
-                                                              controller
-                                                                  .logoImages,
-                                                            )
-                                                          : await convertFilesToBytes(
-                                                              loginController
-                                                                  .images,
-                                                            );
-
-                                                      final logoBytes =
-                                                          loginController
-                                                                  .selectedUserType !=
-                                                              "Job Seekers"
-                                                          ? await convertFilesToBytes(
-                                                              controller
-                                                                  .logoImages,
-                                                            )
-                                                          : [];
-                                                      final certBytes =
-                                                          await convertFilesToBytes(
-                                                            loginController
-                                                                .certificates,
-                                                          );
-                                                      // final userType1 =
-                                                      //     loginController
-                                                      //         .selectedUserType ??
-                                                      //     "";
-                                                      // print(
-                                                      //   'curreNT USER${userType1}',
-                                                      // );
-                                                      final prefs =
-                                                          await SharedPreferences.getInstance();
-                                                      await prefs.remove(
-                                                        professionalKeyStorage,
-                                                      );
-                                                      await prefs.remove(
-                                                        professionalTypeStorage,
-                                                      );
-                                                      //print('usertype${loginController.selectedUserType} married${loginController.selectedMartialStatus!}');
-                                                      final confirmed =
-                                                          await _showConfirmDetailsDialog();
-                                                      if (!confirmed) return;
-                                                      await loginController.registerUser(
-                                                        userId: "0",
-                                                        userType:Api.userInfo.read('userType'),
-                                                        //userType1,
-                                                        fullName: loginController
-                                                            .fullNameController
-                                                            .text,
-                                                        dob: loginController
-                                                            .dobController
-                                                            .text,
-                                                        mobile: loginController.mobileController.text,
-                                                        email: loginController.emailController.text,
-                                                        confirmPassword: loginController.confirmPasswordController.text,
-                                                        addressLine1: loginController.addressLine1Controller.text ?? '',
-                                                        addressLine2: loginController.addressLine2Controller.text ?? '',
-                                                        taluk: loginController.selectedState ?? '',
-                                                        district: loginController.selectedDistrict ?? '',
-                                                        city: loginController.selectedTaluka ?? '',
-                                                        area: loginController.selectedVillage ?? '',
-                                                        pinCode: loginController.pinCodeController.text,
-                                                        // typeName:
-                                                        //     loginController
-                                                        //         .typeNameController
-                                                        //         .text ??
-                                                        //     "",
-                                                        //image: loginController.selectedUserType=="Job Seekers"?controller.logoImages ?? []:loginController.images ?? [],
-                                                        image: loginController.selectedUserType == "Job Seekers" ? logoBytes ?? [] : imageBytes ?? [],
-                                                        certificate: certBytes,
-                                                        //loginController.certificates ?? [],
-                                                        location: loginController.locationController.text,
-                                                        website: loginController.websiteController.text,
-                                                        description: loginController.descriptionController.text ?? "N/A",
-                                                        //logoImage: loginController.selectedUserType!="Job Seekers"?controller.logoImages ?? []:[],
-                                                        logoImage: loginController.selectedUserType != "Job Seekers" ? logoBytes ?? [] : [],
-                                                        latitude: loginController.latitude.toString() ?? "",
-                                                        longitude: loginController.longitude.toString() ?? "",
-                                                        jobCategory: loginController.selectedCategories,
-                                                        isAdmin: "false",
-                                                        details:
-                                                            (loginController.selectedUserType == 'Dental Consultant' ||
-                                                                loginController.selectedUserType == 'Dental Lab')
-                                                            ? {
-                                                                "availableTiming":
-                                                                    loginController
-                                                                        .buildAvailableTimingPayload(),
-                                                                "availableLocations":
-                                                                    loginController
-                                                                        .selectedAvailableLocations,
-                                                                "degreeName":
-                                                                    loginController
-                                                                        .selectedDegree ??
-                                                                    "",
-                                                                "otherDegree":
-                                                                    loginController
-                                                                        .otherDegreeController
-                                                                        .text,
-                                                              }
-                                                            : null,
-                                                        context: context,
-                                                      );
-                                                    }
-                                                  },
-                                            style: ElevatedButton.styleFrom(
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(14),
-                                              ),
-                                              backgroundColor:
-                                                  AppColors.transparent,
-                                            ),
-                                            child: controller.isLoading
-                                                ? const SizedBox(
-                                                    height: 22,
-                                                    width: 22,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                          strokeWidth: 2,
-                                                          color: Colors.white,
-                                                        ),
-                                                  )
-                                                : Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Text(
-                                                        "Register",
-                                                        style: AppTextStyles.body(
-                                                          context,
-                                                          color:
-                                                              AppColors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 8),
-                                                      const Icon(
-                                                        Icons.arrow_forward_rounded,
-                                                        color: AppColors.white,
-                                                        size: 18,
-                                                      ),
-                                                    ],
-                                                  ),
-                                          );
-                                        },
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Divider(
+                                        color: AppColors.primaryLight2,
+                                        thickness: 1,
                                       ),
                                     ),
-                                  ),
-                                  SizedBox(height: size * 0.03),
-
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Divider(
-                                          color: AppColors.primaryLight2,
-                                          thickness: 1,
-                                        ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
                                       ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                        ),
-                                        child: Text(
-                                          "Your information is safe with us",
-                                          textAlign: TextAlign.center,
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            color: AppColors.grey,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Divider(
-                                          color: AppColors.primaryLight2,
-                                          thickness: 1,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: size * 0.03),
-
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        "Already have an account? ",
+                                      child: Text(
+                                        "Your information is safe with us",
+                                        textAlign: TextAlign.center,
                                         style: AppTextStyles.caption(
                                           context,
-                                          color: Colors.black54,
-                                        ),
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          Get.toNamed('/loginPage');
-                                        },
-                                        child: Text(
-                                          "Sign in here",
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            color: AppColors.black,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 12),
-
-                                  Center(
-                                    child: TextButton(
-                                      onPressed: () {
-                                        Get.toNamed('/patientDashboard');
-                                      },
-                                      child: Text(
-                                        "Back To Home",
-                                        style: AppTextStyles.body(
-                                          context,
-                                          color: AppColors.primary,
-                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.grey,
                                         ),
                                       ),
                                     ),
+                                    Expanded(
+                                      child: Divider(
+                                        color: AppColors.primaryLight2,
+                                        thickness: 1,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: size * 0.03),
+
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      "Already have an account? ",
+                                      style: AppTextStyles.caption(
+                                        context,
+                                        color: Colors.black54,
+                                      ),
+                                    ),
+                                    GestureDetector(
+                                      onTap: () {
+                                        Get.toNamed('/loginPage');
+                                      },
+                                      child: Text(
+                                        "Sign in here",
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          color: AppColors.black,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+
+                                Center(
+                                  child: TextButton(
+                                    onPressed: () {
+                                      Get.toNamed('/patientDashboard');
+                                    },
+                                    child: Text(
+                                      "Back To Home",
+                                      style: AppTextStyles.body(
+                                        context,
+                                        color: AppColors.primary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ),
-                                  const SizedBox(height: 60),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(height: 60),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

@@ -12,6 +12,7 @@ import 'package:locate_your_dentist/modules/dashboard/jobController.dart';
 import 'package:get/get.dart';
 import 'package:locate_your_dentist/modules/notification_page/notificationController.dart';
 import 'package:locate_your_dentist/modules/plans/plan_controller.dart';
+import 'package:locate_your_dentist/modules/auth/login_screen/service_locations.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import '../../web_modules/job_seekers/view_jobWebinar_web.dart';
 
@@ -19,7 +20,11 @@ class _HoverLift extends StatefulWidget {
   final Widget child;
   final double liftScale;
   final BorderRadius? borderRadius;
-  const _HoverLift({required this.child, this.liftScale = 1.02, this.borderRadius});
+  const _HoverLift({
+    required this.child,
+    this.liftScale = 1.02,
+    this.borderRadius,
+  });
 
   @override
   State<_HoverLift> createState() => _HoverLiftState();
@@ -87,15 +92,22 @@ class DentalClinicDashboard extends StatefulWidget {
   @override
   State<DentalClinicDashboard> createState() => _DentalClinicDashboardState();
 }
+
 class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final TextEditingController searchController=TextEditingController();
-  final jobController=Get.put(JobController());
-  final loginController=Get.put(LoginController());
-  final notificationController=Get.put(NotificationController());
-  final planController=Get.put(PlanController());
+  final TextEditingController searchController = TextEditingController();
+  final jobController = Get.put(JobController());
+  final loginController = Get.put(LoginController());
+  final notificationController = Get.put(NotificationController());
+  final planController = Get.put(PlanController());
   List<ProfileModel> filteredProfiles = [];
-  List<String> title=["Dental Shop","Dental Lab","Dental Mechanic","Dental Consultant","Job Posts/Webinars"];
+  List<String> title = [
+    "Dental Shop",
+    "Dental Lab",
+    "Dental Mechanic",
+    "Dental Consultant",
+    "Job Posts/Webinars",
+  ];
 
   final List<List<Color>> _tileColors = const [
     [Color(0xFF6C63FF), Color(0xFF9C88FF)],
@@ -118,24 +130,41 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
         return Icons.category_rounded;
     }
   }
-
   @override
   void initState() {
     super.initState();
     _refresh();
   }
+
+  Future<void> getLocation() async {
+    final position = await LocationService.getCurrentLocation();
+    if (position != null) {
+      loginController.latitude = position.latitude;
+      loginController.longitude = position.longitude;
+      final address = await LocationService.getAddressFromLatLng(
+        loginController.latitude!,
+        loginController.longitude!,
+      );
+      planController.currentLocation = address;
+      loginController.update();
+    }
+  }
+
   Future<void> _refresh() async {
     await getLocation();
-   await  jobController.getJobListAdmin(context);
-   await  jobController.getWebinarListAdmin(context);
-   await  notificationController.getNotificationListAdmin(context);
-   await  planController.checkPlansStatus(Api.userInfo.read('userId')??"",context);
-   await loginController.getBranchDetails(context);
-   final userId = Api.userInfo.read('userId') ?? '';
-   if (userId.isNotEmpty) {
-     Api.userInfo.write('selectUId', userId);
-     await loginController.getProfileByUserId(userId, context);
-   }
+    await jobController.getJobListAdmin(context);
+    await jobController.getWebinarListAdmin(context);
+    await notificationController.getNotificationListAdmin(context);
+    await planController.checkPlansStatus(
+      Api.userInfo.read('userId') ?? "",
+      context,
+    );
+    await loginController.getBranchDetails(context);
+    final userId = Api.userInfo.read('userId') ?? '';
+    if (userId.isNotEmpty) {
+      Api.userInfo.write('selectUId', userId);
+      await loginController.getProfileByUserId(userId, context);
+    }
   }
 
   Future<void> _onCategoryTap(String category) async {
@@ -143,12 +172,12 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
       Get.toNamed('/viewJobWebinarPage');
     } else {
       Api.userInfo.write('sUserType', category);
-
       await loginController.getProfileDetails(
         category,
         '',
         [],
-        [],[],
+        [],
+        [],
         'true',
         '',
         '',
@@ -180,7 +209,8 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
               String userType = Api.userInfo.read('sUserType');
               print("ssuser$userType");
               filteredProfiles.map((e) => searchController.text.toString());
-              String distance = loginController.selectedDistance1.toString() ?? "0";
+              String distance =
+                  loginController.selectedDistance1.toString() ?? "0";
               if (distance != "0") {
                 await getLocation();
               } else {
@@ -189,15 +219,16 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
               }
 
               String safeLat =
-              (distance != "0" && loginController.latitude != null)
+                  (distance != "0" && loginController.latitude != null)
                   ? loginController.latitude.toString()
                   : "";
 
               String safeLng =
-              (distance != "0" && loginController.longitude != null)
+                  (distance != "0" && loginController.longitude != null)
                   ? loginController.longitude.toString()
                   : "";
-              final effectiveUserType = loginController.filterUserType ?? userType ?? "";
+              final effectiveUserType =
+                  loginController.filterUserType ?? userType ?? "";
               final filterDegree = effectiveUserType == 'Dental Consultant'
                   ? loginController.filterSelectedDegree
                   : null;
@@ -211,18 +242,26 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                 effectiveUserType,
                 loginController.selectedState,
                 loginController.selectedDistricts,
-                loginController.selectedTalukas,loginController.selectedVillages,"true",safeLat,safeLng, distance,'',
+                loginController.selectedTalukas,
+                loginController.selectedVillages,
+                "true",
+                safeLat,
+                safeLng,
+                distance,
+                '',
                 context,
-                degreeName: filterDegree, availableLocations: filterLocations, availableTiming: filterTiming,
+                degreeName: filterDegree,
+                availableLocations: filterLocations,
+                availableTiming: filterTiming,
               );
               Get.back();
             },
             onReset: () {
               setState(() {
                 loginController.selectedArea = null;
-                loginController.selectedUserType=null;
-                loginController.selectedState=null;
-                loginController.selectedDistrict=null;
+                loginController.selectedUserType = null;
+                loginController.selectedState = null;
+                loginController.selectedDistrict = null;
                 loginController.resetUserTypeFilters();
               });
             },
@@ -282,20 +321,29 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
     );
   }
 
-  Widget _sectionHeading({required IconData icon, required String text, String? trailing}) {
+  Widget _sectionHeading({
+    required IconData icon,
+    required String text,
+    String? trailing,
+  }) {
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [AppColors.primary, AppColors.secondary]),
+            gradient: const LinearGradient(
+              colors: [AppColors.primary, AppColors.secondary],
+            ),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(icon, size: 16, color: Colors.white),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(text, style: AppTextStyles.subtitle(context, color: AppColors.black)),
+          child: Text(
+            text,
+            style: AppTextStyles.subtitle(context, color: AppColors.black),
+          ),
         ),
         if (trailing != null)
           Container(
@@ -304,7 +352,14 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
               color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Text(trailing, style: AppTextStyles.caption(context, color: AppColors.primary, fontWeight: FontWeight.bold)),
+            child: Text(
+              trailing,
+              style: AppTextStyles.caption(
+                context,
+                color: AppColors.primary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
       ],
     );
@@ -342,7 +397,11 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                   color: Colors.white.withOpacity(0.18),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(Icons.work_outline_rounded, color: Colors.white, size: 26),
+                child: const Icon(
+                  Icons.work_outline_rounded,
+                  color: Colors.white,
+                  size: 26,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -351,12 +410,19 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                   children: [
                     Text(
                       "Job Posts/Webinars",
-                      style: AppTextStyles.body(context, color: Colors.white, fontWeight: FontWeight.bold),
+                      style: AppTextStyles.body(
+                        context,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       "Hire staff & host learning sessions",
-                      style: AppTextStyles.caption(context, color: Colors.white.withOpacity(0.85)),
+                      style: AppTextStyles.caption(
+                        context,
+                        color: Colors.white.withOpacity(0.85),
+                      ),
                     ),
                   ],
                 ),
@@ -367,7 +433,11 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                   color: Colors.white.withOpacity(0.18),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
+                child: const Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.white,
+                  size: 18,
+                ),
               ),
             ],
           ),
@@ -405,14 +475,22 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                   gradient: LinearGradient(colors: colors),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(_iconForCategory(category), color: Colors.white, size: 22),
+                child: Icon(
+                  _iconForCategory(category),
+                  color: Colors.white,
+                  size: 22,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
                 category,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.caption(context, color: AppColors.black, fontWeight: FontWeight.bold),
+                style: AppTextStyles.caption(
+                  context,
+                  color: AppColors.black,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -423,464 +501,718 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
 
   @override
   Widget build(BuildContext context) {
-    double size=MediaQuery.of(context).size.width;
+    double size = MediaQuery.of(context).size.width;
     final bool isDesktop = size >= 1100;
-    final otherCategories = title.where((t) => t != "Job Posts/Webinars").toList();
-    return  Scaffold(
+    final otherCategories = title
+        .where((t) => t != "Job Posts/Webinars")
+        .toList();
+    return Scaffold(
       key: _scaffoldKey,
       backgroundColor: const Color(0xFFF6F8FC),
       drawer: Drawer(width: 280, child: SettingsSidebarDrawer()),
-      body:  GetBuilder<JobController>(
+      body: GetBuilder<JobController>(
         builder: (controller) {
           return RefreshIndicator(
-            onRefresh:_refresh ,
+            onRefresh: _refresh,
             child: DefaultTabController(
               length: 2,
               child: SafeArea(
                 child: SingleChildScrollView(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 900),
-                        child: Column(
-                      children: [
-                        Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.fromLTRB(20, 18, 20, 46),
-                              decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.only(
-                                  bottomLeft: Radius.circular(32),
-                                  bottomRight: Radius.circular(32),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 900),
+                      child: Column(
+                        children: [
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.fromLTRB(
+                                  20,
+                                  18,
+                                  20,
+                                  46,
                                 ),
-                                gradient: const LinearGradient(
-                                  colors: [AppColors.primary,AppColors.secondary],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.primary.withOpacity(0.25),
-                                    blurRadius: 16,
-                                    offset: const Offset(0, 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.only(
+                                    bottomLeft: Radius.circular(32),
+                                    bottomRight: Radius.circular(32),
                                   ),
-                                ],
-                              ),
-                              child: Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () =>
-                                        _scaffoldKey.currentState?.openDrawer(),
-                                    customBorder: const CircleBorder(),
-                                    child: Container(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      AppColors.primary,
+                                      AppColors.secondary,
+                                    ],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.primary.withOpacity(
+                                        0.25,
+                                      ),
+                                      blurRadius: 16,
+                                      offset: const Offset(0, 8),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  children: [
+                                    InkWell(
+                                      onTap: () => _scaffoldKey.currentState
+                                          ?.openDrawer(),
+                                      customBorder: const CircleBorder(),
+                                      child: Container(
+                                        padding: const EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withOpacity(0.18),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: const Icon(
+                                          Icons.menu_rounded,
+                                          color: Colors.white,
+                                          size: 22,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Container(
                                       padding: const EdgeInsets.all(10),
                                       decoration: BoxDecoration(
                                         color: Colors.white.withOpacity(0.18),
                                         shape: BoxShape.circle,
                                       ),
-                                      child: const Icon(Icons.menu_rounded, color: Colors.white, size: 22),
+                                      child: const Icon(
+                                        Icons.local_hospital_rounded,
+                                        color: Colors.white,
+                                        size: 22,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Container(
-                                    padding: const EdgeInsets.all(10),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.18),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: const Icon(Icons.local_hospital_rounded, color: Colors.white, size: 22),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Welcome back",
-                                          style: AppTextStyles.caption(context, color: Colors.white.withOpacity(0.85),fontWeight: FontWeight.bold),
-                                        ),
-                                        const SizedBox(height: 3),
-                                        GetBuilder<PlanController>(
-                                          builder: (controller) {
-                                            return Row(
-                                              children: [
-                                                const Icon(Icons.place_outlined, color: Colors.white, size: 14),
-                                                const SizedBox(width: 4),
-                                                GetBuilder<PlanController>(
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "Welcome back",
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              color: Colors.white.withOpacity(
+                                                0.85,
+                                              ),
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 3),
+                                          GetBuilder<PlanController>(
+                                            builder: (controller) {
+                                              return Row(
+                                                children: [
+                                                  const Icon(
+                                                    Icons.place_outlined,
+                                                    color: Colors.white,
+                                                    size: 14,
+                                                  ),
+                                                  const SizedBox(width: 4),
+                                                  GetBuilder<PlanController>(
                                                     builder: (controller) {
-                                                      return  Expanded(
-                                                      child: Text(
-                                                        planController.currentLocation ?? "",
-                                                        overflow: TextOverflow.ellipsis,
-                                                        style: AppTextStyles.caption(context, color: Colors.white, fontWeight: FontWeight.w600),
+                                                      return Expanded(
+                                                        child: Text(
+                                                          planController
+                                                                  .currentLocation ??
+                                                              "",
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style:
+                                                              AppTextStyles.caption(
+                                                                context,
+                                                                color: Colors
+                                                                    .white,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                left: 20,
+                                right: 20,
+                                bottom: -26,
+                                child: _RevealIn(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(18),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.1),
+                                          blurRadius: 14,
+                                          offset: const Offset(0, 6),
+                                        ),
+                                      ],
+                                    ),
+                                    height: 56,
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(6),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primary
+                                                .withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                          ),
+                                          child: const Icon(
+                                            Icons.search,
+                                            color: AppColors.primary,
+                                            size: 18,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: CommonSearchTextField(
+                                            controller: searchController,
+                                            hintText: "Search lab,shop,etc...",
+                                            onSubmitted: (value) async {
+                                              print("Search text: $value");
+                                              String distance =
+                                                  (loginController
+                                                              .selectedDistance1 ??
+                                                          0)
+                                                      .toString();
+                                              bool useLocation =
+                                                  distance.isNotEmpty &&
+                                                  distance != "0" &&
+                                                  distance != "0.0";
+                                              if (useLocation) {
+                                                await getLocation();
+                                              } else {
+                                                loginController.latitude = null;
+                                                loginController.longitude =
+                                                    null;
+                                              }
+                                              String safeLat = useLocation
+                                                  ? (loginController.latitude
+                                                            ?.toString() ??
+                                                        "")
+                                                  : "";
+                                              String safeLng = useLocation
+                                                  ? (loginController.longitude
+                                                            ?.toString() ??
+                                                        "")
+                                                  : "";
+                                              await loginController
+                                                  .getProfileDetails(
+                                                    '',
+                                                    '',
+                                                    [],
+                                                    [],
+                                                    [],
+                                                    'true',
+                                                    safeLat,
+                                                    safeLng,
+                                                    distance,
+                                                    value,
+                                                    context,
+                                                  );
+                                              Get.toNamed('/filterResultPage');
+                                            },
+                                          ),
+                                        ),
+                                        _HoverLift(
+                                          liftScale: 1.06,
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              gradient: const LinearGradient(
+                                                colors: [
+                                                  AppColors.primary,
+                                                  AppColors.secondary,
+                                                ],
+                                              ),
+                                            ),
+                                            child: Center(
+                                              child: IconButton(
+                                                onPressed: _openFilterDrawer,
+                                                icon: Icon(
+                                                  Icons.tune_rounded,
+                                                  color: Colors.white,
+                                                  size: size * 0.05,
+                                                ),
+                                                splashRadius: 22,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 46),
+
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: _RevealIn(
+                              child: Column(
+                                children: [
+                                  postAdsBannerMobile(context),
+                                  const SizedBox(height: 12),
+                                  scrollingAdsBannerMobile(context),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 26),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: _RevealIn(
+                              delay: const Duration(milliseconds: 80),
+                              child: Row(
+                                children: [
+                                  _statTile(
+                                    icon: Icons.work_outline_rounded,
+                                    label: "Active Jobs",
+                                    value: jobController.jobList.length
+                                        .toString(),
+                                    colors: const [
+                                      AppColors.primary,
+                                      AppColors.secondary,
+                                    ],
+                                  ),
+                                  const SizedBox(width: 12),
+                                  _statTile(
+                                    icon: Icons.video_camera_front_outlined,
+                                    label: "Webinars",
+                                    value: jobController.webinarList.length
+                                        .toString(),
+                                    colors: const [
+                                      Color(0xFF06B6D4),
+                                      Color(0xFF67E8F9),
+                                    ],
+                                  ),
+                                  const SizedBox(width: 12),
+                                  _statTile(
+                                    icon: Icons.notifications_none_rounded,
+                                    label: "Alerts",
+                                    value:
+                                        notificationController.unreadCount ??
+                                        "0",
+                                    colors: const [
+                                      Color(0xFFFF6B6B),
+                                      Color(0xFFFF9E9E),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 26),
+
+                          /// BENTO CATEGORY GRID
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: _RevealIn(
+                              delay: const Duration(milliseconds: 140),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _sectionHeading(
+                                    icon: Icons.grid_view_rounded,
+                                    text: 'What you Want?',
+                                  ),
+                                  const SizedBox(height: 14),
+                                  _ctaBanner(size),
+                                  const SizedBox(height: 14),
+                                  GridView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: otherCategories.length,
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: isDesktop ? 4 : 2,
+                                          crossAxisSpacing: 14,
+                                          mainAxisSpacing: 14,
+                                          childAspectRatio: isDesktop
+                                              ? 1.8
+                                              : 1.5,
+                                        ),
+                                    itemBuilder: (context, index) {
+                                      return _categoryTile(
+                                        otherCategories[index],
+                                        _tileColors[index % _tileColors.length],
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 30),
+
+                          /// JOBS & WEBINARS
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: _RevealIn(
+                              delay: const Duration(milliseconds: 200),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  GetBuilder<JobController>(
+                                    builder: (controller) {
+                                      return _sectionHeading(
+                                        icon: Icons.work_outline,
+                                        text: 'Jobs & Webinars',
+                                        trailing:
+                                            "${jobController.jobList.length + jobController.webinarList.length}",
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 16),
+                                  GetBuilder<JobController>(
+                                    builder: (controller) {
+                                      return Container(
+                                        height: 52,
+                                        decoration: BoxDecoration(
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(50),
+                                          ),
+                                          color: Colors.grey.shade100,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                0.05,
+                                              ),
+                                              blurRadius: 8,
+                                              offset: const Offset(0, 3),
+                                            ),
+                                          ],
+                                        ),
+                                        child: TabBar(
+                                          indicatorSize:
+                                              TabBarIndicatorSize.tab,
+                                          dividerColor: Colors.transparent,
+                                          indicator: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              50,
+                                            ),
+                                            gradient: const LinearGradient(
+                                              colors: [
+                                                AppColors.primary,
+                                                AppColors.secondary,
+                                              ],
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                            ),
+                                          ),
+                                          labelColor: AppColors.white,
+                                          unselectedLabelColor: AppColors.black,
+                                          tabs: const [
+                                            Tab(text: 'Jobs'),
+                                            Tab(text: 'Webinars'),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 14),
+                                  SizedBox(
+                                    height:
+                                        MediaQuery.of(context).size.height *
+                                        0.55,
+                                    child: TabBarView(
+                                      children: [
+                                        jobController.jobList.isEmpty
+                                            ? buildShimmerEmptyWidget(size)
+                                            : AnimationLimiter(
+                                                child: ListView.builder(
+                                                  itemCount: jobController
+                                                      .jobList
+                                                      .length,
+                                                  key: ValueKey(
+                                                    jobController
+                                                        .jobList
+                                                        .length,
+                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        vertical: 12,
+                                                      ),
+                                                  itemBuilder: (context, index) {
+                                                    final jobs = jobController
+                                                        .jobList[index];
+                                                    final created =
+                                                        DateTime.parse(
+                                                          jobs.createdDate
+                                                              .toString(),
+                                                        );
+                                                    final postedAgo = timeAgo(
+                                                      created,
+                                                    );
+                                                    return AnimationConfiguration.staggeredList(
+                                                      position: index,
+                                                      duration: const Duration(
+                                                        milliseconds: 1300,
+                                                      ),
+                                                      child: SlideAnimation(
+                                                        verticalOffset: 120.0,
+                                                        curve:
+                                                            Curves.easeOutBack,
+                                                        child: FadeInAnimation(
+                                                          child: Padding(
+                                                            padding:
+                                                                const EdgeInsets.only(
+                                                                  bottom: 12,
+                                                                ),
+                                                            child: GestureDetector(
+                                                              onTap: () async {
+                                                                Api.userInfo.write(
+                                                                  'selectJobId',
+                                                                  jobs.jobId
+                                                                      .toString(),
+                                                                );
+                                                                Api.userInfo.write(
+                                                                  'activeStatus',
+                                                                  jobs.isActive
+                                                                      .toString(),
+                                                                );
+                                                                print(
+                                                                  "nnn${Api.userInfo.read('selectJobId')}",
+                                                                );
+                                                                await jobController
+                                                                    .getJobsById(
+                                                                      jobs.jobId
+                                                                          .toString(),
+                                                                      context,
+                                                                    );
+                                                                await jobController
+                                                                    .getAppliedJobsAdmin(
+                                                                      jobs.jobId
+                                                                          .toString(),
+                                                                      context,
+                                                                    );
+                                                                Get.toNamed(
+                                                                  '/jobViewProfilePage',
+                                                                );
+                                                              },
+                                                              child: JobCard(
+                                                                title: jobs
+                                                                    .jobTitle
+                                                                    .toString(),
+                                                                description:
+                                                                    "Posted On: ${formatDate1("${jobs.createdDate}")}",
+                                                                jobType: jobs
+                                                                    .jobType
+                                                                    .toString(),
+                                                                appliedCount: jobs
+                                                                    .totalApplicants
+                                                                    .toString(),
+                                                                postedAgo:
+                                                                    postedAgo,
+                                                                status:
+                                                                    (jobs.isActive ??
+                                                                        false)
+                                                                    ? "Open"
+                                                                    : "Close",
+                                                                statusColor:
+                                                                    (jobs.isActive ??
+                                                                        false)
+                                                                    ? Colors
+                                                                          .lightGreen
+                                                                    : Colors
+                                                                          .redAccent,
+                                                                jobId: jobs
+                                                                    .jobId
+                                                                    .toString(),
+                                                                isActive: jobs
+                                                                    .isActive
+                                                                    .toString(),
+                                                                size: size,
+                                                                onTap: () async {
+                                                                  await jobController
+                                                                      .getJobsById(
+                                                                        jobs.jobId
+                                                                            .toString(),
+                                                                        context,
+                                                                      );
+                                                                  Get.toNamed(
+                                                                    '/createJobAdminPage',
+                                                                  );
+                                                                },
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
                                                       ),
                                                     );
-                                                  }
+                                                  },
                                                 ),
-                                              ],
-                                            );
-                                          },
-                                        ),
+                                              ),
+
+                                        jobController.webinarList.isEmpty
+                                            ? buildShimmerEmptyWidget(size)
+                                            : AnimationLimiter(
+                                                child: ListView.builder(
+                                                  itemCount: jobController
+                                                      .webinarList
+                                                      .length,
+                                                  key: ValueKey(
+                                                    jobController
+                                                        .webinarList
+                                                        .length,
+                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        vertical: 12,
+                                                      ),
+                                                  itemBuilder: (context, index) {
+                                                    final webinars =
+                                                        jobController
+                                                            .webinarList[index];
+                                                    final created =
+                                                        DateTime.parse(
+                                                          webinars.createdDate
+                                                              .toString(),
+                                                        );
+                                                    final postedAgo = timeAgo(
+                                                      created,
+                                                    );
+                                                    return Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                            bottom: 12,
+                                                          ),
+                                                      child: AnimationConfiguration.staggeredList(
+                                                        position: index,
+                                                        duration:
+                                                            const Duration(
+                                                              milliseconds:
+                                                                  1300,
+                                                            ),
+                                                        child: SlideAnimation(
+                                                          verticalOffset: 120.0,
+                                                          curve: Curves
+                                                              .easeOutBack,
+                                                          child: FadeInAnimation(
+                                                            child: GestureDetector(
+                                                              onTap: () async {
+                                                                print(
+                                                                  'web view id${webinars.webinarId.toString()}',
+                                                                );
+                                                                Api.userInfo.write(
+                                                                  'webinarId',
+                                                                  webinars
+                                                                      .webinarId
+                                                                      .toString(),
+                                                                );
+                                                                Get.toNamed(
+                                                                  '/viewWebinarPage',
+                                                                );
+                                                              },
+                                                              child: JobCard(
+                                                                title: webinars
+                                                                    .webinarTitle
+                                                                    .toString(),
+                                                                description:
+                                                                    "Posted On: ${formatDate1("${webinars.createdDate}")}",
+                                                                jobType: "",
+                                                                appliedCount:
+                                                                    webinars
+                                                                        .totalApplicants
+                                                                        .toString() ??
+                                                                    '0',
+                                                                postedAgo:
+                                                                    postedAgo,
+                                                                status:
+                                                                    webinars.isActive ==
+                                                                        true
+                                                                    ? "Open"
+                                                                    : "Close",
+                                                                statusColor:
+                                                                    webinars.isActive ==
+                                                                        true
+                                                                    ? Colors
+                                                                          .lightGreen
+                                                                    : Colors
+                                                                          .redAccent,
+                                                                jobId: webinars
+                                                                    .webinarId
+                                                                    .toString(),
+                                                                isActive: webinars
+                                                                    .isActive
+                                                                    .toString(),
+                                                                size: size,
+                                                                onTap: () {
+                                                                  jobController.getWebinarById(
+                                                                    webinars
+                                                                        .webinarId
+                                                                        .toString(),
+                                                                    webinars
+                                                                        .isActive
+                                                                        .toString(),
+                                                                    context,
+                                                                  );
+                                                                  Get.toNamed(
+                                                                    '/createJobAdminPage',
+                                                                    arguments: {
+                                                                      "selectedString":
+                                                                          "Webinar",
+                                                                    },
+                                                                  );
+                                                                },
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                              ),
                                       ],
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            Positioned(
-                              left: 20,
-                              right: 20,
-                              bottom: -26,
-                              child: _RevealIn(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(18),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withOpacity(0.1),
-                                        blurRadius: 14,
-                                        offset: const Offset(0, 6),
-                                      ),
-                                    ],
-                                  ),
-                                  height: 56,
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.all(6),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary.withOpacity(0.1),
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                        child: const Icon(Icons.search, color: AppColors.primary, size: 18),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child:CommonSearchTextField(
-                                          controller: searchController,
-                                          hintText: "Search lab,shop,etc...",
-                                          onSubmitted: (value)async {
-                                            print("Search text: $value");
-                                            String distance = (loginController.selectedDistance1 ?? 0).toString();
-                                            bool useLocation = distance.isNotEmpty && distance != "0" && distance != "0.0";
-                                            if (useLocation) {
-                                              await getLocation();
-                                            } else {
-                                              loginController.latitude = null;
-                                              loginController.longitude = null;
-                                            }
-                                            String safeLat = useLocation ? (loginController.latitude?.toString() ?? "") : "";
-                                            String safeLng = useLocation ? (loginController.longitude?.toString() ?? "") : "";
-                                            await  loginController.getProfileDetails('' ,'', [],[], [],'true',safeLat,safeLng,distance,value,context);
-                                            Get.toNamed('/filterResultPage');
-                                          },
-                                        )
-                                      ),
-                                      _HoverLift(
-                                        liftScale: 1.06,
-                                        borderRadius: BorderRadius.circular(14),
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(14),
-                                            gradient: const LinearGradient(colors: [AppColors.primary, AppColors.secondary]),
-                                          ),
-                                          child: Center(
-                                            child: IconButton(
-                                              onPressed: _openFilterDrawer,
-                                              icon:  Icon(Icons.tune_rounded, color: Colors.white, size: size*0.05),
-                                              splashRadius: 22,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 46),
-
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _RevealIn(
-                            child: Column(
-                              children: [
-                                postAdsBannerMobile(context),
-                                const SizedBox(height: 12),
-                                scrollingAdsBannerMobile(context),
-                              ],
-                            ),
                           ),
-                        ),
-                        const SizedBox(height: 26),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _RevealIn(
-                            delay: const Duration(milliseconds: 80),
-                            child: Row(
-                              children: [
-                                _statTile(
-                                  icon: Icons.work_outline_rounded,
-                                  label: "Active Jobs",
-                                  value: jobController.jobList.length.toString(),
-                                  colors: const [AppColors.primary, AppColors.secondary],
-                                ),
-                                const SizedBox(width: 12),
-                                _statTile(
-                                  icon: Icons.video_camera_front_outlined,
-                                  label: "Webinars",
-                                  value: jobController.webinarList.length.toString(),
-                                  colors: const [Color(0xFF06B6D4), Color(0xFF67E8F9)],
-                                ),
-                                const SizedBox(width: 12),
-                                _statTile(
-                                  icon: Icons.notifications_none_rounded,
-                                  label: "Alerts",
-                                  value: notificationController.unreadCount ?? "0",
-                                  colors: const [Color(0xFFFF6B6B), Color(0xFFFF9E9E)],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                
-                        const SizedBox(height: 26),
-                
-                        /// BENTO CATEGORY GRID
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _RevealIn(
-                            delay: const Duration(milliseconds: 140),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                _sectionHeading(icon: Icons.grid_view_rounded, text: 'What you Want?'),
-                                const SizedBox(height: 14),
-                                _ctaBanner(size),
-                                const SizedBox(height: 14),
-                                GridView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: otherCategories.length,
-                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: isDesktop ? 4 : 2,
-                                    crossAxisSpacing: 14,
-                                    mainAxisSpacing: 14,
-                                    childAspectRatio: isDesktop ? 1.8 : 1.5,
-                                  ),
-                                  itemBuilder: (context, index) {
-                                    return _categoryTile(
-                                      otherCategories[index],
-                                      _tileColors[index % _tileColors.length],
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                
-                        const SizedBox(height: 30),
-                
-                        /// JOBS & WEBINARS
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: _RevealIn(
-                            delay: const Duration(milliseconds: 200),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                GetBuilder<JobController>(
-                                  builder: (controller) {
-                                    return _sectionHeading(
-                                      icon: Icons.work_outline,
-                                      text: 'Jobs & Webinars',
-                                      trailing: "${jobController.jobList.length + jobController.webinarList.length}",
-                                    );
-                                  },
-                                ),
-                                const SizedBox(height: 16),
-                                GetBuilder<JobController>(
-                                  builder: (controller){
-                                    return Container(
-                                      height: 52,
-                                      decoration: BoxDecoration(
-                                        borderRadius: const BorderRadius.all(Radius.circular(50)),
-                                        color: Colors.grey.shade100,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withOpacity(0.05),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
-                                      ),
-                                      child: TabBar(
-                                        indicatorSize: TabBarIndicatorSize.tab,
-                                        dividerColor: Colors.transparent,
-                                        indicator:
-                                        BoxDecoration(borderRadius: BorderRadius.circular(50),
-                                          gradient: const LinearGradient(
-                                            colors: [AppColors.primary,AppColors.secondary],
-                                            begin: Alignment.topLeft,
-                                            end: Alignment.bottomRight,
-                                          ),
-                                        ),
-                                        labelColor: AppColors.white,
-                                        unselectedLabelColor: AppColors.black,
-                                        tabs:  const [
-                                          Tab(text: 'Jobs'),
-                                          Tab(text: 'Webinars'),
-                                        ],
-                                      ),
-                                    );
-                                  }
-                                ),
-                                const SizedBox(height: 14),
-                                SizedBox(
-                                  height: MediaQuery.of(context).size.height * 0.55,
-                                  child: TabBarView(
-                                    children: [
-                                      jobController.jobList.isEmpty ?
-                                      buildShimmerEmptyWidget(size)
-                                          :AnimationLimiter(
-                                        child: ListView.builder(
-                                          itemCount: jobController.jobList.length,
-                                          key: ValueKey(jobController.jobList.length),
-                                          padding: const EdgeInsets.symmetric(vertical: 12),
-                                          itemBuilder: (context, index) {
-                                            final jobs = jobController.jobList[index];
-                                            final created = DateTime.parse(jobs.createdDate.toString());
-                                            final postedAgo = timeAgo(created);
-                                            return AnimationConfiguration.staggeredList(
-                                              position: index,
-                                              duration: const Duration(milliseconds: 1300),
-                                              child: SlideAnimation(
-                                                verticalOffset: 120.0,
-                                                curve: Curves.easeOutBack,
-                                                child: FadeInAnimation(
-                                                  child: Padding(
-                                                    padding: const EdgeInsets.only(bottom: 12),
-                                                    child: GestureDetector(
-                                                      onTap: () async{
-                                                        Api.userInfo.write('selectJobId',jobs.jobId.toString());
-                                                        Api.userInfo.write('activeStatus',jobs.isActive.toString());
-                                                        print("nnn${Api.userInfo.read('selectJobId')}");
-                                                        await jobController.getJobsById(jobs.jobId.toString(), context);
-                                                        await jobController.getAppliedJobsAdmin(jobs.jobId.toString(), context);
-                                                        Get.toNamed('/jobViewProfilePage');
-                                                      },
-                                                      child: JobCard(
-                                                        title: jobs.jobTitle.toString(),
-                                                        description: "Posted On: ${formatDate1("${jobs.createdDate}")}",
-                                                        jobType: jobs.jobType.toString(),
-                                                        appliedCount: jobs.totalApplicants.toString(),
-                                                        postedAgo: postedAgo,
-                                                        status: (jobs.isActive ?? false) ? "Open" : "Close",
-                                                        statusColor: (jobs.isActive ?? false)
-                                                            ? Colors.lightGreen
-                                                            : Colors.redAccent,
-                                                        jobId: jobs.jobId.toString(),
-                                                        isActive: jobs.isActive.toString(),
-                                                        size: size,
-                                                        onTap: ()async {
-                                                          await jobController.getJobsById(jobs.jobId.toString(), context);
-                                                          Get.toNamed('/createJobAdminPage');
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                
-                                      jobController.webinarList.isEmpty ?
-                                      buildShimmerEmptyWidget(size)
-                                          : AnimationLimiter(
-                                            child: ListView.builder(
-                                              itemCount: jobController.webinarList.length,
-                                              key: ValueKey(jobController.webinarList.length),
-                                              padding: const EdgeInsets.symmetric(vertical: 12),
-                                              itemBuilder: (context, index) {
-                                                final webinars = jobController.webinarList[index];
-                                                final created = DateTime.parse(webinars.createdDate.toString());
-                                                final postedAgo = timeAgo(created);
-                                                return Padding(
-                                                  padding: const EdgeInsets.only(bottom: 12),
-                                                  child: AnimationConfiguration.staggeredList(
-                                                    position: index,
-                                                    duration: const Duration(milliseconds: 1300),
-                                                    child: SlideAnimation(
-                                                      verticalOffset: 120.0,
-                                                      curve: Curves.easeOutBack,
-                                                      child: FadeInAnimation(
-                                                        child: GestureDetector(
-                                                          onTap: () async{
-                                                            print('web view id${webinars.webinarId.toString()}');
-                                                            Api.userInfo.write('webinarId',webinars.webinarId.toString());
-                                                            Get.toNamed('/viewWebinarPage');
-                                                          },
-                                                          child: JobCard(
-                                                            title: webinars.webinarTitle.toString(),
-                                                            description:"Posted On: ${formatDate1("${webinars.createdDate}")}",
-                                                            jobType: "",
-                                                            appliedCount: webinars.totalApplicants.toString()??'0',
-                                                            postedAgo: postedAgo,
-                                                            status: webinars.isActive == true
-                                                                ? "Open"
-                                                                : "Close",
-                                                            statusColor: webinars.isActive == true
-                                                                ? Colors.lightGreen
-                                                                : Colors.redAccent,
-                                                            jobId: webinars.webinarId.toString(),
-                                                            isActive: webinars.isActive.toString(),
-                                                            size: size,
-                                                            onTap: () {
-                                                              jobController.getWebinarById(
-                                                                webinars.webinarId.toString(),
-                                                                webinars.isActive.toString(),
-                                                                context);
-                                                              Get.toNamed(
-                                                                '/createJobAdminPage',
-                                                                arguments: {
-                                                                  "selectedString": "Webinar"
-                                                                },
-                                                              );
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                      ],
-                    ),
+                          const SizedBox(height: 20),
+                        ],
                       ),
                     ),
+                  ),
                 ),
               ),
             ),
           );
-        }
+        },
       ),
       bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
     );
@@ -900,7 +1232,7 @@ class JobCard extends StatelessWidget {
   final double size;
   final VoidCallback onTap;
 
-   JobCard({
+  JobCard({
     super.key,
     required this.title,
     required this.description,
@@ -909,11 +1241,12 @@ class JobCard extends StatelessWidget {
     required this.postedAgo,
     required this.status,
     required this.statusColor,
-     required this.jobId,required this.isActive,
+    required this.jobId,
+    required this.isActive,
     required this.size,
-     required this.onTap
+    required this.onTap,
   });
-  final jobController=Get.put(JobController());
+  final jobController = Get.put(JobController());
   @override
   Widget build(BuildContext context) {
     final bool isWebinar = jobType.trim().isEmpty;
@@ -938,141 +1271,184 @@ class JobCard extends StatelessWidget {
             ),
             child: IntrinsicHeight(
               child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  width: 5,
-                  decoration: BoxDecoration(
-                    color: statusColor,
-                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(18)),
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(9),
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: isWebinar
-                                      ? const [Color(0xFF06B6D4), Color(0xFF67E8F9)]
-                                      : const [AppColors.primary, AppColors.secondary],
-                                ),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Icon(
-                                isWebinar ? Icons.video_camera_front_outlined : Icons.work_outline_rounded,
-                                color: Colors.white,
-                                size: size*0.04,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                title,softWrap: true,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.body(
-                                  context,
-                                  color: AppColors.black,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                            _HoverLift(
-                              liftScale: 1.08,
-                              borderRadius: BorderRadius.circular(20),
-                              child: IconButton(
-                                onPressed: onTap,
-                                icon: Icon(Icons.edit_outlined, color: AppColors.primary, size: size*0.045),
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                                splashRadius: 18,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: size * 0.015),
-                        if (!isWebinar)
-                          Container(
-                            margin: const EdgeInsets.only(bottom: 8),
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: Colors.green.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              jobType,softWrap: true,
-                              style: AppTextStyles.caption(
-                                context,
-                                color: Colors.green,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        Text(
-                          description,
-                          softWrap: true,maxLines: 2,
-                          style: AppTextStyles.caption(context, color: AppColors.grey,fontWeight: FontWeight.normal),
-                        ),
-                        SizedBox(height: size * 0.015),
-                        Row(
-                          children: [
-                            Icon(Icons.people_alt_outlined, size: 14, color: AppColors.primary),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                "$appliedCount Applied",
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.caption(context, color: AppColors.primary, fontWeight: FontWeight.w600),
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Icon(Icons.access_time_rounded, size: 14, color: AppColors.grey),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                postedAgo,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.caption(context, color: AppColors.grey),
-                              ),
-                            ),
-                            const Spacer(),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: statusColor.withOpacity(0.15),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: statusColor.withOpacity(0.4)),
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 5),
-                              child: Text(
-                                status,
-                                style: AppTextStyles.caption(
-                                  context,
-                                  color: statusColor,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    width: 5,
+                    decoration: BoxDecoration(
+                      color: statusColor,
+                      borderRadius: const BorderRadius.horizontal(
+                        left: Radius.circular(18),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(9),
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: isWebinar
+                                        ? const [
+                                            Color(0xFF06B6D4),
+                                            Color(0xFF67E8F9),
+                                          ]
+                                        : const [
+                                            AppColors.primary,
+                                            AppColors.secondary,
+                                          ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  isWebinar
+                                      ? Icons.video_camera_front_outlined
+                                      : Icons.work_outline_rounded,
+                                  color: Colors.white,
+                                  size: size * 0.04,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  title,
+                                  softWrap: true,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.body(
+                                    context,
+                                    color: AppColors.black,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              _HoverLift(
+                                liftScale: 1.08,
+                                borderRadius: BorderRadius.circular(20),
+                                child: IconButton(
+                                  onPressed: onTap,
+                                  icon: Icon(
+                                    Icons.edit_outlined,
+                                    color: AppColors.primary,
+                                    size: size * 0.045,
+                                  ),
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  splashRadius: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: size * 0.015),
+                          if (!isWebinar)
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.green.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                jobType,
+                                softWrap: true,
+                                style: AppTextStyles.caption(
+                                  context,
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          Text(
+                            description,
+                            softWrap: true,
+                            maxLines: 2,
+                            style: AppTextStyles.caption(
+                              context,
+                              color: AppColors.grey,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          SizedBox(height: size * 0.015),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.people_alt_outlined,
+                                size: 14,
+                                color: AppColors.primary,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  "$appliedCount Applied",
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.caption(
+                                    context,
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Icon(
+                                Icons.access_time_rounded,
+                                size: 14,
+                                color: AppColors.grey,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  postedAgo,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.caption(
+                                    context,
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: statusColor.withOpacity(0.15),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: statusColor.withOpacity(0.4),
+                                  ),
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 5,
+                                ),
+                                child: Text(
+                                  status,
+                                  style: AppTextStyles.caption(
+                                    context,
+                                    color: statusColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
         );
-      }
+      },
     );
   }
 }

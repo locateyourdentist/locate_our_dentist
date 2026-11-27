@@ -761,15 +761,22 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
       jobCategory: loginController.selectedUserType == 'Job Seekers'
           ? (loginController.selectedCategories ?? [])
           : [],
-      details: (loginController.selectedUserType == 'Dental Consultant' ||
-              loginController.selectedUserType == 'Dental Lab')
-          ? {
-              "availableTiming": loginController.buildAvailableTimingPayload(),
-              "availableLocations": loginController.selectedAvailableLocations,
-              "degreeName": loginController.selectedDegree ?? "",
-              "otherDegree": loginController.otherDegreeController.text,
-            }
-          : null,
+      details: {
+        "gender": loginController.selectedGender ?? "",
+        if (loginController.selectedUserType == 'Dental Clinic' ||
+            loginController.selectedUserType == 'Dental Consultant') ...{
+          "course": loginController.selectedCourse ?? "",
+          "otherCourse": loginController.otherCourseController.text,
+          "registrationNumber": loginController.registrationNumberController.text,
+        },
+        if (loginController.selectedUserType == 'Dental Consultant' ||
+            loginController.selectedUserType == 'Dental Lab') ...{
+          "availableTiming": loginController.buildAvailableTimingPayload(),
+          "availableLocations": loginController.selectedAvailableLocations,
+          "degreeName": loginController.selectedDegree ?? "",
+          "otherDegree": loginController.otherDegreeController.text,
+        },
+      },
       context: context,
     );
   }
@@ -828,6 +835,31 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
               }
             },
           ),
+        ),
+        const SizedBox(height: 15),
+        Row(
+          children: [
+            Text(
+              "Gender",
+              style: AppTextStyles.caption(context, fontWeight: FontWeight.bold),
+            ),
+            ...loginController.genderList.map(
+              (gender) => Expanded(
+                child: RadioListTile<String>(
+                  value: gender,
+                  groupValue: loginController.selectedGender,
+                  activeColor: AppColors.primary,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(gender, style: AppTextStyles.caption(context)),
+                  onChanged: (val) {
+                    setState(() {
+                      loginController.selectedGender = val;
+                    });
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 15),
         if (branchId != "0")
@@ -1110,6 +1142,56 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                         controller: controller.otherDegreeController,
                       ),
                     ],
+                  ],
+                ),
+              );
+            },
+          ),
+        if (loginController.selectedUserType == 'Dental Clinic' ||
+            loginController.selectedUserType == 'Dental Consultant')
+          GetBuilder<LoginController>(
+            builder: (controller) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 15),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Course', style: AppTextStyles.caption(context, fontWeight: FontWeight.bold)),
+                    Row(
+                      children: controller.courseList.map((course) {
+                        return Expanded(
+                          child: RadioListTile<String>(
+                            value: course,
+                            groupValue: controller.selectedCourse,
+                            activeColor: AppColors.primary,
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(course, style: AppTextStyles.caption(context)),
+                            onChanged: (val) {
+                              controller.selectedCourse = val;
+                              if (val != 'Others') {
+                                controller.otherCourseController.clear();
+                              }
+                              controller.update();
+                            },
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                    if (controller.selectedCourse == 'Others') ...[
+                      const SizedBox(height: 15),
+                      CustomTextField(
+                        hint: "Specify Course",
+                        icon: Icons.edit,
+                        controller: controller.otherCourseController,
+                      ),
+                    ],
+                    const SizedBox(height: 15),
+                    CustomTextField(
+                      hint: "Dental Council Registration Number",
+                      icon: Icons.badge_outlined,
+                      controller: controller.registrationNumberController,
+                      validator: (value) => null,
+                    ),
                   ],
                 ),
               );

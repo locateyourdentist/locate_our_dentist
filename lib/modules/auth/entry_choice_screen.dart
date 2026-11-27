@@ -12,45 +12,88 @@ class EntryChoiceScreen extends StatelessWidget {
       backgroundColor: AppColors.white,
       body: Stack(
         children: [
-          Positioned(
-            bottom: -20,
-            right: -20,
-            child: Icon(
-              Icons.local_hospital_outlined,
-              size: size * 0.55,
-              color: AppColors.primaryLight2.withOpacity(0.35),
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/entry_choice_bg.png',
+              fit: BoxFit.cover,
+              alignment: const Alignment(0, -0.1),
+              errorBuilder: (context, error, stackTrace) =>
+                  Container(color: AppColors.primary),
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.60),
+                    Colors.black.withValues(alpha: 0.38),
+                    AppColors.white.withValues(alpha: 0.96),
+                    AppColors.white,
+                  ],
+                  stops: const [0.0, 0.26, 0.46, 0.6],
+                ),
+              ),
             ),
           ),
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildHeader(context, size),
+                Container(height: 10),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: EdgeInsets.symmetric(horizontal: size * 0.06),
                     child: Column(
                       children: [
                         SizedBox(height: size * 0.08),
-                        Icon(
-                          Icons.local_hospital_outlined,
-                          size: size * 0.13,
-                          color: AppColors.primary,
+                        Container(
+                          width: size * 0.2,
+                          height: size * 0.2,
+                          padding: EdgeInsets.all(size * 0.012),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.25),
+                                blurRadius: 18,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: ClipOval(
+                            child: Image.asset(
+                              'assets/images/logolyd.jpg',
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  const Icon(
+                                    Icons.local_hospital,
+                                    color: AppColors.primary,
+                                  ),
+                            ),
+                          ),
                         ),
-                        SizedBox(height: size * 0.03),
+
+                        SizedBox(height: size * 0.04),
                         Text(
                           "Welcome to LYD",
                           textAlign: TextAlign.center,
                           style: AppTextStyles.headline1(
                             context,
-                            color: AppColors.black,
+                            color: AppColors.white,
                           ),
                         ),
                         SizedBox(height: size * 0.015),
                         Text(
                           "Find the right dental care, near you.",
                           textAlign: TextAlign.center,
-                          style: AppTextStyles.body(context, color: AppColors.grey,),
+                          style: AppTextStyles.body(
+                            context,
+                            color: AppColors.white,
+                          ),
                         ),
                         SizedBox(height: size * 0.09),
                         _entryCard(
@@ -58,7 +101,8 @@ class EntryChoiceScreen extends StatelessWidget {
                           size: size,
                           icon: Icons.groups_outlined,
                           title: "Public Entry",
-                          description: "Find nearby clinics, book appointments and access dental services.",
+                          description:
+                              "Find nearby clinics,access dental services.",
                           onTap: () => Get.offAllNamed('/patientDashboard'),
                         ),
                         SizedBox(height: size * 0.05),
@@ -75,78 +119,22 @@ class EntryChoiceScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context, double size) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(size * 0.06, size * 0.05, size * 0.06, size * 0.06),
-      decoration: const BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(28),
-          bottomRight: Radius.circular(28),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: size * 0.14,
-            height: size * 0.14,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.white,
-            ),
-            child: ClipOval(
-              child: Image.asset(
-                'assets/images/logolyd.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => const Icon(
-                  Icons.local_hospital,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(width: size * 0.04),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "LYD",
-                  style: AppTextStyles.headline(
-                    context,
-                    color: AppColors.white,
-                  ),
-                ),
-                Text(
-                  "Locate Your Dentist",
-                  style: AppTextStyles.caption(
-                    context,
-                    color: AppColors.white,
-                    fontWeight: FontWeight.w600,
+                Center(
+                  child: TextButton(
+                    onPressed: () {
+                      Get.toNamed('/patientDashboard');
+                    },
+                    child: Text(
+                      "Back To Home",
+                      style: AppTextStyles.body(
+                        context,
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],
-            ),
-          ),
-          InkWell(
-            borderRadius: BorderRadius.circular(30),
-            onTap: () => Get.offAllNamed('/patientDashboard'),
-            child: Padding(
-              padding: const EdgeInsets.all(6.0),
-              child: Icon(
-                Icons.home_outlined,
-                color: AppColors.white,
-                size: size * 0.08,
-              ),
             ),
           ),
         ],
@@ -176,7 +164,7 @@ class EntryChoiceScreen extends StatelessWidget {
             border: Border.all(color: AppColors.primaryLight2),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -208,18 +196,12 @@ class EntryChoiceScreen extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       description,
-                      style: AppTextStyles.body(
-                        context,
-                        color: AppColors.grey,
-                      ),
+                      style: AppTextStyles.body(context, color: AppColors.grey),
                     ),
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right,
-                color: AppColors.primary,
-              ),
+              const Icon(Icons.chevron_right, color: AppColors.primary),
             ],
           ),
         ),

@@ -210,6 +210,13 @@ class LoginController extends GetxController {
   Map<String, TimeOfDay?> timingFrom = {};
   Map<String, TimeOfDay?> timingTo = {};
   final TextEditingController otherDegreeController = TextEditingController();
+  String? selectedGender;
+  final List<String> genderList = ['Male', 'Female'];
+  String? selectedCourse;
+  final List<String> courseList = ['BDS', 'MDS', 'Others'];
+  final TextEditingController otherCourseController = TextEditingController();
+  final TextEditingController registrationNumberController =
+      TextEditingController();
   String? filterUserType;
   String? filterSelectedDegree;
   List<String> filterSelectedAvailableLocations = [];
@@ -358,6 +365,10 @@ class LoginController extends GetxController {
     selectedAvailableLocations = [];
     otherDegreeController.clear();
     selectedDegree = null;
+    selectedGender = null;
+    selectedCourse = null;
+    otherCourseController.clear();
+    registrationNumberController.clear();
     selectedAvailableTiming = [];
     timingFrom = {};
     timingTo = {};
@@ -1268,6 +1279,11 @@ class LoginController extends GetxController {
         }
         selectedDegree = user.details["degreeName"] ?? "";
         otherDegreeController.text = user.details["otherDegree"] ?? "";
+        selectedGender = user.details["gender"] ?? "";
+        selectedCourse = user.details["course"] ?? "";
+        otherCourseController.text = user.details["otherCourse"] ?? "";
+        registrationNumberController.text =
+            user.details["registrationNumber"] ?? "";
         final timing = user.details["availableTiming"];
         selectedAvailableTiming = [];
         timingFrom = {};
@@ -1554,6 +1570,10 @@ class LoginController extends GetxController {
         selectedAvailableLocations = [];
         otherDegreeController.clear();
         selectedDegree = null;
+        selectedGender = null;
+        selectedCourse = null;
+        otherCourseController.clear();
+        registrationNumberController.clear();
         selectedAvailableTiming = [];
         timingFrom = {};
         timingTo = {};

@@ -412,7 +412,7 @@ class _CreateNotificationWebState extends State<CreateNotificationWeb> {
                                                                       if (val != null) {
                                                                         final taluka =
                                                                         loginController. talukas.firstWhere((t) => t == val);
-                                                                        loginController.fetchVillages(taluka);
+                                                                        loginController.fetchVillages([taluka]);
                                                                         loginController.update();
                                                                         print('taluka${loginController.selectedTaluka}');
                                                                       }

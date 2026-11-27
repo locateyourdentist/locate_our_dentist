@@ -129,7 +129,7 @@ class _MechanicDashboardState extends State<MechanicDashboard> {
                           ),
                         ],
                       ),
-                      height: size * 0.012,
+                      height: size * 0.12,
                       child: Row(
                         children: [
                           const Icon(

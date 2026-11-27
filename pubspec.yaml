@@ -69,8 +69,8 @@ dependencies:
   video_player_android:
   shimmer:
   fl_chart:
-#  flutter_quill: ^11.5.1
-  flutter_quill:
+  #  flutter_quill: ^11.5.1
+  flutter_quill: ^11.5.1
   flutter_quill_extensions:
   permission_handler:
   excel:
@@ -116,18 +116,18 @@ flutter:
   assets:
     - assets/images/
     - assets/indian_states.json
-#  C:\Users\Admin\AppData\Local\Android\Sdk\platform-tools>adb uninstall com.lyd.locate_your_dentist
-# An image asset can refer to one or more resolution-specific "variants", see
-# https://flutter.dev/to/resolution-aware-images
+  #  C:\Users\Admin\AppData\Local\Android\Sdk\platform-tools>adb uninstall com.lyd.locate_your_dentist
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
 
-# For details regarding adding assets from package dependencies, see
-# https://flutter.dev/to/asset-from-package
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
 
-# To add custom fonts to your application, add a fonts section here,
-# in this "flutter" section. Each entry in this list should have a
-# "family" key with the font family name, and a "fonts" key with a
-# list giving the asset and other descriptors for the font. For
-# example:
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
   fonts:
     - family: Roboto
       fonts:

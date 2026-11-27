@@ -118,7 +118,7 @@ class SplashController extends GetxController
     }
 
     if (token == null || token.isEmpty) {
-      platform == "Web"
+      platform != "Web"
           ? Get.offAllNamed("/")
           : Get.offAllNamed("/welcomeEntryPage");
     } else {

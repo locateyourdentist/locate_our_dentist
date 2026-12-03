@@ -12,6 +12,33 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:get/get.dart';
 
+// Shared empty-state for lists/pages with nothing to show, used across both
+// mobile and web screens so "No data found" always gets a consistent
+// icon + message instead of a bare Text widget.
+Widget buildEmptyState(
+  BuildContext context, {
+  String message = "No data found",
+  IconData icon = Icons.inbox_outlined,
+}) {
+  return Center(
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 56, color: AppColors.grey),
+          const SizedBox(height: 12),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.caption(context, color: AppColors.grey),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 class DoctorCardWidget extends StatelessWidget {
   final dynamic doctor;
   final double size;

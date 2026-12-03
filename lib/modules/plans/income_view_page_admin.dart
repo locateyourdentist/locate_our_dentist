@@ -4,6 +4,7 @@ import 'package:locate_your_dentist/common_widgets/color_code.dart';
 import 'package:locate_your_dentist/common_widgets/common_bottom_navigation.dart';
 import 'package:locate_your_dentist/common_widgets/common_textfield.dart';
 import 'package:locate_your_dentist/common_widgets/common_textstyles.dart';
+import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
 import 'package:locate_your_dentist/modules/auth/login_screen/login_controller.dart';
 import 'package:locate_your_dentist/modules/plans/plan_controller.dart';
 import 'package:animated_custom_dropdown/custom_dropdown.dart';
@@ -75,7 +76,11 @@ class _IncomeDashboardPageState extends State<IncomeDashboardPage>
 
           final income = controller.income;
           if (income == null) {
-            return  Center(child: Text("No Data Found",style: AppTextStyles.caption(context),));
+            return buildEmptyState(
+              context,
+              message: "No income data found",
+              icon: Icons.bar_chart_outlined,
+            );
           }
 
           return RefreshIndicator(

@@ -74,11 +74,10 @@ class _AppliedJobListsState extends State<AppliedJobLists> {
             );
           }
           if (controller.jobSeekersAppliedLists.isEmpty) {
-            return Center(
-              child: Text(
-                'No data found',
-                style: AppTextStyles.caption(context),
-              ),
+            return buildEmptyState(
+              context,
+              message: "No applications found",
+              icon: Icons.work_history_outlined,
             );
           }
           final titles = [

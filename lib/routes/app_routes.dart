@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:locate_your_dentist/modules/auth/password_page/change_password.dart';
@@ -486,7 +487,11 @@ class AppPages {
       page: () => const LandingPage(),
       middlewares: [_LandingRedirect()],
     ),
-    GetPage(name: '/', page: () => const LandingPage()),
+    GetPage(
+      name: '/',
+      page: () => const LandingPage(),
+      middlewares: [_RootRedirect()],
+    ),
     GetPage(
       name: AppRoutes.viewJobDetailWebPage,
       page: () => const ViewJobPageWeb(),
@@ -543,5 +548,15 @@ class _LandingRedirect extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     return const RouteSettings(name: '/');
+  }
+}
+
+class _RootRedirect extends GetMiddleware {
+  @override
+  RouteSettings? redirect(String? route) {
+    if (!kIsWeb) {
+      return const RouteSettings(name: AppRoutes.loginPage);
+    }
+    return null;
   }
 }

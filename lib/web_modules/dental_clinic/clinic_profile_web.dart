@@ -310,7 +310,7 @@ class _ClinicProfileWebState extends State<ClinicProfileWeb> with SingleTickerPr
         child: Column(
           children: [
             if (serviceController.serviceList.isEmpty)
-              Center(child: Text('No data found', style: AppTextStyles.caption(context, fontWeight: FontWeight.normal))),
+              buildEmptyState(context, message: "No services found", icon: Icons.design_services_outlined),
             if (serviceController.isLoading)
               const Center(child: CircularProgressIndicator(color: AppColors.primary)),
             if (serviceController.serviceList.isNotEmpty && (planActive && user?.details["plan"]?["basePlan"]?["details"]["services"] == true || isAdminUser || currentUserId == editUserId))
@@ -428,7 +428,7 @@ class _ClinicProfileWebState extends State<ClinicProfileWeb> with SingleTickerPr
         child: Column(
             children: [
               if(loginController.editCertificates.isEmpty)
-                   Center(child: Text('No data found', style: AppTextStyles.caption(context))),
+                   buildEmptyState(context, message: "No certificates found", icon: Icons.description_outlined),
               if(loginController.editCertificates.isNotEmpty)
               ListView.builder(
                   itemCount: loginController.editCertificates.length,

@@ -1050,17 +1050,12 @@ class _ClinicProfileState extends State<ClinicProfile>
                                                       if (loginController
                                                           .editCertificates
                                                           .isEmpty)
-                                                        Center(
-                                                          child: Text(
-                                                            'No data found',
-                                                            style:
-                                                                AppTextStyles.caption(
-                                                                  context,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .normal,
-                                                                ),
-                                                          ),
+                                                        buildEmptyState(
+                                                          context,
+                                                          message:
+                                                              "No certificates found",
+                                                          icon: Icons
+                                                              .description_outlined,
                                                         ),
                                                       if (loginController
                                                           .isLoading)

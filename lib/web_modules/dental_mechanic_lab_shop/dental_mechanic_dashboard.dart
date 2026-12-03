@@ -269,19 +269,10 @@ class _DentalMechanicWebDashboardState
 
                                   if (!controller.isLoading &&
                                       controller.receiverContactLists.isEmpty)
-                                    Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 40,
-                                        ),
-                                        child: Text(
-                                          'No data found',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.normal,
-                                          ),
-                                        ),
-                                      ),
+                                    buildEmptyState(
+                                      context,
+                                      message: "No contacts found",
+                                      icon: Icons.contact_mail_outlined,
                                     ),
 
                                   if (!controller.isLoading &&

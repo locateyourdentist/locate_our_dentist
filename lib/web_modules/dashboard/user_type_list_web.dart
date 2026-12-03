@@ -4,7 +4,6 @@ import 'package:geocoding/geocoding.dart';
 import 'package:locate_your_dentist/api/api.dart';
 import 'package:locate_your_dentist/common_widgets/color_code.dart';
 import 'package:locate_your_dentist/common_widgets/common-alertdialog.dart';
-import 'package:locate_your_dentist/common_widgets/common_textstyles.dart';
 import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
 import 'package:locate_your_dentist/model/profile_model.dart';
 import 'package:locate_your_dentist/modules/auth/login_screen/login_controller.dart';
@@ -444,11 +443,10 @@ class _ModernUserTableState extends State<ModernUserTable> {
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(40.0),
-        child: Text('No data found', style: AppTextStyles.caption(context)),
-      ),
+    return buildEmptyState(
+      context,
+      message: "No users found",
+      icon: Icons.people_outline,
     );
   }
 

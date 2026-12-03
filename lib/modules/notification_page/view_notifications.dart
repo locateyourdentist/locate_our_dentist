@@ -43,6 +43,7 @@ class _ViewNotificationState extends State<ViewNotification> {
         return Icons.message;
     }
   }
+
   Future<void> pickSingleImage() async {
     final XFile? pickedImage = await _picker.pickImage(
       source: ImageSource.gallery,
@@ -56,15 +57,18 @@ class _ViewNotificationState extends State<ViewNotification> {
       notificationController.update();
     }
   }
+
   @override
   void initState() {
     super.initState();
     _refresh();
   }
+
   Future<void> _refresh() async {
     await notificationController.updateNotificationListAdmin(context);
     await notificationController.getNotificationListAdmin(context);
   }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size.width;
@@ -73,8 +77,11 @@ class _ViewNotificationState extends State<ViewNotification> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: AppColors.scaffoldBg,
-        title: Text('Notification', style: AppTextStyles.subtitle(context, color: AppColors.black),
-        ),),
+        title: Text(
+          'Notification',
+          style: AppTextStyles.subtitle(context, color: AppColors.black),
+        ),
+      ),
       body: GetBuilder<NotificationController>(
         builder: (controller) {
           if (controller.isLoading == true) {
@@ -83,27 +90,28 @@ class _ViewNotificationState extends State<ViewNotification> {
             );
           }
           if (controller.notificationList.isEmpty) {
-            return Center(
-              child: Text(
-                'No data found',
-                style: AppTextStyles.caption(context),
-              ),
+            return buildEmptyState(
+              context,
+              message: "No notifications found",
+              icon: Icons.notifications_off_outlined,
             );
           }
           final titles = [
             "All",
             ...{
               for (var n in controller.notificationList)
-                n.title.toString().trim().toLowerCase()
-            }
+                n.title.toString().trim().toLowerCase(),
+            },
           ];
           final filteredList = selectedTab == "All"
               ? controller.notificationList
               : controller.notificationList
-              .where((n) =>
-          n.title.toString().trim().toLowerCase() ==
-              selectedTab.toLowerCase())
-              .toList();
+                    .where(
+                      (n) =>
+                          n.title.toString().trim().toLowerCase() ==
+                          selectedTab.toLowerCase(),
+                    )
+                    .toList();
           return RefreshIndicator(
             onRefresh: _refresh,
             child: Padding(
@@ -125,9 +133,13 @@ class _ViewNotificationState extends State<ViewNotification> {
                             },
                             child: Container(
                               margin: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 10),
+                                horizontal: 6,
+                                vertical: 10,
+                              ),
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 18, vertical: 8),
+                                horizontal: 18,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? AppColors.primary
@@ -137,7 +149,9 @@ class _ViewNotificationState extends State<ViewNotification> {
                               child: Text(
                                 t.toUpperCase(),
                                 style: TextStyle(
-                                  color: isSelected ? Colors.white : Colors.black,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : Colors.black,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -149,16 +163,17 @@ class _ViewNotificationState extends State<ViewNotification> {
                   ),
 
                   //const SizedBox(height: 10),
-
                   Expanded(
                     child: AnimationLimiter(
                       child: ListView.builder(
                         itemCount: filteredList.length,
                         itemBuilder: (context, index) {
                           final item = filteredList[index];
-                          final created = DateTime.parse(item.createdDate.toString());
+                          final created = DateTime.parse(
+                            item.createdDate.toString(),
+                          );
                           final postedAgo = timeAgo(created);
-                          return  AnimationConfiguration.staggeredList(
+                          return AnimationConfiguration.staggeredList(
                             position: index,
                             duration: const Duration(milliseconds: 1300),
                             child: SlideAnimation(
@@ -166,11 +181,11 @@ class _ViewNotificationState extends State<ViewNotification> {
                               curve: Curves.easeOutBack,
                               child: FadeInAnimation(
                                 child: GestureDetector(
-                                  onTap: (){
+                                  onTap: () {
                                     Get.toNamed(
                                       '/viewImagePage',
                                       arguments: {
-                                        'url':item.notificationImage!.first,
+                                        'url': item.notificationImage!.first,
                                         //'index': currentIndex,
                                       },
                                     );
@@ -178,25 +193,30 @@ class _ViewNotificationState extends State<ViewNotification> {
                                   child: Column(
                                     children: [
                                       Row(
-                                        mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(10.0),
-                                          child: CircleAvatar(
-                                            radius: size * 0.05,
-                                            backgroundColor: AppColors.primary,
-                                            child: Icon(
-                                              changeIcon(item.title.toString()),
-                                              size: size * 0.04,
-                                              color: AppColors.white,
+                                          Padding(
+                                            padding: const EdgeInsets.all(10.0),
+                                            child: CircleAvatar(
+                                              radius: size * 0.05,
+                                              backgroundColor:
+                                                  AppColors.primary,
+                                              child: Icon(
+                                                changeIcon(
+                                                  item.title.toString(),
+                                                ),
+                                                size: size * 0.04,
+                                                color: AppColors.white,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      // SizedBox(width: size*0.01,),
+                                          // SizedBox(width: size*0.01,),
                                           Expanded(
                                             child: Center(
                                               child: Text(
-                                                item.message.toString(),softWrap: true,
+                                                item.message.toString(),
+                                                softWrap: true,
                                                 style: AppTextStyles.caption(
                                                   context,
                                                   color: AppColors.black,
@@ -205,39 +225,50 @@ class _ViewNotificationState extends State<ViewNotification> {
                                               ),
                                             ),
                                           ),
-                                          SizedBox(width: size*0.01,),
+                                          SizedBox(width: size * 0.01),
                                           Text(
-                                          postedAgo,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.normal,
-                                            fontSize: size * 0.026,
-                                            color: AppColors.grey,
+                                            postedAgo,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.normal,
+                                              fontSize: size * 0.026,
+                                              color: AppColors.grey,
+                                            ),
                                           ),
-                                        ),
-                                         ] ),
+                                        ],
+                                      ),
 
                                       if (item.notificationImage != null &&
                                           item.notificationImage!.isNotEmpty &&
-                                          item.notificationImage![0].isNotEmpty) ...[
+                                          item
+                                              .notificationImage![0]
+                                              .isNotEmpty) ...[
                                         SizedBox(
                                           height: size * 0.5,
                                           width: double.infinity,
                                           child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
                                             child: Image.network(
                                               item.notificationImage![0],
                                               fit: BoxFit.cover,
-                                              errorBuilder: (context, error, stackTrace) => const SizedBox(),
+                                              errorBuilder:
+                                                  (
+                                                    context,
+                                                    error,
+                                                    stackTrace,
+                                                  ) => const SizedBox(),
                                             ),
                                           ),
                                         ),
                                       ],
-                                      SizedBox(height: size*0.02,),
+                                      SizedBox(height: size * 0.02),
 
-
-                                      const Divider(color: AppColors.grey,thickness: 0.3,)
-                                        ],
-
+                                      const Divider(
+                                        color: AppColors.grey,
+                                        thickness: 0.3,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),

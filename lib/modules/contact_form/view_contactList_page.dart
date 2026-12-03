@@ -149,21 +149,10 @@ class _ViewContactListState extends State<ViewContactList> {
                     ),
 
                     if (contactController.senderContactLists.isEmpty)
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          const SizedBox(height: 10),
-                          Center(
-                            child: Text(
-                              'No data found',
-                              style: AppTextStyles.caption(
-                                context,
-                                fontWeight: FontWeight.normal,
-                              ),
-                            ),
-                          ),
-                        ],
+                      buildEmptyState(
+                        context,
+                        message: "No contacts found",
+                        icon: Icons.contact_mail_outlined,
                       ),
                     if (contactController.isLoading)
                       const CircularProgressIndicator(color: AppColors.primary),

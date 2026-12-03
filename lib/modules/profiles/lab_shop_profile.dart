@@ -795,15 +795,11 @@ class _LabProfileState extends State<LabProfile>
                                             if (serviceController
                                                 .serviceList
                                                 .isEmpty)
-                                              Center(
-                                                child: Text(
-                                                  'No data found',
-                                                  style: AppTextStyles.caption(
-                                                    context,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                  ),
-                                                ),
+                                              buildEmptyState(
+                                                context,
+                                                message: "No services found",
+                                                icon: Icons
+                                                    .design_services_outlined,
                                               ),
                                             if (serviceController.isLoading)
                                               const CircularProgressIndicator(
@@ -1026,17 +1022,12 @@ class _LabProfileState extends State<LabProfile>
                                                   if (loginController
                                                       .editCertificates
                                                       .isEmpty)
-                                                    Center(
-                                                      child: Text(
-                                                        'No data found',
-                                                        style:
-                                                            AppTextStyles.caption(
-                                                              context,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .normal,
-                                                            ),
-                                                      ),
+                                                    buildEmptyState(
+                                                      context,
+                                                      message:
+                                                          "No certificates found",
+                                                      icon: Icons
+                                                          .description_outlined,
                                                     ),
                                                   if (loginController.isLoading)
                                                     const CircularProgressIndicator(

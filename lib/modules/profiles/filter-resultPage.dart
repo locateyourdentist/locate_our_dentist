@@ -246,7 +246,7 @@ class _FilterResultPageState extends State<FilterResultPage> {
                             buildActiveFilters(isMobile,context),
 
                             if(controller.profileList.isEmpty)
-                              Center(child: Text('No data found',style: AppTextStyles.caption(context),),),
+                              buildEmptyState(context, message: "No results found", icon: Icons.search_off_rounded),
                             if(controller.isLoading==true)
                               const Center(child: CircularProgressIndicator(),),
                             Text('Total Profiles: ${controller.profileList.length}',style: AppTextStyles.body(context),),

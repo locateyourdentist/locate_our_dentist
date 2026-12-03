@@ -793,6 +793,24 @@ class _PatientDashboardState extends State<PatientDashboard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(height: size * 0.02),
+                       // SizedBox(height: size * 0.05),
+                        Center(
+                          child: Text(
+                            "Login or Register to continue",
+                            style: AppTextStyles.body(
+                              context,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.black,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: size * 0.05),
+
+                        _RevealIn(
+                          delay: const Duration(milliseconds: 60),
+                          child: _buildProfessionalCard(),
+                        ),
+                        SizedBox(height: size * 0.02),
                         _RevealIn(
                           delay: const Duration(milliseconds: 120),
                           child: _sectionHeading(
@@ -832,30 +850,15 @@ class _PatientDashboardState extends State<PatientDashboard> {
                             ),
                           ),
                         ),
-                        SizedBox(height: size * 0.05),
-                        Center(
-                          child: Text(
-                            "Login or Register to continue",
-                            style: AppTextStyles.body(
-                              context,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.black,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: size * 0.05),
-
-                        _RevealIn(
-                          delay: const Duration(milliseconds: 60),
-                          child: _buildProfessionalCard(),
-                        ),
-                        SizedBox(height: size * 0.02),
+                        SizedBox(height: size * 0.01),
 
                         _RevealIn(
                           delay: const Duration(milliseconds: 200),
                           child: _sectionHeading(
                             icon: Icons.local_hospital_rounded,
-                            text: "Popular Dental Clinics",
+                            text: "Popula"
+                                ""
+                                "r Dental Clinics",
                             trailing: loginController.profileList.isNotEmpty
                                 ? loginController.profileList.length.toString()
                                 : null,

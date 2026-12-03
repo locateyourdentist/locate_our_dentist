@@ -837,30 +837,28 @@ class _RegisterPageState extends State<RegisterPage> {
                                 //     });
                                 //   },
                                 // ),
-                                // if (loginController.selectedUserType !=
-                                //         null &&
-                                //     loginController
-                                //         .selectedUserType!
-                                //         .isNotEmpty &&
-                                //     loginController.selectedUserType !=
-                                //         'Job Seekers')
-                                //   Column(
-                                //     children: [
-                                //       SizedBox(height: size * 0.03),
-                                //       // if(loginController.selectedUserType !='Job Seekers')
-                                //       CustomTextField(
-                                //         hint:
-                                //             loginController
-                                //                     .selectedUserType ==
-                                //                 'Dental Shop'
-                                //             ? "College Name"
-                                //             : "${loginController.selectedUserType?.split(' ').sublist(1).join(' ')} Name",
-                                //         icon: Icons.store,
-                                //         controller: loginController
-                                //             .typeNameController,
-                                //       ),
-                                //     ],
-                                //   ),
+                                if (loginController.selectedUserType != null &&
+                                    loginController
+                                        .selectedUserType!
+                                        .isNotEmpty &&
+                                    loginController.selectedUserType !=
+                                        'Job Seekers')
+                                  Column(
+                                    children: [
+                                      SizedBox(height: size * 0.03),
+                                      // if(loginController.selectedUserType !='Job Seekers')
+                                      CustomTextField(
+                                        hint:
+                                            loginController.selectedUserType ==
+                                                'Dental Shop'
+                                            ? "College Name"
+                                            : "${loginController.selectedUserType?.split(' ').sublist(1).join(' ')} Name",
+                                        icon: Icons.store,
+                                        controller:
+                                            loginController.typeNameController,
+                                      ),
+                                    ],
+                                  ),
                                 SizedBox(height: size * 0.03),
                                 CustomTextField(
                                   hint:
@@ -2125,11 +2123,11 @@ class _RegisterPageState extends State<RegisterPage> {
                                                       pinCode: loginController
                                                           .pinCodeController
                                                           .text,
-                                                      // typeName:
-                                                      //     loginController
-                                                      //         .typeNameController
-                                                      //         .text ??
-                                                      //     "",
+                                                      typeName:
+                                                          loginController
+                                                              .typeNameController
+                                                              .text ??
+                                                          "",
                                                       //image: loginController.selectedUserType=="Job Seekers"?controller.logoImages ?? []:loginController.images ?? [],
                                                       image:
                                                           loginController

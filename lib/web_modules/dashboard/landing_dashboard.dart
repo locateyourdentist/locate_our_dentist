@@ -1597,11 +1597,10 @@ class _LandingPageState extends State<LandingPage>
                               ),
                               const SizedBox(height: 20),
                               if (loginController.profileList.isEmpty)
-                                Center(
-                                  child: Text(
-                                    'No data found',
-                                    style: AppTextStyles.caption(context),
-                                  ),
+                                buildEmptyState(
+                                  context,
+                                  message: "No clinics found",
+                                  icon: Icons.search_off_rounded,
                                 ),
                               if (loginController.isLoading)
                                 const Center(

@@ -102,11 +102,10 @@ class _WebinarViewWebPageState extends State<WebinarViewWebPage> {
           if (controller.isLoading)
             return const Center(child: CircularProgressIndicator());
           if (controller.webinar.isEmpty)
-            return Center(
-              child: Text(
-                "No data found",
-                style: AppTextStyles.caption(context),
-              ),
+            return buildEmptyState(
+              context,
+              message: "No webinar found",
+              icon: Icons.video_camera_back_outlined,
             );
           final webinar = controller.webinar.first;
           return Row(
@@ -565,15 +564,10 @@ Widget _buildApplicationsTab(
   BuildContext context,
 ) {
   if (applicants.isEmpty) {
-    return Center(
-      child: Text(
-        'No data found',
-        style: AppTextStyles.caption(
-          context,
-          color: AppColors.black,
-          fontWeight: FontWeight.normal,
-        ),
-      ),
+    return buildEmptyState(
+      context,
+      message: "No applicants found",
+      icon: Icons.people_outline,
     );
   }
 

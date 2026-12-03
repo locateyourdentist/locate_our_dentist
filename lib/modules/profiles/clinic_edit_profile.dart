@@ -1238,7 +1238,7 @@ class _ClinicEditProfileState extends State<ClinicEditProfile> {
             );
           }
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Profile'),
     );
   }
   Map<String, int> getPlanLimits() {

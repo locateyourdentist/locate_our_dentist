@@ -18,18 +18,18 @@ class SplashController extends GetxController
   late Animation<double> animation;
   Future<void> checkForUpdate() async {
     try {
-      final newVersion = NewVersionPlus(androidId: 'com.kst.e_attendance');
+      final newVersion = NewVersionPlus(
+        androidId: 'com.lyd.locate_your_dentist',
+        iOSId: 'com.lyd.locateYourDentist',
+      );
       final status = await newVersion.getVersionStatus();
       if (status == null) return;
 
       if (status.canUpdate) {
-        print("Update available!");
-        print("Current version: ${status.localVersion}");
-        print("Store version: ${status.storeVersion}");
-        showUpdateDialog("www.google.com");
+        showUpdateDialog(status.appStoreLink);
       }
     } catch (e) {
-      print("Version check failed: $e");
+      debugPrint("Version check failed: $e");
     }
   }
 
@@ -45,12 +45,14 @@ class SplashController extends GetxController
     );
     animationController.repeat(reverse: true);
     //simulateLoading();
-    //checkForUpdate();
   }
 
   @override
   void onReady() {
     super.onReady();
+    // Shown via the root navigator overlay, so it survives the offAllNamed
+    // navigation checkToken() does right after — fire-and-forget is fine.
+    checkForUpdate();
     checkToken();
   }
 

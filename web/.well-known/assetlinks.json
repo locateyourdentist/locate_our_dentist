@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lyd.locate_your_dentist",
+      "sha256_cert_fingerprints": [
+        "2F:4C:86:3A:57:1D:1F:99:AF:55:30:97:EE:4C:0F:28:2D:8F:34:98:C5:CF:BA:B7:0D:FD:24:79:F0:A1:2D:78"
+      ]
+    }
+  }
+]

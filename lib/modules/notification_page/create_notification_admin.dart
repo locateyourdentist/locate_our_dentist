@@ -536,7 +536,7 @@ class _CreateNotificationAdminState extends State<CreateNotificationAdmin> {
             );
           }
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Notification'),
 
     );
   }

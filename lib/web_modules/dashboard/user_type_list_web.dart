@@ -264,7 +264,9 @@ class _ModernUserTableState extends State<ModernUserTable> {
                                         buildActiveFilters(isMobile, context),
                                         _buildExportButton(filteredProfiles),
                                         const SizedBox(height: 20),
-                                        if (filteredProfiles.isEmpty)
+                                        if (controller.isLoading)
+                                          buildShimmerEmptyWidget(size)
+                                        else if (filteredProfiles.isEmpty)
                                           _buildEmptyState()
                                         else
                                           _buildUserTable(

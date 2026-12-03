@@ -85,9 +85,7 @@ class _ViewNotificationState extends State<ViewNotification> {
       body: GetBuilder<NotificationController>(
         builder: (controller) {
           if (controller.isLoading == true) {
-            return const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
-            );
+            return buildShimmerEmptyWidget(size);
           }
           if (controller.notificationList.isEmpty) {
             return buildEmptyState(
@@ -285,7 +283,7 @@ class _ViewNotificationState extends State<ViewNotification> {
         },
       ),
 
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Notification'),
     );
   }
 }

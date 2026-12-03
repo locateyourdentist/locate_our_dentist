@@ -120,6 +120,12 @@
 
             <data android:mimeType="text/plain" />
         </intent>
+
+        <!-- Needed so canLaunchUrl/launchUrl can find and open the Play
+             Store app itself (market:// deep link) instead of silently
+             falling back to a browser tab, per Android 11+ package
+             visibility rules. -->
+        <package android:name="com.android.vending" />
     </queries>
 
 </manifest>

@@ -287,17 +287,18 @@ class SettingsSidebarDrawer extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-
-              // Center(
-              //   child: Text(
-              //     userType,
-              //     style: const TextStyle(
-              //       color: Colors.white,
-              //       fontSize: 22,
-              //       fontWeight: FontWeight.bold,
-              //     ),
-              //   ),
-              // ),
+              SizedBox(height: 10),
+              Center(
+                child: Text(
+                  userId,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              SizedBox(height: 10),
               Expanded(
                 child: ListView.builder(
                   itemCount: menuItems.length,

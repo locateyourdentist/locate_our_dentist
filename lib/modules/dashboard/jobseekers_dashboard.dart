@@ -1321,7 +1321,7 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
           );
         },
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Home'),
     );
   }
 

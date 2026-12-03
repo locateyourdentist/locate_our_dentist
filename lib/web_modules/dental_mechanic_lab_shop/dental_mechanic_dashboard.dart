@@ -256,16 +256,7 @@ class _DentalMechanicWebDashboardState
 
                                   // Async Dynamic Content State Handler
                                   if (controller.isLoading)
-                                    const Center(
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 40,
-                                        ),
-                                        child: CircularProgressIndicator(
-                                          color: AppColors.primary,
-                                        ),
-                                      ),
-                                    ),
+                                    buildShimmerEmptyWidget(width),
 
                                   if (!controller.isLoading &&
                                       controller.receiverContactLists.isEmpty)

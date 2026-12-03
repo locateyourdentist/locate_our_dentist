@@ -833,7 +833,7 @@ class _userTypeListState extends State<userTypeList> {
             );
           },
         ),
-        bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+        bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Home'),
       ),
     );
   }

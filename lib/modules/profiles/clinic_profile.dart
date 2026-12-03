@@ -797,40 +797,20 @@ class _ClinicProfileState extends State<ClinicProfile>
                                                         ),
 
                                                         if (serviceController
+                                                            .isLoading)
+                                                          buildShimmerEmptyWidget(
+                                                            size,
+                                                          )
+                                                        else if (serviceController
                                                             .serviceList
                                                             .isEmpty)
-                                                          Center(
-                                                            child: Center(
-                                                              child: Text(
+                                                          buildEmptyState(
+                                                            context,
+                                                            message:
                                                                 'No services found',
-                                                                style: AppTextStyles.caption(
-                                                                  context,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .normal,
-                                                                ),
-                                                              ),
-                                                            ),
+                                                            icon: Icons
+                                                                .design_services_outlined,
                                                           ),
-                                                        if (serviceController
-                                                                .serviceList
-                                                                .isNotEmpty &&
-                                                            ((planActive ==
-                                                                        true &&
-                                                                    user?.details["plan"]?["basePlan"]?["details"]["services"] ==
-                                                                        true) ||
-                                                                isAdminUser ==
-                                                                    true ||
-                                                                userId ==
-                                                                    editUserId))
-                                                          if (serviceController
-                                                              .isLoading)
-                                                            const Center(
-                                                              child: CircularProgressIndicator(
-                                                                color: AppColors
-                                                                    .primary,
-                                                              ),
-                                                            ),
 
                                                         if (serviceController
                                                             .serviceList
@@ -1048,6 +1028,11 @@ class _ClinicProfileState extends State<ClinicProfile>
                                                         height: size * 0.02,
                                                       ),
                                                       if (loginController
+                                                          .isLoading)
+                                                        buildShimmerEmptyWidget(
+                                                          size,
+                                                        )
+                                                      else if (loginController
                                                           .editCertificates
                                                           .isEmpty)
                                                         buildEmptyState(
@@ -1056,12 +1041,6 @@ class _ClinicProfileState extends State<ClinicProfile>
                                                               "No certificates found",
                                                           icon: Icons
                                                               .description_outlined,
-                                                        ),
-                                                      if (loginController
-                                                          .isLoading)
-                                                        const CircularProgressIndicator(
-                                                          color:
-                                                              AppColors.primary,
                                                         ),
                                                       if (loginController
                                                           .editCertificates
@@ -1203,7 +1182,7 @@ class _ClinicProfileState extends State<ClinicProfile>
           );
         },
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Profile'),
     );
   }
 }

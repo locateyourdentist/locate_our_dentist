@@ -792,7 +792,9 @@ class _LabProfileState extends State<LabProfile>
                                               CrossAxisAlignment.start,
                                           children: [
                                             const SizedBox(height: 10),
-                                            if (serviceController
+                                            if (serviceController.isLoading)
+                                              buildShimmerEmptyWidget(size)
+                                            else if (serviceController
                                                 .serviceList
                                                 .isEmpty)
                                               buildEmptyState(
@@ -800,10 +802,6 @@ class _LabProfileState extends State<LabProfile>
                                                 message: "No services found",
                                                 icon: Icons
                                                     .design_services_outlined,
-                                              ),
-                                            if (serviceController.isLoading)
-                                              const CircularProgressIndicator(
-                                                color: AppColors.primary,
                                               ),
                                             if (serviceController
                                                     .serviceList
@@ -1019,7 +1017,9 @@ class _LabProfileState extends State<LabProfile>
                                               return Column(
                                                 children: [
                                                   SizedBox(height: size * 0.02),
-                                                  if (loginController
+                                                  if (loginController.isLoading)
+                                                    buildShimmerEmptyWidget(size)
+                                                  else if (loginController
                                                       .editCertificates
                                                       .isEmpty)
                                                     buildEmptyState(
@@ -1028,10 +1028,6 @@ class _LabProfileState extends State<LabProfile>
                                                           "No certificates found",
                                                       icon: Icons
                                                           .description_outlined,
-                                                    ),
-                                                  if (loginController.isLoading)
-                                                    const CircularProgressIndicator(
-                                                      color: AppColors.primary,
                                                     ),
                                                   if (loginController
                                                       .editCertificates
@@ -1178,7 +1174,7 @@ class _LabProfileState extends State<LabProfile>
           );
         },
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Profile'),
     );
   }
 }

@@ -853,6 +853,8 @@ class _RegisterPageState extends State<RegisterPage> {
                                                 'Dental Shop'
                                             ? "College Name"
                                             : "${loginController.selectedUserType?.split(' ').sublist(1).join(' ')} Name",
+                                        fillColor: Colors.white,
+                                        borderColor: AppColors.primaryLight2,
                                         icon: Icons.store,
                                         controller:
                                             loginController.typeNameController,
@@ -1895,7 +1897,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     );
                                   },
                                 ),
-                                SizedBox(height: size * 0.03),
+                                SizedBox(height: size * 0.06),
 
                                 SizedBox(
                                   width: double.infinity,

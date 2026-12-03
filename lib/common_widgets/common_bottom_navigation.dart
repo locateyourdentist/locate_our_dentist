@@ -8,26 +8,28 @@ import 'package:locate_your_dentist/modules/notification_page/notificationContro
 import 'common-alertdialog.dart';
 
 class CommonBottomNavigation extends StatefulWidget {
+  // Legacy positional index; ignored once [currentLabel] is provided. Kept so
+  // existing call sites that only pass currentIndex keep compiling unchanged.
   final int currentIndex;
+  // Which tab this page represents, matched against NavigationItem.label.
+  // Needed because the items list (and therefore their indices) shifts
+  // depending on userType/token, so a fixed index can't reliably identify
+  // the active tab across pages.
+  final String? currentLabel;
 
-  const CommonBottomNavigation({super.key, this.currentIndex = 0});
+  const CommonBottomNavigation({
+    super.key,
+    this.currentIndex = 0,
+    this.currentLabel,
+  });
 
   @override
   _CommonBottomNavigationState createState() => _CommonBottomNavigationState();
 }
 
 class _CommonBottomNavigationState extends State<CommonBottomNavigation> {
-  late int selectedIndex;
   final loginController = Get.put(LoginController());
   final notificationController = Get.put(NotificationController());
-
-  @override
-  void initState() {
-    super.initState();
-    final String userId = Api.userInfo.read('userId') ?? "";
-    //Api.userInfo.write('selectUId',userId);
-    selectedIndex = widget.currentIndex;
-  }
 
   void _handleTap(
     BuildContext context,
@@ -35,10 +37,6 @@ class _CommonBottomNavigationState extends State<CommonBottomNavigation> {
     List<NavigationItem> items,
   ) async {
     if (index >= items.length) return;
-
-    setState(() {
-      selectedIndex = index;
-    });
 
     final item = items[index];
 
@@ -109,6 +107,11 @@ class _CommonBottomNavigationState extends State<CommonBottomNavigation> {
           ? NavigationItem(icon: Icons.logout, label: 'LogOut')
           : NavigationItem(icon: Icons.login, label: 'LogIn'),
     ];
+
+    final labelIndex = widget.currentLabel == null
+        ? -1
+        : items.indexWhere((item) => item.label == widget.currentLabel);
+    final selectedIndex = labelIndex != -1 ? labelIndex : widget.currentIndex;
 
     return SafeArea(
       child: Padding(

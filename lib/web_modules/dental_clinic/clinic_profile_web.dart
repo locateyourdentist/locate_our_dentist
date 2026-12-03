@@ -309,10 +309,10 @@ class _ClinicProfileWebState extends State<ClinicProfileWeb> with SingleTickerPr
       child: SingleChildScrollView(
         child: Column(
           children: [
-            if (serviceController.serviceList.isEmpty)
-              buildEmptyState(context, message: "No services found", icon: Icons.design_services_outlined),
             if (serviceController.isLoading)
-              const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+              buildShimmerEmptyWidget(width)
+            else if (serviceController.serviceList.isEmpty)
+              buildEmptyState(context, message: "No services found", icon: Icons.design_services_outlined),
             if (serviceController.serviceList.isNotEmpty && (planActive && user?.details["plan"]?["basePlan"]?["details"]["services"] == true || isAdminUser || currentUserId == editUserId))
               GridView.builder(
                 shrinkWrap: true,
@@ -427,7 +427,9 @@ class _ClinicProfileWebState extends State<ClinicProfileWeb> with SingleTickerPr
       child: SingleChildScrollView(
         child: Column(
             children: [
-              if(loginController.editCertificates.isEmpty)
+              if(loginController.isLoading)
+                   buildShimmerEmptyWidget(MediaQuery.of(context).size.width)
+              else if(loginController.editCertificates.isEmpty)
                    buildEmptyState(context, message: "No certificates found", icon: Icons.description_outlined),
               if(loginController.editCertificates.isNotEmpty)
               ListView.builder(

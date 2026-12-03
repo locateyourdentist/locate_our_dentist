@@ -71,7 +71,7 @@ class _IncomeDashboardPageState extends State<IncomeDashboardPage>
       body: GetBuilder<PlanController>(
         builder: (_) {
           if (controller.isLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return buildShimmerEmptyWidget(s);
           }
 
           final income = controller.income;

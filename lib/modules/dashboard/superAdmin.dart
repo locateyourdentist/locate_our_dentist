@@ -1133,7 +1133,7 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
             );
           },
         ),
-        bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+        bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Home'),
       ),
     );
   }

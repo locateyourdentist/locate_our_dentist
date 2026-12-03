@@ -148,14 +148,14 @@ class _ViewContactListState extends State<ViewContactList> {
                       ),
                     ),
 
-                    if (contactController.senderContactLists.isEmpty)
+                    if (contactController.isLoading)
+                      buildShimmerEmptyWidget(size)
+                    else if (contactController.senderContactLists.isEmpty)
                       buildEmptyState(
                         context,
                         message: "No contacts found",
                         icon: Icons.contact_mail_outlined,
                       ),
-                    if (contactController.isLoading)
-                      const CircularProgressIndicator(color: AppColors.primary),
                     const SizedBox(height: 10),
 
                     if (contactController.senderContactLists.isNotEmpty)

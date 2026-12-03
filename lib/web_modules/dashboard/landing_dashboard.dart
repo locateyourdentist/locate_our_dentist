@@ -1596,17 +1596,13 @@ class _LandingPageState extends State<LandingPage>
                                 ),
                               ),
                               const SizedBox(height: 20),
-                              if (loginController.profileList.isEmpty)
+                              if (loginController.isLoading)
+                                buildShimmerEmptyWidget(size)
+                              else if (loginController.profileList.isEmpty)
                                 buildEmptyState(
                                   context,
                                   message: "No clinics found",
                                   icon: Icons.search_off_rounded,
-                                ),
-                              if (loginController.isLoading)
-                                const Center(
-                                  child: CircularProgressIndicator(
-                                    color: AppColors.primary,
-                                  ),
                                 ),
                               if (loginController.profileList.isNotEmpty)
                                 GetBuilder<PlanController>(

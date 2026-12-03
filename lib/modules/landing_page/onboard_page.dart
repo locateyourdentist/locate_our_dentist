@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:locate_your_dentist/common_widgets/color_code.dart';
 import 'package:locate_your_dentist/common_widgets/common_textstyles.dart';
+import 'package:locate_your_dentist/modules/landing_page/onboard_illustrations.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,19 +29,20 @@ class _OnBoardPageState extends State<OnBoardPage> {
       "title": "Buy & Sell Instruments",
       "description":
           "A marketplace built for dental professionals — buy equipment you need, sell what you don't.",
-      "image": "assets/images/onboard_instruments.png",
+      "illustrationBuilder": (Size size) =>
+          InstrumentsIllustration(size: size),
     },
     {
       "title": "Webinars & Training",
       "description":
           "Join expert-led webinars and training sessions from top organizations, anytime.",
-      "image": "assets/images/onboard_webinar.png",
+      "illustrationBuilder": (Size size) => WebinarIllustration(size: size),
     },
     {
       "title": "Find Dental Jobs",
       "description":
           "Explore the latest job openings posted by clinics, labs and shops looking for talent.",
-      "image": "assets/images/onboard_jobs.png",
+      "illustrationBuilder": (Size size) => JobsIllustration(size: size),
     },
   ];
 
@@ -92,8 +94,18 @@ class _OnBoardPageState extends State<OnBoardPage> {
             },
             itemCount: onBoardPages.length,
             itemBuilder: (context, index) {
+              final page = onBoardPages[index];
+              final illustrationBuilder =
+                  page['illustrationBuilder'] as Widget Function(Size)?;
+              if (illustrationBuilder != null) {
+                return SizedBox(
+                  height: size.height,
+                  width: size.width,
+                  child: illustrationBuilder(size),
+                );
+              }
               return Image.asset(
-                onBoardPages[index]['image'],
+                page['image'],
                 height: size.height,
                 width: size.width,
                 fit: BoxFit.cover,

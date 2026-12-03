@@ -576,7 +576,7 @@ class _JobSeekerProfilePageState extends State<JobSeekerProfilePage> {
           );
         },
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Profile'),
     );
   }
 

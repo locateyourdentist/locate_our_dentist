@@ -69,9 +69,7 @@ class _AppliedJobListsState extends State<AppliedJobLists> {
       body: GetBuilder<JobController>(
         builder: (controller) {
           if (controller.isLoading == true) {
-            return const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
-            );
+            return buildShimmerEmptyWidget(size);
           }
           if (controller.jobSeekersAppliedLists.isEmpty) {
             return buildEmptyState(

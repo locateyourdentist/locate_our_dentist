@@ -100,7 +100,7 @@ class _WebinarViewWebPageState extends State<WebinarViewWebPage> {
       body: GetBuilder<JobController>(
         builder: (controller) {
           if (controller.isLoading)
-            return const Center(child: CircularProgressIndicator());
+            return buildShimmerEmptyWidget(width);
           if (controller.webinar.isEmpty)
             return buildEmptyState(
               context,

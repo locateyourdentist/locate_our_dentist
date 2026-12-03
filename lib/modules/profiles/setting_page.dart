@@ -871,7 +871,7 @@ class _SettingsPageMobileState extends State<SettingsPageMobile> {
           ),
         ),
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentIndex: 0),
+      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Menu'),
     );
   }
 

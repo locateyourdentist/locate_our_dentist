@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -820,7 +821,20 @@ void showUpdateDialog(String storeUrl) {
         Center(
           child: ElevatedButton(
             onPressed: () async {
-              await launchUrl(Uri.parse(storeUrl));
+              final uri = Uri.parse(storeUrl);
+              // The browser link can land on a generic Play Store page in
+              // an in-app webview instead of switching to the Play Store
+              // app itself, so prefer the market:// deep link on Android
+              // and only fall back to the https link if that fails.
+              final packageId = uri.queryParameters['id'];
+              if (Platform.isAndroid && packageId != null) {
+                final marketUri = Uri.parse('market://details?id=$packageId');
+                if (await canLaunchUrl(marketUri)) {
+                  await launchUrl(marketUri);
+                  return;
+                }
+              }
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
             },
             child: const Text(
               "Update",

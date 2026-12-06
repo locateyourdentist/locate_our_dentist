@@ -34,6 +34,8 @@ const AndroidNotificationChannel channel = AndroidNotificationChannel(
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  WidgetsFlutterBinding.ensureInitialized();
+
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -43,6 +45,88 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   }
 
   print("Background message received: ${message.messageId}");
+
+  // A background isolate doesn't share the plugin initialization done in
+  // main(), so it must be initialized here too before showing anything.
+  await _initLocalNotifications();
+  await _showNotificationFromMessage(message);
+}
+
+Future<void> _initLocalNotifications() async {
+  const AndroidInitializationSettings androidInit =
+      AndroidInitializationSettings('@mipmap/ic_launcher');
+
+  const DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
+    requestAlertPermission: true,
+    requestBadgePermission: true,
+    requestSoundPermission: true,
+  );
+
+  const InitializationSettings initSettings = InitializationSettings(
+    android: androidInit,
+    iOS: darwinInit,
+    macOS: darwinInit,
+  );
+  try {
+    await flutterLocalNotificationsPlugin
+        .initialize(settings: initSettings)
+        .timeout(const Duration(seconds: 10));
+  } catch (e) {
+    debugPrint("Local notifications init failed or timed out: $e");
+  }
+
+  await flutterLocalNotificationsPlugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >()
+      ?.createNotificationChannel(channel);
+}
+
+Future<void> _showNotificationFromMessage(RemoteMessage message) async {
+  String imageUrl = message.data['image'] ?? '';
+
+  BigPictureStyleInformation? bigPictureStyle;
+
+  AndroidBitmap<Object>? largeIcon;
+
+  if (!kIsWeb && imageUrl.isNotEmpty) {
+    try {
+      final imagePath = await downloadAndSaveFile(
+        imageUrl,
+        'lyd-big_picture',
+      );
+
+      if (imagePath != null) {
+        largeIcon = FilePathAndroidBitmap(imagePath);
+
+        bigPictureStyle = BigPictureStyleInformation(
+          FilePathAndroidBitmap(imagePath),
+          largeIcon: largeIcon,
+          contentTitle: message.data['title'] ?? '',
+          summaryText: message.data['body'] ?? '',
+          hideExpandedLargeIcon: false,
+        );
+      }
+    } catch (e) {
+      print("IMAGE DOWNLOAD ERROR = $e");
+    }
+  }
+
+  await flutterLocalNotificationsPlugin.show(
+    id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+    title: message.data['title'] ?? message.notification?.title ?? '',
+    body: message.data['body'] ?? message.notification?.body ?? '',
+    notificationDetails: NotificationDetails(
+      android: AndroidNotificationDetails(
+        'high_importance_channel',
+        'High Importance Notifications',
+        importance: Importance.max,
+        priority: Priority.high,
+        largeIcon: largeIcon,
+        styleInformation: bigPictureStyle,
+      ),
+    ),
+  );
 }
 
 Future<String?> downloadAndSaveFile(String url, String fileName) async {
@@ -163,88 +247,14 @@ Future<void> main() async {
     print("MESSAGE RECEIVED");
     print(message.data);
 
-    String imageUrl = message.data['image'] ?? '';
-
-    BigPictureStyleInformation? bigPictureStyle;
-
-    AndroidBitmap<Object>? largeIcon;
-
-    if (!kIsWeb && imageUrl.isNotEmpty) {
-      try {
-        final imagePath = await downloadAndSaveFile(
-          imageUrl,
-          'lyd-big_picture',
-        );
-
-        print("IMAGE SAVED = $imagePath");
-
-        final file = File(imagePath!);
-
-        print("FILE EXISTS = ${await file.exists()}");
-
-        print("FILE SIZE = ${await file.length()}");
-
-        largeIcon = FilePathAndroidBitmap(imagePath);
-
-        bigPictureStyle = BigPictureStyleInformation(
-          FilePathAndroidBitmap(imagePath),
-          largeIcon: largeIcon,
-          contentTitle: message.data['title'] ?? '',
-          summaryText: message.data['body'] ?? '',
-          hideExpandedLargeIcon: false,
-        );
-      } catch (e) {
-        print("IMAGE DOWNLOAD ERROR = $e");
-      }
-    }
-
-    await flutterLocalNotificationsPlugin.show(
-      id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
-      title: message.data['title'] ?? message.notification?.title ?? '',
-      body: message.data['body'] ?? message.notification?.body ?? '',
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          'high_importance_channel',
-          'High Importance Notifications',
-          importance: Importance.max,
-          priority: Priority.high,
-          largeIcon: largeIcon,
-          styleInformation: bigPictureStyle,
-        ),
-      ),
-    );
+    await _showNotificationFromMessage(message);
   });
 
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
     print("NOTIFICATION CLICKED");
   });
-  const AndroidInitializationSettings androidInit =
-      AndroidInitializationSettings('@mipmap/ic_launcher');
 
-  const DarwinInitializationSettings darwinInit = DarwinInitializationSettings(
-    requestAlertPermission: true,
-    requestBadgePermission: true,
-    requestSoundPermission: true,
-  );
-
-  const InitializationSettings initSettings = InitializationSettings(
-    android: androidInit,
-    iOS: darwinInit,
-    macOS: darwinInit,
-  );
-  try {
-    await flutterLocalNotificationsPlugin
-        .initialize(settings: initSettings)
-        .timeout(const Duration(seconds: 10));
-  } catch (e) {
-    debugPrint("Local notifications init failed or timed out: $e");
-  }
-
-  await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >()
-      ?.createNotificationChannel(channel);
+  await _initLocalNotifications();
 
   SharedPreferences prefs = await SharedPreferences.getInstance();
   bool isShowOnboard = prefs.getBool('isShowOnboard') ?? false;

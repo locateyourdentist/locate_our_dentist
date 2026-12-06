@@ -66,9 +66,10 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
           .toList();
     }
   }
+
   final int maxFiles = 3;
   bool isPicking = false;
-   @override
+  @override
   void initState() {
     super.initState();
     _controller = QuillController.basic();
@@ -175,7 +176,7 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
     if (loginController.userData.isNotEmpty) {
       await setProfileData(loginController.userData.first);
       await getPlanLimits();
-      if(Api.userInfo.read('token')==null)
+      if (Api.userInfo.read('token') == null)
         loginController.clearProfileData();
       _syncSelectedUserTypeKey();
     }
@@ -767,7 +768,8 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
             loginController.selectedUserType == 'Dental Consultant') ...{
           "course": loginController.selectedCourse ?? "",
           "otherCourse": loginController.otherCourseController.text,
-          "registrationNumber": loginController.registrationNumberController.text,
+          "registrationNumber":
+              loginController.registrationNumberController.text,
         },
         if (loginController.selectedUserType == 'Dental Consultant' ||
             loginController.selectedUserType == 'Dental Lab') ...{
@@ -841,7 +843,10 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
           children: [
             Text(
               "Gender",
-              style: AppTextStyles.caption(context, fontWeight: FontWeight.bold),
+              style: AppTextStyles.caption(
+                context,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             ...loginController.genderList.map(
               (gender) => Expanded(
@@ -900,34 +905,37 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
           ),
         ],
         const SizedBox(height: 15),
-        if(Api.userInfo.read('userType')!=null)
-        _responsiveRow(
-          isMobile,
-          CustomTextField(
-            hint: "Google map Link",
-            icon: Icons.location_on,
-            controller: loginController.locationController,
-            // fillColor: AppColors.white,
-            // borderColor: AppColors.grey,
+        if (Api.userInfo.read('userType') != null)
+          _responsiveRow(
+            isMobile,
+            CustomTextField(
+              hint: "Google map Link",
+              icon: Icons.location_on,
+              controller: loginController.locationController,
+              // fillColor: AppColors.white,
+              // borderColor: AppColors.grey,
+            ),
+            // const SizedBox(height: 15),
+            Column(
+              children: [
+                CustomTextField(
+                  hint: "Website Link",
+                  icon: Icons.web,
+                  controller: loginController.websiteController,
+                  validator: (value) => null,
+                  // fillColor: AppColors.white,
+                  // borderColor: AppColors.grey,
+                ),
+                Text(
+                  '**Not Mandatory **',
+                  style: AppTextStyles.caption(
+                    context,
+                    color: Colors.redAccent,
+                  ),
+                ),
+              ],
+            ),
           ),
-          // const SizedBox(height: 15),
-          Column(
-            children: [
-              CustomTextField(
-                hint: "Website Link",
-                icon: Icons.web,
-                controller: loginController.websiteController,
-                validator: (value) => null,
-                // fillColor: AppColors.white,
-                // borderColor: AppColors.grey,
-              ),
-              Text(
-                '**Not Mandatory **',
-                style: AppTextStyles.caption(context, color: Colors.redAccent),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }
@@ -964,7 +972,8 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
         const SizedBox(height: 15),
 
         if (loginController.selectedUserType != 'Job Seekers' &&
-            loginController.selectedUserType != null&&Api.userInfo.read('token')!=null)
+            loginController.selectedUserType != null &&
+            Api.userInfo.read('token') != null)
           Padding(
             padding: const EdgeInsets.only(top: 15, bottom: 15),
             child: CustomTextField(
@@ -1018,12 +1027,19 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Available Timing', style: AppTextStyles.caption(context, fontWeight: FontWeight.bold)),
+                    Text(
+                      'Available Timing',
+                      style: AppTextStyles.caption(
+                        context,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: ['Morning', 'Evening'].map((timing) {
-                        final selected = controller.selectedAvailableTiming.contains(timing);
+                        final selected = controller.selectedAvailableTiming
+                            .contains(timing);
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: Column(
@@ -1034,9 +1050,13 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                                 selected: selected,
                                 onSelected: (val) {
                                   if (val) {
-                                    controller.selectedAvailableTiming.add(timing);
+                                    controller.selectedAvailableTiming.add(
+                                      timing,
+                                    );
                                   } else {
-                                    controller.selectedAvailableTiming.remove(timing);
+                                    controller.selectedAvailableTiming.remove(
+                                      timing,
+                                    );
                                     controller.timingFrom.remove(timing);
                                     controller.timingTo.remove(timing);
                                   }
@@ -1049,10 +1069,16 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                                   children: [
                                     Expanded(
                                       child: OutlinedButton(
-                                        onPressed: () => controller.pickTiming(context, timing, true),
+                                        onPressed: () => controller.pickTiming(
+                                          context,
+                                          timing,
+                                          true,
+                                        ),
                                         child: Text(
                                           controller.timingFrom[timing] != null
-                                              ? controller.formatTimeOfDay(controller.timingFrom[timing])
+                                              ? controller.formatTimeOfDay(
+                                                  controller.timingFrom[timing],
+                                                )
                                               : "From",
                                         ),
                                       ),
@@ -1060,10 +1086,16 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: OutlinedButton(
-                                        onPressed: () => controller.pickTiming(context, timing, false),
+                                        onPressed: () => controller.pickTiming(
+                                          context,
+                                          timing,
+                                          false,
+                                        ),
                                         child: Text(
                                           controller.timingTo[timing] != null
-                                              ? controller.formatTimeOfDay(controller.timingTo[timing])
+                                              ? controller.formatTimeOfDay(
+                                                  controller.timingTo[timing],
+                                                )
                                               : "To",
                                         ),
                                       ),
@@ -1077,16 +1109,25 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                       }).toList(),
                     ),
                     const SizedBox(height: 15),
-                    Text('Available Location (max 5)', style: AppTextStyles.caption(context, fontWeight: FontWeight.bold)),
+                    Text(
+                      'Available Location (max 5)',
+                      style: AppTextStyles.caption(
+                        context,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     if (controller.selectedAvailableLocations.isNotEmpty)
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
-                        children: controller.selectedAvailableLocations.map((loc) {
+                        children: controller.selectedAvailableLocations.map((
+                          loc,
+                        ) {
                           return Chip(
                             label: Text(loc),
-                            onDeleted: () => controller.removeAvailableLocation(loc),
+                            onDeleted: () =>
+                                controller.removeAvailableLocation(loc),
                           );
                         }).toList(),
                       ),
@@ -1099,11 +1140,15 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                             child: CustomTextField(
                               hint: "Add a location",
                               icon: Icons.location_on,
-                              controller: loginController.availableLocationController,
+                              controller:
+                                  loginController.availableLocationController,
                             ),
                           ),
                           IconButton(
-                            icon: Icon(Icons.add_circle, color: AppColors.primary),
+                            icon: Icon(
+                              Icons.add_circle,
+                              color: AppColors.primary,
+                            ),
                             onPressed: () => controller.addAvailableLocation(),
                           ),
                         ],
@@ -1111,19 +1156,43 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                     ],
                     const SizedBox(height: 15),
                     DefaultTextStyle(
-                      style: AppTextStyles.caption(context, color: Colors.black, fontWeight: FontWeight.normal),
+                      style: AppTextStyles.caption(
+                        context,
+                        color: Colors.black,
+                        fontWeight: FontWeight.normal,
+                      ),
                       child: CustomDropdown<String>.search(
                         hintText: "Select Degree",
                         items: controller.degreeList,
-                        initialItem: controller.degreeList.contains(controller.selectedDegree) ? controller.selectedDegree : null,
+                        initialItem:
+                            controller.degreeList.contains(
+                              controller.selectedDegree,
+                            )
+                            ? controller.selectedDegree
+                            : null,
                         decoration: CustomDropdownDecoration(
-                          hintStyle: AppTextStyles.caption(context, color: AppColors.grey),
-                          headerStyle: AppTextStyles.caption(context, color: Colors.black),
-                          listItemStyle: AppTextStyles.caption(context, color: Colors.black),
+                          hintStyle: AppTextStyles.caption(
+                            context,
+                            color: AppColors.grey,
+                          ),
+                          headerStyle: AppTextStyles.caption(
+                            context,
+                            color: Colors.black,
+                          ),
+                          listItemStyle: AppTextStyles.caption(
+                            context,
+                            color: Colors.black,
+                          ),
                           closedFillColor: Colors.grey[100],
                           expandedFillColor: Colors.white,
-                          closedBorder: Border.all(color: AppColors.white, width: 1.5),
-                          expandedBorder: Border.all(color: AppColors.primary, width: 1.5),
+                          closedBorder: Border.all(
+                            color: AppColors.white,
+                            width: 1.5,
+                          ),
+                          expandedBorder: Border.all(
+                            color: AppColors.primary,
+                            width: 1.5,
+                          ),
                         ),
                         onChanged: (val) {
                           controller.selectedDegree = val;
@@ -1156,7 +1225,13 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Course', style: AppTextStyles.caption(context, fontWeight: FontWeight.bold)),
+                    Text(
+                      'Course',
+                      style: AppTextStyles.caption(
+                        context,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     Row(
                       children: controller.courseList.map((course) {
                         return Expanded(
@@ -1165,7 +1240,10 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
                             groupValue: controller.selectedCourse,
                             activeColor: AppColors.primary,
                             contentPadding: EdgeInsets.zero,
-                            title: Text(course, style: AppTextStyles.caption(context)),
+                            title: Text(
+                              course,
+                              style: AppTextStyles.caption(context),
+                            ),
                             onChanged: (val) {
                               controller.selectedCourse = val;
                               if (val != 'Others') {
@@ -1197,8 +1275,7 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
               );
             },
           ),
-        if (Api.userInfo.read('token')!=null)
-        _buildRichTextEditor(),
+        if (Api.userInfo.read('token') != null) _buildRichTextEditor(),
       ],
     );
   }

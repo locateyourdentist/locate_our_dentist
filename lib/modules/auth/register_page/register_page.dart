@@ -536,7 +536,6 @@ class _RegisterPageState extends State<RegisterPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 10),
                           Padding(
                             padding: const EdgeInsets.all(12.0),
                             child: Column(
@@ -791,40 +790,48 @@ class _RegisterPageState extends State<RegisterPage> {
                                 ),
 
                                 SizedBox(height: size * 0.03),
+
                                 // CustomDropdownField(
                                 //   hint: "User Type",
-                                //   items: filteredItems.map((e) => e["key"]!).toList(),
+                                //   items: filteredItems
+                                //       .map((e) => e["key"]!)
+                                //       .toList(),
                                 //   selectedValue: _selectedUserTypeKey,
                                 //   onChanged: (value) {
                                 //     setState(() {
                                 //       _selectedUserTypeKey = value;
-                                //
-                                //       final selected = filteredItems.firstWhere(
-                                //             (e) => e["key"] == value,
-                                //       );
-                                //
-                                //       loginController.selectedUserType = selected["value"]!;
-                                //
-                                //       print(loginController.selectedUserType); // dentist
-                                //     });
-                                //   },
-                                // ),
-                                // const SizedBox(height: 15),
 
-                                // if(userType!='superAdmin')
-                                // CustomDropdownField(
-                                //  hint: "User Type",
-                                // items: dropdownItems
-                                // .map((e) => e["value"]!)
-                                //       .toList(),
-                                //   selectedValue:
-                                //       loginController.selectedUserType,
-                                //   onChanged: (v) {
-                                //     setState(() {
-                                //       loginController.selectedUserType = v;
+                                //       final selected = filteredItems.firstWhere(
+                                //         (e) => e["key"] == value,
+                                //       );
+
+                                //       loginController.selectedUserType =
+                                //           selected["value"]!;
+
+                                //       print(
+                                //         loginController.selectedUserType,
+                                //       ); // dentist
                                 //     });
                                 //   },
                                 // ),
+                                if (userType != 'superAdmin')
+                                  CustomDropdownField(
+                                    hint: "User Type",
+                                    fillColor: Colors.white,
+                                    borderColor: AppColors.primaryLight2,
+                                    items: dropdownItems
+                                        .map((e) => e["value"]!)
+                                        .toList(),
+                                    selectedValue:
+                                        loginController.selectedUserType,
+                                    onChanged: (v) {
+                                      setState(() {
+                                        loginController.selectedUserType = v;
+                                      });
+                                    },
+                                  ),
+                                SizedBox(height: size * 0.03),
+
                                 // CustomDropdownField(
                                 //   hint: "Select UserType",
                                 //   items: dropdownItems

@@ -70,37 +70,37 @@ class _PatientDashboardState extends State<PatientDashboard> {
       "title": "Root Canal",
       "icon": Icons.medical_services,
       "color": Colors.red,
-      "url": "https://youtu.be/0s35QCFg7p0?si=TxqOPWBNRP-5wNtX",
+      "url": "https://www.youtube.com/watch?v=NRzFm13qOQg",
     },
     {
       "title": "Dental Implants",
       "icon": Icons.health_and_safety,
       "color": Colors.orange,
-      "url": "https://youtu.be/0s35QCFg7p0?si=TxqOPWBNRP-5wNtX",
+      "url": "https://www.youtube.com/watch?v=mN032fGZpW4",
     },
     {
       "title": "Aligners",
       "icon": Icons.straighten,
       "color": Colors.green,
-      "url": "https://youtu.be/0s35QCFg7p0?si=TxqOPWBNRP-5wNtX",
+      "url": "https://www.youtube.com/watch?v=Vq7VWlF6c_A",
     },
     {
       "title": "Braces",
       "icon": Icons.grid_view,
       "color": Colors.purple,
-      "url": "https://youtu.be/0s35QCFg7p0?si=TxqOPWBNRP-5wNtX",
+      "url": "https://www.youtube.com/watch?v=HrR-6XBEH0I",
     },
     {
       "title": "Gum Care",
       "icon": Icons.spa,
       "color": Colors.teal,
-      "url": "https://youtu.be/0s35QCFg7p0?si=TxqOPWBNRP-5wNtX",
+      "url": "https://www.youtube.com/watch?v=YU9StE-WwXo",
     },
     {
       "title": "Tooth Whitening",
       "icon": Icons.auto_awesome,
       "color": Colors.blue,
-      "url": "https://youtu.be/0s35QCFg7p0?si=TxqOPWBNRP-5wNtX",
+      "url": "https://www.youtube.com/watch?v=oeofRRHtLhg",
     },
   ];
   Future<void> _launchUrl(url) async {
@@ -690,8 +690,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
                             children: [
                               Expanded(
                                 child: OutlinedButton(
-                                  onPressed: () =>
-                                      Get.toNamed('/loginPage'),
+                                  onPressed: () => Get.toNamed('/loginPage'),
                                   style: OutlinedButton.styleFrom(
                                     side: const BorderSide(
                                       color: AppColors.primary,
@@ -735,9 +734,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
                                         vertical: 12,
                                       ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          12,
-                                        ),
+                                        borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
                                     child: Text(
@@ -793,7 +790,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(height: size * 0.02),
-                       // SizedBox(height: size * 0.05),
+                        // SizedBox(height: size * 0.05),
                         Center(
                           child: Text(
                             "Login or Register to continue",
@@ -856,7 +853,8 @@ class _PatientDashboardState extends State<PatientDashboard> {
                           delay: const Duration(milliseconds: 200),
                           child: _sectionHeading(
                             icon: Icons.local_hospital_rounded,
-                            text: "Popula"
+                            text:
+                                "Popula"
                                 ""
                                 "r Dental Clinics",
                             trailing: loginController.profileList.isNotEmpty

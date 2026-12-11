@@ -63,7 +63,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.22 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.22 : 0.0,
+              ),
               blurRadius: _hovering ? 28 : 0,
               offset: const Offset(0, 14),
             ),
@@ -89,7 +91,10 @@ class _GlowBlob extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
-            colors: [color.withOpacity(0.45), color.withOpacity(0.0)],
+            colors: [
+              color.withValues(alpha: 0.45),
+              color.withValues(alpha: 0.0),
+            ],
           ),
         ),
       ),
@@ -101,11 +106,8 @@ class _RevealIn extends StatelessWidget {
   final Widget child;
   final Duration delay;
   final double offsetY;
-  const _RevealIn({
-    required this.child,
-    this.delay = Duration.zero,
-    this.offsetY = 24,
-  });
+  const _RevealIn({required this.child, this.offsetY = 24})
+    : delay = Duration.zero;
 
   @override
   Widget build(BuildContext context) {
@@ -139,12 +141,12 @@ class _SectionBadge extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.primary.withOpacity(0.12),
-            AppColors.secondary.withOpacity(0.12),
+            AppColors.primary.withValues(alpha: 0.12),
+            AppColors.secondary.withValues(alpha: 0.12),
           ],
         ),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: AppColors.primary.withOpacity(0.18)),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -385,7 +387,7 @@ class _LandingPageState extends State<LandingPage>
 
   Widget clinicCard(ProfileModel clinic) {
     bool isBasePlanActive(ProfileModel profile) {
-      final isActive = profile.details?["plan"]?["basePlan"]?["isActive"];
+      final isActive = profile.details["plan"]?["basePlan"]?["isActive"];
       return isActive == true || isActive == "true";
     }
 
@@ -393,7 +395,7 @@ class _LandingPageState extends State<LandingPage>
     final userType = Api.userInfo.read('userType')?.toString() ?? "";
     final bool isAdminUser = userType == 'admin' || userType == 'superAdmin';
     String addOnsPlanStatus =
-        clinic.details?["plan"]?["addonsPlan"]?["isActive"]?.toString() ?? "";
+        clinic.details["plan"]?["addonsPlan"]?["isActive"]?.toString() ?? "";
     String firstImage = clinic.logoImages.firstWhere(
       (img) =>
           img.toLowerCase().endsWith('.jpg') ||
@@ -433,7 +435,7 @@ class _LandingPageState extends State<LandingPage>
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.06),
+                        color: Colors.black.withValues(alpha: 0.06),
                         blurRadius: 16,
                         offset: const Offset(0, 6),
                       ),
@@ -504,7 +506,7 @@ class _LandingPageState extends State<LandingPage>
                             ),
                             const SizedBox(height: 5),
                             Text(
-                              "Dr.${clinic.name?.toString() ?? ""}",
+                              "Dr.${clinic.name.toString() ?? ""}",
                               textAlign: TextAlign.center,
                               style: AppTextStyles.caption(
                                 context,
@@ -514,7 +516,7 @@ class _LandingPageState extends State<LandingPage>
                             const SizedBox(height: 10),
 
                             if ((planActive == true &&
-                                    clinic.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                    clinic.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                         true) ||
                                 isAdminUser)
                               Text(
@@ -571,7 +573,7 @@ class _LandingPageState extends State<LandingPage>
                             ),
                             const SizedBox(height: 10),
                             if ((planActive == true &&
-                                    clinic.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                    clinic.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                         true) ||
                                 isAdminUser)
                               ElevatedButton.icon(
@@ -626,7 +628,7 @@ class _LandingPageState extends State<LandingPage>
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.deepOrange.withOpacity(0.35),
+                            color: Colors.deepOrange.withValues(alpha: 0.35),
                             blurRadius: 8,
                             offset: const Offset(0, 3),
                           ),
@@ -667,10 +669,13 @@ class _LandingPageState extends State<LandingPage>
           gradient: const LinearGradient(
             colors: [Colors.white, Color(0xFFF3F8FF)],
           ),
-          border: Border.all(color: Colors.white.withOpacity(0.8), width: 1.5),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.8),
+            width: 1.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.35),
+              color: AppColors.primary.withValues(alpha: 0.35),
               blurRadius: 22,
               offset: const Offset(0, 10),
             ),
@@ -728,7 +733,7 @@ class _LandingPageState extends State<LandingPage>
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: AppColors.primary, size: 16),
@@ -821,23 +826,23 @@ class _LandingPageState extends State<LandingPage>
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Colors.white.withOpacity(0.22),
-                  Colors.white.withOpacity(0.08),
+                  Colors.white.withValues(alpha: 0.22),
+                  Colors.white.withValues(alpha: 0.08),
                 ],
               ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: Colors.white.withOpacity(0.35),
+                color: Colors.white.withValues(alpha: 0.35),
                 width: 1.5,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primary.withOpacity(0.35),
+                  color: AppColors.primary.withValues(alpha: 0.35),
                   blurRadius: 40,
                   offset: const Offset(0, 18),
                 ),
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.25),
+                  color: Colors.black.withValues(alpha: 0.25),
                   blurRadius: 30,
                   offset: const Offset(0, 14),
                 ),
@@ -858,7 +863,7 @@ class _LandingPageState extends State<LandingPage>
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withOpacity(0.5),
+                            color: AppColors.primary.withValues(alpha: 0.5),
                             blurRadius: 14,
                             offset: const Offset(0, 6),
                           ),
@@ -888,7 +893,7 @@ class _LandingPageState extends State<LandingPage>
                             "Filter by state, district, taluka & area",
                             style: AppTextStyles.caption(
                               context,
-                              color: Colors.white.withOpacity(0.75),
+                              color: Colors.white.withValues(alpha: 0.75),
                             ),
                           ),
                         ],
@@ -922,7 +927,7 @@ class _LandingPageState extends State<LandingPage>
                           const SizedBox(height: 10),
                           SearchHistoryChips(
                             history: searchHistory,
-                            chipColor: Colors.white.withOpacity(0.16),
+                            chipColor: Colors.white.withValues(alpha: 0.16),
                             textColor: Colors.white,
                             iconColor: Colors.white70,
                             onSelect: _selectClinicSearchHistory,
@@ -1138,8 +1143,8 @@ class _LandingPageState extends State<LandingPage>
                                   controller.selectedDistance1 = km;
                                   controller.update();
                                 },
-                                unselectedChipColor: Colors.white.withOpacity(
-                                  0.16,
+                                unselectedChipColor: Colors.white.withValues(
+                                  alpha: 0.16,
                                 ),
                                 unselectedTextColor: Colors.black,
                               ),
@@ -1451,8 +1456,12 @@ class _LandingPageState extends State<LandingPage>
                                     decoration: BoxDecoration(
                                       gradient: LinearGradient(
                                         colors: [
-                                          AppColors.primary.withOpacity(0.12),
-                                          AppColors.primary.withOpacity(0.04),
+                                          AppColors.primary.withValues(
+                                            alpha: 0.12,
+                                          ),
+                                          AppColors.primary.withValues(
+                                            alpha: 0.04,
+                                          ),
                                         ],
                                         begin: Alignment.topLeft,
                                         end: Alignment.bottomRight,
@@ -1505,9 +1514,11 @@ class _LandingPageState extends State<LandingPage>
                                         begin: Alignment.topCenter,
                                         end: Alignment.bottomCenter,
                                         colors: [
-                                          AppColors.primary.withOpacity(.35),
-                                          Colors.black.withOpacity(.15),
-                                          Colors.black.withOpacity(.45),
+                                          AppColors.primary.withValues(
+                                            alpha: .35,
+                                          ),
+                                          Colors.black.withValues(alpha: .15),
+                                          Colors.black.withValues(alpha: .45),
                                         ],
                                       ),
                                     ),
@@ -1522,6 +1533,44 @@ class _LandingPageState extends State<LandingPage>
                                       : SizedBox(),
                                   //_professionLoginButton(),
                                 ),
+                                if (isMobile)
+                                  Positioned(
+                                    left: 24,
+                                    right: 24,
+                                    bottom: 20,
+                                    child: _RevealIn(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const _SectionBadge(
+                                            text: "Trusted Dental Care",
+                                            icon: Icons.verified_outlined,
+                                          ),
+                                          const SizedBox(height: 14),
+                                          Text(
+                                            "Find Your Dental\nClinic Near You",
+                                            style: AppTextStyles.headline1(
+                                              context,
+                                              color: Colors.white,
+                                            ).copyWith(
+                                              fontSize: 28,
+                                              height: 1.15,
+                                              shadows: [
+                                                Shadow(
+                                                  color: Colors.black
+                                                      .withValues(alpha: 0.4),
+                                                  blurRadius: 12,
+                                                  offset: const Offset(0, 3),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
                                 if (!isMobile)
                                   Positioned(
                                     left: 40,
@@ -1540,6 +1589,66 @@ class _LandingPageState extends State<LandingPage>
                                             context,
                                             size,
                                             isFixedHeight: true,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Padding(
+                                            padding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 32,
+                                                ),
+                                            child: _RevealIn(
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  const _SectionBadge(
+                                                    text:
+                                                        "Trusted Dental Care Platform",
+                                                    icon:
+                                                        Icons.verified_outlined,
+                                                  ),
+                                                  const SizedBox(height: 18),
+                                                  Text(
+                                                    "Find Your Dental\nClinic Near You",
+                                                    style: AppTextStyles.headline1(
+                                                      context,
+                                                      color: Colors.white,
+                                                    ).copyWith(
+                                                      fontSize: 42,
+                                                      height: 1.15,
+                                                      shadows: [
+                                                        Shadow(
+                                                          color: Colors.black
+                                                              .withValues(
+                                                                alpha: 0.4,
+                                                              ),
+                                                          blurRadius: 16,
+                                                          offset:
+                                                              const Offset(
+                                                                0,
+                                                                4,
+                                                              ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const SizedBox(height: 16),
+                                                  Text(
+                                                    "Search clinics, compare services, and book "
+                                                    "trusted dental professionals near you.",
+                                                    style: AppTextStyles.body(
+                                                      context,
+                                                      color: Colors.white
+                                                          .withValues(
+                                                            alpha: 0.85,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
                                           ),
                                         ),
                                         _buildTransparentLoginCard(context),
@@ -1772,7 +1881,7 @@ class _LandingPageState extends State<LandingPage>
                                                     BorderRadius.circular(30),
                                                 side: BorderSide(
                                                   color: AppColors.primary
-                                                      .withOpacity(0.3),
+                                                      .withValues(alpha: 0.3),
                                                 ),
                                               ),
                                             ),
@@ -2064,7 +2173,10 @@ class _LandingPageState extends State<LandingPage>
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
-                BoxShadow(blurRadius: 10, color: Colors.grey.withOpacity(0.1)),
+                BoxShadow(
+                  blurRadius: 10,
+                  color: Colors.grey.withValues(alpha: 0.1),
+                ),
               ],
             ),
             child: Column(
@@ -2204,7 +2316,7 @@ class _LandingPageState extends State<LandingPage>
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
+              color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 12,
               offset: const Offset(0, 6),
             ),
@@ -2223,7 +2335,7 @@ class _LandingPageState extends State<LandingPage>
                     width: double.infinity,
                     height: s * 0.13,
                     decoration: BoxDecoration(
-                      color: AppColors.white.withOpacity(0.1),
+                      color: AppColors.white.withValues(alpha: 0.1),
                     ),
                     child: Image.asset(image, fit: BoxFit.cover),
                   ),
@@ -2241,7 +2353,7 @@ class _LandingPageState extends State<LandingPage>
                       border: Border.all(color: Colors.white, width: 3),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primary.withOpacity(0.35),
+                          color: AppColors.primary.withValues(alpha: 0.35),
                           blurRadius: 10,
                         ),
                       ],
@@ -2501,7 +2613,7 @@ class _LandingPageState extends State<LandingPage>
         Container(
           height: size * 0.15,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.1),
+            color: Colors.white.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(20),
           ),
         ),
@@ -2523,7 +2635,10 @@ class _LandingPageState extends State<LandingPage>
               color: Colors.white,
               shape: BoxShape.circle,
               boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10),
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.2),
+                  blurRadius: 10,
+                ),
               ],
             ),
             child: Icon(Icons.school, color: AppColors.primary),
@@ -2586,6 +2701,8 @@ class _LandingPageState extends State<LandingPage>
 }
 
 class HeroBanner extends StatefulWidget {
+  const HeroBanner({super.key});
+
   @override
   State<HeroBanner> createState() => _HeroBannerState();
 }
@@ -2712,7 +2829,7 @@ class _HeroBannerState extends State<HeroBanner>
                   height: double.infinity,
                   cacheWidth: 1920,
                   errorBuilder: (context, error, stackTrace) => Container(
-                    color: AppColors.primary.withOpacity(0.15),
+                    color: AppColors.primary.withValues(alpha: 0.15),
                     child: const Center(
                       child: Icon(
                         Icons.image_not_supported_outlined,
@@ -2726,7 +2843,24 @@ class _HeroBannerState extends State<HeroBanner>
             },
           ),
 
-          Container(color: Colors.black.withOpacity(0.4)),
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  Colors.black.withValues(alpha: 0.72),
+                  Colors.black.withValues(alpha: 0.45),
+                  AppColors.primary.withValues(alpha: 0.25),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: -60,
+            right: -60,
+            child: _GlowBlob(size: 260, color: AppColors.secondary),
+          ),
           Center(
             child: Container(
               constraints: const BoxConstraints(maxWidth: 1400),
@@ -2744,36 +2878,29 @@ class _HeroBannerState extends State<HeroBanner>
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                const _SectionBadge(
+                                  text: "Trusted Dental Care Platform",
+                                  icon: Icons.verified_outlined,
+                                ),
+                                const SizedBox(height: 18),
                                 AnimatedText(
                                   banners[currentPage]["title"]!,
                                   width,
                                 ),
 
-                                const SizedBox(height: 25),
+                                const SizedBox(height: 28),
 
-                                Center(
-                                  child: ElevatedButton(
-                                    onPressed: () {
+                                _HoverLift(
+                                  borderRadius: BorderRadius.circular(30),
+                                  child: _GradientPillButton(
+                                    label: banners[currentPage]["button"]!,
+                                    onTap: () {
                                       final route =
                                           banners[currentPage]["route"];
                                       if (route != null) {
                                         Get.toNamed(route);
                                       }
                                     },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: AppColors.primary,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 30,
-                                        vertical: 16,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      banners[currentPage]["button"]!,
-                                      style: AppTextStyles.body(
-                                        context,
-                                        color: AppColors.white,
-                                      ),
-                                    ),
                                   ),
                                 ),
                               ],
@@ -2799,21 +2926,23 @@ class _HeroBannerState extends State<HeroBanner>
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        const _SectionBadge(
+                          text: "Trusted Dental Care Platform",
+                          icon: Icons.verified_outlined,
+                        ),
+                        const SizedBox(height: 16),
                         AnimatedText(banners[currentPage]["title"]!, width),
 
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 22),
 
-                        ElevatedButton(
-                          onPressed: () {
+                        _GradientPillButton(
+                          label: banners[currentPage]["button"]!,
+                          onTap: () {
                             final route = banners[currentPage]["route"];
                             if (route != null) {
                               Get.toNamed(route);
                             }
                           },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                          ),
-                          child: Text(banners[currentPage]["button"]!),
                         ),
                       ],
                     ),
@@ -2825,10 +2954,67 @@ class _HeroBannerState extends State<HeroBanner>
   }
 }
 
+// Shared pill-shaped gradient CTA button used across the redesigned
+// landing page sections, so every call-to-action matches the same
+// "latest trend" look (rounded, gradient fill, soft shadow, trailing arrow).
+class _GradientPillButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+  final IconData icon;
+  const _GradientPillButton({
+    required this.label,
+    required this.onTap,
+    this.icon = Icons.arrow_forward_rounded,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(30),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(30),
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [AppColors.primary, AppColors.secondary],
+            ),
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: 0.4),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 16),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: AppTextStyles.body(
+                  context,
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(icon, color: Colors.white, size: 18),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 Widget _buildTransparentLoginCard(BuildContext context) {
   final loginController = Get.put(LoginController());
-  final _formKeyLoginFront = GlobalKey<FormState>();
-  bool _obscurePassword = true;
+  final formKeyLoginFront = GlobalKey<FormState>();
+  bool obscurePassword = true;
   String platform = kIsWeb
       ? "Web"
       : Platform.isAndroid
@@ -2848,22 +3034,25 @@ Widget _buildTransparentLoginCard(BuildContext context) {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.white.withOpacity(0.18),
-              Colors.white.withOpacity(0.08),
+              Colors.white.withValues(alpha: 0.18),
+              Colors.white.withValues(alpha: 0.08),
             ],
           ),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.5),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.3),
+            width: 1.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.25),
+              color: Colors.black.withValues(alpha: 0.25),
               blurRadius: 30,
               offset: const Offset(0, 14),
             ),
           ],
         ),
         child: Form(
-          key: _formKeyLoginFront,
+          key: formKeyLoginFront,
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -2894,7 +3083,7 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                       color: AppColors.white,
                     ),
                     filled: true,
-                    fillColor: Colors.white.withOpacity(0.1),
+                    fillColor: Colors.white.withValues(alpha: 0.1),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide.none,
@@ -2905,7 +3094,7 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                 const SizedBox(height: 20),
                 TextField(
                   controller: loginController.passwordController,
-                  obscureText: _obscurePassword,
+                  obscureText: obscurePassword,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
                     hintText: "Password",
@@ -2914,7 +3103,7 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                       color: AppColors.white,
                     ),
                     filled: true,
-                    fillColor: Colors.white.withOpacity(0.1),
+                    fillColor: Colors.white.withValues(alpha: 0.1),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide.none,
@@ -2922,13 +3111,13 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                     prefixIcon: const Icon(Icons.lock, color: Colors.white),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword
+                        obscurePassword
                             ? Icons.visibility_off
                             : Icons.visibility,
                         color: Colors.white,
                       ),
                       onPressed: () {
-                        _obscurePassword = !_obscurePassword;
+                        obscurePassword = !obscurePassword;
                       },
                     ),
                   ),
@@ -2958,7 +3147,7 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                   height: 50,
                   child: ElevatedButton(
                     onPressed: () async {
-                      if (_formKeyLoginFront.currentState!.validate()) {
+                      if (formKeyLoginFront.currentState!.validate()) {
                         String email = loginController.emailController.text
                             .trim();
                         String password =
@@ -3017,7 +3206,9 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                 Row(
                   children: [
                     Expanded(
-                      child: Divider(color: Colors.white.withOpacity(0.4)),
+                      child: Divider(
+                        color: Colors.white.withValues(alpha: 0.4),
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -3030,7 +3221,9 @@ Widget _buildTransparentLoginCard(BuildContext context) {
                       ),
                     ),
                     Expanded(
-                      child: Divider(color: Colors.white.withOpacity(0.4)),
+                      child: Divider(
+                        color: Colors.white.withValues(alpha: 0.4),
+                      ),
                     ),
                   ],
                 ),
@@ -3170,8 +3363,8 @@ Widget platformOverviewSection(context) {
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   colors: [
-                                    AppColors.primary.withOpacity(0.12),
-                                    AppColors.secondary.withOpacity(0.12),
+                                    AppColors.primary.withValues(alpha: 0.12),
+                                    AppColors.secondary.withValues(alpha: 0.12),
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(14),
@@ -3224,7 +3417,7 @@ Widget platformOverviewSection(context) {
                       borderRadius: BorderRadius.circular(22),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primary.withOpacity(0.3),
+                          color: AppColors.primary.withValues(alpha: 0.3),
                           blurRadius: 24,
                           offset: const Offset(0, 12),
                         ),
@@ -3355,7 +3548,7 @@ class _FeatureChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.25),
+              color: AppColors.primary.withValues(alpha: 0.25),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -3378,7 +3571,7 @@ class AnimatedText extends StatelessWidget {
   final String text;
   final double width;
 
-  const AnimatedText(this.text, this.width);
+  const AnimatedText(this.text, this.width, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -3416,6 +3609,8 @@ class AnimatedText extends StatelessWidget {
 }
 
 class AboutUsSection extends StatelessWidget {
+  const AboutUsSection({super.key});
+
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
@@ -3493,7 +3688,7 @@ class AboutUsSection extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withOpacity(0.15),
+            color: AppColors.primary.withValues(alpha: 0.15),
             blurRadius: 30,
             offset: const Offset(0, 16),
           ),
@@ -3702,7 +3897,10 @@ class ServicePreviewCard extends StatelessWidget {
         ),
         boxShadow: [
           if (highlight)
-            BoxShadow(blurRadius: 25, color: Colors.blue.withOpacity(.35)),
+            BoxShadow(
+              blurRadius: 25,
+              color: Colors.blue.withValues(alpha: .35),
+            ),
         ],
       ),
       child: ClipRRect(
@@ -3717,7 +3915,10 @@ class ServicePreviewCard extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
-                    colors: [Colors.black.withOpacity(.65), Colors.transparent],
+                    colors: [
+                      Colors.black.withValues(alpha: .65),
+                      Colors.transparent,
+                    ],
                   ),
                 ),
               ),
@@ -3820,7 +4021,7 @@ class AllServicesDialog extends StatelessWidget {
 
                 return Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(.06),
+                    color: Colors.white.withValues(alpha: .06),
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(color: Colors.white12),
                   ),

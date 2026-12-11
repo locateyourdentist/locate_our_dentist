@@ -628,8 +628,9 @@ class _LabProfileState extends State<LabProfile>
 
                                       if (!isMobilePlatform) return;
                                       if (!planActive) return;
-                                      if (!isMobileAllowed && !isAdminUser)
+                                      if (!isMobileAllowed && !isAdminUser) {
                                         return;
+                                      }
 
                                       WhatsAppUtils.openWhatsApp(
                                         phoneNumber:
@@ -738,7 +739,8 @@ class _LabProfileState extends State<LabProfile>
 
                               if (user != null &&
                                   (user.userType == 'Dental Consultant' ||
-                                      user.userType == 'Dental Lab'))
+                                      user.userType == 'Dental Lab' ||
+                                      user.userType == 'Dental Clinic'))
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: buildProfessionalDetailsCard(
@@ -1018,7 +1020,9 @@ class _LabProfileState extends State<LabProfile>
                                                 children: [
                                                   SizedBox(height: size * 0.02),
                                                   if (loginController.isLoading)
-                                                    buildShimmerEmptyWidget(size)
+                                                    buildShimmerEmptyWidget(
+                                                      size,
+                                                    )
                                                   else if (loginController
                                                       .editCertificates
                                                       .isEmpty)
@@ -1174,7 +1178,9 @@ class _LabProfileState extends State<LabProfile>
           );
         },
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Profile'),
+      bottomNavigationBar: const CommonBottomNavigation(
+        currentLabel: 'Profile',
+      ),
     );
   }
 }

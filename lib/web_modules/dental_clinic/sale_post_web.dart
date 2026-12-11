@@ -50,7 +50,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 20 : 0,
               offset: const Offset(0, 10),
             ),
@@ -201,7 +203,8 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
         showSuccessDialog(
           context,
           title: "Alert",
-          message: "Oops! Base plan is not activated. Please activate your base plan.",
+          message:
+              "Oops! Base plan is not activated. Please activate your base plan.",
           onOkPressed: () {
             Get.toNamed('/viewPlanPageWeb');
           },
@@ -214,7 +217,7 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
           context,
           title: "Poster Plan Required",
           message:
-          "You need an active Poster Plan to post a sale listing. Please activate a plan to continue.",
+              "You need an active Poster Plan to post a sale listing. Please activate a plan to continue.",
           onOkPressed: () {
             Get.toNamed('/viewPlanPageWeb');
           },
@@ -296,7 +299,7 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
         border: Border.all(color: Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -410,7 +413,9 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
                             borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primary.withOpacity(0.25),
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.25,
+                                ),
                                 blurRadius: 20,
                                 offset: const Offset(0, 8),
                               ),
@@ -421,7 +426,7 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
                               Container(
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.16),
+                                  color: Colors.white.withValues(alpha: 0.16),
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
@@ -447,7 +452,9 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
                                       "Post details for buyers to reach you",
                                       style: AppTextStyles.caption(
                                         context,
-                                        color: Colors.white.withOpacity(0.85),
+                                        color: Colors.white.withValues(
+                                          alpha: 0.85,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -518,11 +525,12 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
                                             borderRadius: BorderRadius.circular(
                                               14,
                                             ),
-                                            color: AppColors.primary
-                                                .withOpacity(0.06),
+                                            color: AppColors.primary.withValues(
+                                              alpha: 0.06,
+                                            ),
                                             border: Border.all(
                                               color: AppColors.primary
-                                                  .withOpacity(0.25),
+                                                  .withValues(alpha: 0.25),
                                             ),
                                           ),
                                           child: Icon(
@@ -667,7 +675,7 @@ class _SalePostWebPageState extends State<SalePostWebPage> {
                                       const Spacer(),
                                       Switch(
                                         value: negotiable,
-                                        activeColor: AppColors.primary,
+                                        activeThumbColor: AppColors.primary,
                                         onChanged: (val) =>
                                             setState(() => negotiable = val),
                                       ),

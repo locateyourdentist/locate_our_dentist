@@ -702,8 +702,9 @@ class _CreatePlanWebState extends State<CreatePlanWeb> {
                                                 onPressed: () async {
                                                   if (!_formKeyPlanProfileWeb
                                                       .currentState!
-                                                      .validate())
+                                                      .validate()) {
                                                     return;
+                                                  }
                                                   int days =
                                                       int.tryParse(
                                                         planController
@@ -1049,7 +1050,7 @@ class _CreatePlanWebState extends State<CreatePlanWeb> {
               ),
             ),
             Switch(
-              activeColor: AppColors.white,
+              activeThumbColor: AppColors.white,
               activeTrackColor: AppColors.primary,
               inactiveThumbColor: Colors.blueGrey.shade600,
               inactiveTrackColor: Colors.grey.shade400,
@@ -1091,7 +1092,7 @@ class _CreatePlanWebState extends State<CreatePlanWeb> {
               value: value,
               groupValue: controller.selectedString,
               activeColor: AppColors.primary,
-              fillColor: MaterialStateProperty.all(AppColors.primary),
+              fillColor: WidgetStateProperty.all(AppColors.primary),
               onChanged: (val) {
                 controller.selectedString = val.toString();
                 resetPlanFields();

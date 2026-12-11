@@ -322,808 +322,805 @@ class _CreateJobPostWebState extends State<CreateJobPostWeb> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                        SizedBox(height: size * 0.01),
-                                        Text(
-                                          jobController.selectedJobId
-                                                  .toString()
-                                                  .isNotEmpty
-                                              ? "Edit Job"
-                                              : 'Create New Job',
-                                          style: AppTextStyles.subtitle(
-                                            context,
-                                            color: AppColors.black,
-                                          ),
+                                      SizedBox(height: size * 0.01),
+                                      Text(
+                                        jobController.selectedJobId
+                                                .toString()
+                                                .isNotEmpty
+                                            ? "Edit Job"
+                                            : 'Create New Job',
+                                        style: AppTextStyles.subtitle(
+                                          context,
+                                          color: AppColors.black,
                                         ),
-                                        SizedBox(height: size * 0.01),
-                                        Text(
-                                          'Job Title',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                      ),
+                                      SizedBox(height: size * 0.01),
+                                      Text(
+                                        'Job Title',
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          fontWeight: FontWeight.bold,
                                         ),
-                                        SizedBox(height: size * 0.005),
-                                        CustomTextField(
-                                          hint: "",
-                                          icon: Icons.title,
-                                          controller: loginController
-                                              .jobTitleController,
-                                        ),
-                                        SizedBox(height: size * 0.005),
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      CustomTextField(
+                                        hint: "",
+                                        icon: Icons.title,
+                                        controller:
+                                            loginController.jobTitleController,
+                                      ),
+                                      SizedBox(height: size * 0.005),
 
-                                        Column(
-                                          children: [
-                                            Container(
-                                              decoration: BoxDecoration(
-                                                color: Colors.grey.shade100,
-                                                borderRadius:
-                                                    const BorderRadius.only(
-                                                      topLeft: Radius.circular(
-                                                        10,
-                                                      ),
-                                                      topRight: Radius.circular(
-                                                        10,
-                                                      ),
+                                      Column(
+                                        children: [
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey.shade100,
+                                              borderRadius:
+                                                  const BorderRadius.only(
+                                                    topLeft: Radius.circular(
+                                                      10,
                                                     ),
-                                              ),
-                                              height: size > 600
-                                                  ? size * 0.05
-                                                  : size * 0.12,
-                                              width: double.infinity,
-                                              child: QuillSimpleToolbar(
-                                                controller: _controller,
-                                                config:
-                                                    QuillSimpleToolbarConfig(
-                                                      embedButtons: [],
-                                                      showBackgroundColorButton:
-                                                          false,
+                                                    topRight: Radius.circular(
+                                                      10,
                                                     ),
-                                              ),
-                                            ),
-                                            Container(
-                                              height: size * 0.3,
-                                              width: double.infinity,
-                                              decoration: BoxDecoration(
-                                                color: Colors.grey.shade100,
-                                                borderRadius:
-                                                    const BorderRadius.only(
-                                                      bottomLeft:
-                                                          Radius.circular(10),
-                                                      bottomRight:
-                                                          Radius.circular(10),
-                                                    ),
-                                              ),
-                                              child: QuillEditor(
-                                                controller: _controller,
-                                                scrollController:
-                                                    _scrollController,
-                                                focusNode: _focusNode,
-                                                config: QuillEditorConfig(
-                                                  placeholder:
-                                                      "Job description...",
-                                                  padding: const EdgeInsets.all(
-                                                    16,
                                                   ),
+                                            ),
+                                            height: size > 600
+                                                ? size * 0.05
+                                                : size * 0.12,
+                                            width: double.infinity,
+                                            child: QuillSimpleToolbar(
+                                              controller: _controller,
+                                              config: QuillSimpleToolbarConfig(
+                                                embedButtons: [],
+                                                showBackgroundColorButton:
+                                                    false,
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                            height: size * 0.3,
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey.shade100,
+                                              borderRadius:
+                                                  const BorderRadius.only(
+                                                    bottomLeft: Radius.circular(
+                                                      10,
+                                                    ),
+                                                    bottomRight:
+                                                        Radius.circular(10),
+                                                  ),
+                                            ),
+                                            child: QuillEditor(
+                                              controller: _controller,
+                                              scrollController:
+                                                  _scrollController,
+                                              focusNode: _focusNode,
+                                              config: QuillEditorConfig(
+                                                placeholder:
+                                                    "Job description...",
+                                                padding: const EdgeInsets.all(
+                                                  16,
                                                 ),
                                               ),
                                             ),
-                                          ],
-                                        ),
-
-                                        SizedBox(height: size * 0.005),
-                                        Text(
-                                          'Qualification',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.bold,
                                           ),
-                                        ),
-                                        SizedBox(height: size * 0.005),
-                                        CustomTextField(
-                                          hint: "",
-                                          icon: Icons.text_fields,
-                                          controller: loginController
-                                              .qualificationJobController,
-                                        ),
-                                        SizedBox(height: size * 0.005),
-                                        Text(
-                                          'Job Type',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        SizedBox(height: size * 0.005),
+                                        ],
+                                      ),
 
-                                        buildPopupField(
-                                          label: "Select Job Type",
-                                          value:
-                                              loginController.selectedJobType,
-                                          onTap: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "Select Job Type",
-                                                  options: [
-                                                    "Full Time",
-                                                    "Part Time",
-                                                    "Remote",
-                                                  ],
-                                                  selectedValue: loginController
-                                                      .selectedJobType,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () =>
-                                                    loginController
-                                                            .selectedJobType =
-                                                        value,
+                                      SizedBox(height: size * 0.005),
+                                      Text(
+                                        'Qualification',
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      CustomTextField(
+                                        hint: "",
+                                        icon: Icons.text_fields,
+                                        controller: loginController
+                                            .qualificationJobController,
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      Text(
+                                        'Job Type',
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(height: size * 0.005),
+
+                                      buildPopupField(
+                                        label: "Select Job Type",
+                                        value: loginController.selectedJobType,
+                                        onTap: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "Select Job Type",
+                                                options: [
+                                                  "Full Time",
+                                                  "Part Time",
+                                                  "Remote",
+                                                ],
+                                                selectedValue: loginController
+                                                    .selectedJobType,
                                               );
-                                          },
-                                        ),
-                                        SizedBox(height: size * 0.005),
-                                        Text(
-                                          'Select Job Categories',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        SizedBox(height: size * 0.005),
-                                        GetBuilder<JobController>(
-                                          builder: (jobController) {
-                                            if (jobController
-                                                .jobCategoryAdmin
-                                                .isEmpty) {
-                                              return const CircularProgressIndicator();
-                                            }
-
-                                            final categoryItems = jobController
-                                                .jobCategoryAdmin
-                                                .map(
-                                                  (e) =>
-                                                      MultiSelectItem<String>(
-                                                        e.name.trim(),
-                                                        e.name,
-                                                      ),
-                                                )
-                                                .toList();
-
-                                            return MultiSelectDialogField<
-                                              String
-                                            >(
-                                              items: categoryItems,
-                                              dialogWidth: size * 0.15,
-                                              dialogHeight: size * 0.25,
-
-                                              selectedColor: AppColors.primary,
-
-                                              initialValue: loginController
-                                                  .selectedCategories
-                                                  .map((e) => e.trim())
-                                                  .toList(),
-
-                                              decoration: BoxDecoration(
-                                                color: Colors.grey[100],
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                border: Border.all(
-                                                  color: AppColors.grey,
-                                                  width: 1,
-                                                ),
-                                              ),
-
-                                              buttonText: Text(
-                                                "Select Job Categories",
-                                                style: AppTextStyles.caption(
-                                                  context,
-                                                  color: AppColors.grey,
-                                                  fontWeight: FontWeight.normal,
-                                                ),
-                                              ),
-
-                                              onConfirm: (results) {
-                                                loginController
-                                                        .selectedCategories =
-                                                    results.cast<String>();
-                                                loginController.update();
-                                              },
+                                          if (value != null) {
+                                            setState(
+                                              () =>
+                                                  loginController
+                                                          .selectedJobType =
+                                                      value,
                                             );
-                                          },
+                                          }
+                                        },
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      Text(
+                                        'Select Job Categories',
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          fontWeight: FontWeight.bold,
                                         ),
-                                        SizedBox(height: size * 0.005),
-                                        buildTimeRow(
-                                          label: "Start Time",
-                                          hour: jobController.startHour,
-                                          minutes: jobController.startMinutes,
-                                          period: jobController.startPeriod,
-                                          onTapHour: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "Start Hour",
-                                                  options: List.generate(
-                                                    12,
-                                                    (i) => "${i + 1}",
-                                                  ),
-                                                  selectedValue:
-                                                      jobController.startHour,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () => jobController.startHour =
-                                                    value,
-                                              );
-                                          },
-                                          onTapMinutes: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "Start Minutes",
-                                                  options: List.generate(
-                                                    12,
-                                                    (i) => "${i * 5}".padLeft(
-                                                      2,
-                                                      '0',
-                                                    ),
-                                                  ),
-                                                  selectedValue: jobController
-                                                      .startMinutes,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () =>
-                                                    jobController.startMinutes =
-                                                        value,
-                                              );
-                                          },
-                                          onTapPeriod: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "AM/PM",
-                                                  options: ["AM", "PM"],
-                                                  selectedValue:
-                                                      jobController.startPeriod,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () =>
-                                                    jobController.startPeriod =
-                                                        value,
-                                              );
-                                          },
-                                        ),
-                                        SizedBox(height: size * 0.005),
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      GetBuilder<JobController>(
+                                        builder: (jobController) {
+                                          if (jobController
+                                              .jobCategoryAdmin
+                                              .isEmpty) {
+                                            return const CircularProgressIndicator();
+                                          }
 
-                                        // End Time
-                                        buildTimeRow(
-                                          label: "End Time",
-                                          hour: jobController.endHour,
-                                          minutes: jobController.endMinutes,
-                                          period: jobController.endPeriod,
-                                          onTapHour: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "End Hour",
-                                                  options: List.generate(
-                                                    12,
-                                                    (i) => "${i + 1}",
-                                                  ),
-                                                  selectedValue:
-                                                      jobController.endHour,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () => jobController.endHour =
-                                                    value,
-                                              );
-                                          },
-                                          onTapMinutes: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "End Minutes",
-                                                  options: List.generate(
-                                                    12,
-                                                    (i) => "${i * 5}".padLeft(
-                                                      2,
-                                                      '0',
-                                                    ),
-                                                  ),
-                                                  selectedValue:
-                                                      jobController.endMinutes,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () => jobController.endMinutes =
-                                                    value,
-                                              );
-                                          },
-                                          onTapPeriod: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "AM/PM",
-                                                  options: ["AM", "PM"],
-                                                  selectedValue:
-                                                      jobController.endPeriod,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () => jobController.endPeriod =
-                                                    value,
-                                              );
-                                          },
-                                        ),
-                                        SizedBox(height: size * 0.005),
-                                        Text(
-                                          'Select Salary',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        SizedBox(height: size * 0.005),
+                                          final categoryItems = jobController
+                                              .jobCategoryAdmin
+                                              .map(
+                                                (e) => MultiSelectItem<String>(
+                                                  e.name.trim(),
+                                                  e.name,
+                                                ),
+                                              )
+                                              .toList();
 
-                                        buildPopupField(
-                                          label: "Select Salary",
-                                          value: loginController.selectedSalary,
-                                          onTap: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "Select Salary",
-                                                  options: [
-                                                    "8,000 - 10,000",
-                                                    "10,000 - 15,000",
-                                                    "15,000 - 20,000",
-                                                    "20,000 - 25,000",
-                                                    "25,000 - 30,000",
-                                                    "30,000 - 35,000",
-                                                    "35,000 - 40,000",
-                                                    "40,000 - 45,000",
-                                                    "45,000 - 50,000",
-                                                    "50,000 - 60,000",
-                                                    "60,000 - 60,000",
-                                                    "70,000 - 80,000",
-                                                    "Above 1,00,000",
-                                                    "Negotiable",
-                                                  ],
-                                                  selectedValue: loginController
-                                                      .selectedSalary,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () =>
-                                                    loginController
-                                                            .selectedSalary =
-                                                        value,
-                                              );
-                                          },
-                                        ),
+                                          return MultiSelectDialogField<String>(
+                                            items: categoryItems,
+                                            dialogWidth: size * 0.15,
+                                            dialogHeight: size * 0.25,
 
-                                        SizedBox(height: size * 0.01),
-                                        Text(
-                                          'Select Experience',
-                                          style: AppTextStyles.caption(
-                                            context,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        SizedBox(height: size * 0.005),
+                                            selectedColor: AppColors.primary,
 
-                                        buildPopupField(
-                                          label: "Select Experience",
-                                          value: loginController
-                                              .selectedExperience,
-                                          onTap: () async {
-                                            final value =
-                                                await showSelectionDialog(
-                                                  context: context,
-                                                  title: "Select Experience",
-                                                  options: [
-                                                    "Fresher",
-                                                    "1 Year",
-                                                    "2 Years",
-                                                    "3 Years",
-                                                    "4 Years",
-                                                    "5 Years",
-                                                    "5 - 8 Years",
-                                                    "8 - 10 Years",
-                                                    "Above 10 Years",
-                                                  ],
-                                                  selectedValue: loginController
-                                                      .selectedExperience,
-                                                );
-                                            if (value != null)
-                                              setState(
-                                                () =>
-                                                    loginController
-                                                            .selectedExperience =
-                                                        value,
-                                              );
-                                          },
-                                        ),
-                                        SizedBox(height: size * 0.005),
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              'Image',
+                                            initialValue: loginController
+                                                .selectedCategories
+                                                .map((e) => e.trim())
+                                                .toList(),
+
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey[100],
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              border: Border.all(
+                                                color: AppColors.grey,
+                                                width: 1,
+                                              ),
+                                            ),
+
+                                            buttonText: Text(
+                                              "Select Job Categories",
                                               style: AppTextStyles.caption(
                                                 context,
-                                                color: AppColors.black,
+                                                color: AppColors.grey,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                            ),
+
+                                            onConfirm: (results) {
+                                              loginController
+                                                  .selectedCategories = results
+                                                  .cast<String>();
+                                              loginController.update();
+                                            },
+                                          );
+                                        },
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      buildTimeRow(
+                                        label: "Start Time",
+                                        hour: jobController.startHour,
+                                        minutes: jobController.startMinutes,
+                                        period: jobController.startPeriod,
+                                        onTapHour: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "Start Hour",
+                                                options: List.generate(
+                                                  12,
+                                                  (i) => "${i + 1}",
+                                                ),
+                                                selectedValue:
+                                                    jobController.startHour,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () => jobController.startHour =
+                                                  value,
+                                            );
+                                          }
+                                        },
+                                        onTapMinutes: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "Start Minutes",
+                                                options: List.generate(
+                                                  12,
+                                                  (i) => "${i * 5}".padLeft(
+                                                    2,
+                                                    '0',
+                                                  ),
+                                                ),
+                                                selectedValue:
+                                                    jobController.startMinutes,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () => jobController.startMinutes =
+                                                  value,
+                                            );
+                                          }
+                                        },
+                                        onTapPeriod: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "AM/PM",
+                                                options: ["AM", "PM"],
+                                                selectedValue:
+                                                    jobController.startPeriod,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () => jobController.startPeriod =
+                                                  value,
+                                            );
+                                          }
+                                        },
+                                      ),
+                                      SizedBox(height: size * 0.005),
+
+                                      // End Time
+                                      buildTimeRow(
+                                        label: "End Time",
+                                        hour: jobController.endHour,
+                                        minutes: jobController.endMinutes,
+                                        period: jobController.endPeriod,
+                                        onTapHour: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "End Hour",
+                                                options: List.generate(
+                                                  12,
+                                                  (i) => "${i + 1}",
+                                                ),
+                                                selectedValue:
+                                                    jobController.endHour,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () =>
+                                                  jobController.endHour = value,
+                                            );
+                                          }
+                                        },
+                                        onTapMinutes: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "End Minutes",
+                                                options: List.generate(
+                                                  12,
+                                                  (i) => "${i * 5}".padLeft(
+                                                    2,
+                                                    '0',
+                                                  ),
+                                                ),
+                                                selectedValue:
+                                                    jobController.endMinutes,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () => jobController.endMinutes =
+                                                  value,
+                                            );
+                                          }
+                                        },
+                                        onTapPeriod: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "AM/PM",
+                                                options: ["AM", "PM"],
+                                                selectedValue:
+                                                    jobController.endPeriod,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () => jobController.endPeriod =
+                                                  value,
+                                            );
+                                          }
+                                        },
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      Text(
+                                        'Select Salary',
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(height: size * 0.005),
+
+                                      buildPopupField(
+                                        label: "Select Salary",
+                                        value: loginController.selectedSalary,
+                                        onTap: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "Select Salary",
+                                                options: [
+                                                  "8,000 - 10,000",
+                                                  "10,000 - 15,000",
+                                                  "15,000 - 20,000",
+                                                  "20,000 - 25,000",
+                                                  "25,000 - 30,000",
+                                                  "30,000 - 35,000",
+                                                  "35,000 - 40,000",
+                                                  "40,000 - 45,000",
+                                                  "45,000 - 50,000",
+                                                  "50,000 - 60,000",
+                                                  "60,000 - 60,000",
+                                                  "70,000 - 80,000",
+                                                  "Above 1,00,000",
+                                                  "Negotiable",
+                                                ],
+                                                selectedValue: loginController
+                                                    .selectedSalary,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () =>
+                                                  loginController
+                                                          .selectedSalary =
+                                                      value,
+                                            );
+                                          }
+                                        },
+                                      ),
+
+                                      SizedBox(height: size * 0.01),
+                                      Text(
+                                        'Select Experience',
+                                        style: AppTextStyles.caption(
+                                          context,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(height: size * 0.005),
+
+                                      buildPopupField(
+                                        label: "Select Experience",
+                                        value:
+                                            loginController.selectedExperience,
+                                        onTap: () async {
+                                          final value =
+                                              await showSelectionDialog(
+                                                context: context,
+                                                title: "Select Experience",
+                                                options: [
+                                                  "Fresher",
+                                                  "1 Year",
+                                                  "2 Years",
+                                                  "3 Years",
+                                                  "4 Years",
+                                                  "5 Years",
+                                                  "5 - 8 Years",
+                                                  "8 - 10 Years",
+                                                  "Above 10 Years",
+                                                ],
+                                                selectedValue: loginController
+                                                    .selectedExperience,
+                                              );
+                                          if (value != null) {
+                                            setState(
+                                              () =>
+                                                  loginController
+                                                          .selectedExperience =
+                                                      value,
+                                            );
+                                          }
+                                        },
+                                      ),
+                                      SizedBox(height: size * 0.005),
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'Image',
+                                            style: AppTextStyles.caption(
+                                              context,
+                                              color: AppColors.black,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          SizedBox(height: size * 0.005),
+                                          SizedBox(
+                                            height: size * 0.1,
+                                            width: size * 0.12,
+                                            child: GetBuilder<LoginController>(
+                                              builder: (controller) {
+                                                if (controller
+                                                    .jobImages
+                                                    .isNotEmpty) {
+                                                  final file = controller
+                                                      .jobImages
+                                                      .first;
+                                                  return _buildSingleImageWidget(
+                                                    image: file,
+                                                  );
+                                                }
+                                                if (controller
+                                                    .jobFileImages
+                                                    .isNotEmpty) {
+                                                  final img = controller
+                                                      .jobFileImages
+                                                      .first;
+                                                  print(
+                                                    'web img url${img.url}',
+                                                  );
+                                                  return _buildSingleImageWidget(
+                                                    image: img,
+                                                  );
+                                                }
+                                                return GestureDetector(
+                                                  onTap: () =>
+                                                      pickSingleJobImage1(),
+                                                  child: Center(
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              10,
+                                                            ),
+                                                        border: Border.all(
+                                                          color: Colors.grey,
+                                                        ),
+                                                        color: Colors
+                                                            .grey
+                                                            .shade200,
+                                                      ),
+                                                      child: const Center(
+                                                        child: Icon(
+                                                          Icons.add,
+                                                          size: 40,
+                                                          color: Colors.grey,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+
+                                          const SizedBox(height: 20),
+                                        ],
+                                      ),
+                                      SizedBox(height: size * 0.02),
+
+                                      Center(
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            gradient: const LinearGradient(
+                                              colors: [
+                                                AppColors.primary,
+                                                AppColors.secondary,
+                                              ],
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          child: ElevatedButton(
+                                            onPressed: () async {
+                                              if (_formKeyCreateJobWeb
+                                                  .currentState!
+                                                  .validate()) {
+                                                saveDocument();
+                                                print(
+                                                  "selectedJobType= ${loginController.selectedJobType}",
+                                                );
+                                                print(
+                                                  "jobTitleController = ${loginController.jobTitleController.text}",
+                                                );
+                                                print(
+                                                  "jobDescController = ${loginController.jobDescController.text}",
+                                                );
+                                                print(
+                                                  "selectedSalary = ${loginController.selectedSalary}",
+                                                );
+                                                print(
+                                                  "STATE = ${loginController.stateController.text}",
+                                                );
+                                                print(
+                                                  "DISTRICT = ${loginController.districtController.text}",
+                                                );
+                                                print(
+                                                  "CITY = ${loginController.cityController.text}",
+                                                );
+                                                print(
+                                                  "qualificationJobController = ${loginController.qualificationJobController.text}",
+                                                );
+                                                print(
+                                                  "selectedExperience = ${loginController.selectedExperience.toString()}",
+                                                );
+                                                print(
+                                                  "name = ${loginController.typeNameController.text.toString()}",
+                                                );
+                                                print(
+                                                  "CERTIFICATES = ${loginController.certificates}",
+                                                );
+                                                print(
+                                                  'job category${loginController.selectedCategories}',
+                                                );
+                                                if ((jobController.startHour !=
+                                                            null &&
+                                                        jobController
+                                                            .startHour!
+                                                            .isNotEmpty) &&
+                                                    (jobController
+                                                                .startMinutes !=
+                                                            null &&
+                                                        jobController
+                                                            .startMinutes!
+                                                            .isNotEmpty) &&
+                                                    (jobController
+                                                                .startPeriod !=
+                                                            null &&
+                                                        jobController
+                                                            .startPeriod!
+                                                            .isNotEmpty)) {
+                                                  jobStartTime =
+                                                      "${jobController.startHour}:${jobController.startMinutes} ${jobController.startPeriod}";
+                                                } else {
+                                                  startTime = null;
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please Choose Start Time",
+                                                  );
+                                                  return;
+                                                }
+                                                if ((jobController.endHour !=
+                                                            null &&
+                                                        jobController
+                                                            .endHour!
+                                                            .isNotEmpty) &&
+                                                    (jobController.endMinutes !=
+                                                            null &&
+                                                        jobController
+                                                            .endMinutes!
+                                                            .isNotEmpty) &&
+                                                    (jobController.endPeriod !=
+                                                            null &&
+                                                        jobController
+                                                            .endPeriod!
+                                                            .isNotEmpty)) {
+                                                  jobEndTime =
+                                                      "${jobController.endHour}:${jobController.endMinutes} ${jobController.endPeriod}";
+                                                } else {
+                                                  endTime = null;
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please Choose End Time",
+                                                  );
+                                                  return;
+                                                }
+                                                if (loginController
+                                                        .selectedJobType ==
+                                                    null) {
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please Choose Job Type",
+                                                  );
+                                                  return;
+                                                }
+                                                if (loginController
+                                                    .selectedCategories
+                                                    .isEmpty) {
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please Choose Job category",
+                                                  );
+                                                  return;
+                                                }
+
+                                                if (loginController
+                                                    .typeNameController
+                                                    .text
+                                                    .trim()
+                                                    .isEmpty) {
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please update your profile name before posting a job",
+                                                  );
+                                                  return;
+                                                }
+                                                if (loginController
+                                                        .selectedSalary ==
+                                                    null) {
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please Choose salary",
+                                                  );
+                                                  return;
+                                                }
+                                                if (loginController
+                                                        .selectedExperience ==
+                                                    null) {
+                                                  showCustomToast(
+                                                    context,
+                                                    "Please Choose experience",
+                                                  );
+                                                  return;
+                                                }
+                                                final jobImageBytes =
+                                                    await convertImages(
+                                                      loginController
+                                                              .jobImages ??
+                                                          [],
+                                                    );
+
+                                                // final jobDescription =
+                                                // _controller.document.toDelta().toJson();
+                                                // final delta = _controller.document.toDelta().toJson();
+                                                //
+                                                // final jobDescription = jsonEncode(
+                                                //   List<Map<String, dynamic>>.from(delta),
+                                                // );
+                                                final jobDescription =
+                                                    jsonEncode(
+                                                      _controller.document
+                                                          .toDelta()
+                                                          .toJson(),
+                                                    );
+                                                // if ((jobController.jobCount ?? 0) > 0) {
+                                                //jobController.selectedJobId.toString().isNotEmpty? jobController.selectedJobId.toString():"0",
+                                                bool isSameDay = false;
+                                                if (jobController
+                                                    .job
+                                                    .isNotEmpty) {
+                                                  isSameDay = isWithinOneDay(
+                                                    jobController
+                                                            .job
+                                                            .first
+                                                            .createdDate
+                                                            .toString() ??
+                                                        "",
+                                                  );
+                                                }
+                                                print('sameday$isSameDay');
+                                                if (isSameDay ||
+                                                    jobController
+                                                            .selectedJobId ==
+                                                        "0") {
+                                                  await jobController.postJobsAdmin(
+                                                    jobController.selectedJobId
+                                                            .toString() ??
+                                                        "0",
+                                                    //jobController.selectedJobId.toString().isNotEmpty? jobController.selectedJobId.toString():"0",
+                                                    loginController
+                                                        .selectUserId!,
+                                                    loginController
+                                                        .selectedUserType!,
+                                                    loginController
+                                                            .selectedJobType ??
+                                                        "",
+                                                    loginController
+                                                        .selectedCategories,
+                                                    loginController
+                                                        .typeNameController
+                                                        .text
+                                                        .toString(),
+                                                    loginController
+                                                        .jobTitleController
+                                                        .text
+                                                        .toString(),
+                                                    jobDescription,
+                                                    loginController
+                                                        .selectedSalary
+                                                        .toString(),
+                                                    loginController
+                                                        .qualificationJobController
+                                                        .text
+                                                        .toString(),
+                                                    loginController
+                                                        .selectedExperience
+                                                        .toString(),
+                                                    Api.userInfo
+                                                            .read('state')
+                                                            .toString() ??
+                                                        "",
+                                                    // loginController.stateController.text.toString(),
+                                                    Api.userInfo
+                                                            .read('district')
+                                                            .toString() ??
+                                                        "",
+                                                    // loginController.districtController.text.toString(),
+                                                    Api.userInfo
+                                                            .read('city')
+                                                            .toString() ??
+                                                        "",
+                                                    //loginController.cityController.text.toString(),
+                                                    jobStartTime.toString(),
+                                                    jobEndTime.toString(),
+                                                    jobImageBytes,
+                                                    //loginController.jobImages.isNotEmpty?loginController.jobImages:[],
+                                                    context,
+                                                  );
+                                                  await jobController
+                                                      .getJobListAdmin(context);
+                                                  // }
+                                                  // else{
+                                                  //    showCustomToast(context,  "Please buy new plan");
+                                                  //    showSuccessDialog(context, title:"Alert",message :"Oops! Your plan has expired. Please purchase a new plan to continue posting jobs.",
+                                                  //        onOkPressed: () {
+                                                  //          kIsWeb?Get.toNamed('/viewPlanPageWeb'): Get.toNamed('/viewPlanPage');
+                                                  //        });
+                                                  //  //  planController.checkPlanList.isNotEmpty? showPlanAlerts(planController.checkPlanList??[],context):"";
+                                                  //
+                                                  //  }
+                                                }
+                                              }
+                                            },
+                                            style: ElevatedButton.styleFrom(
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              shadowColor: Colors.transparent,
+                                            ),
+                                            child: Text(
+                                              job == 'new'
+                                                  ? "Create Job"
+                                                  : 'Edit Job',
+                                              style: AppTextStyles.body(
+                                                context,
+                                                color: AppColors.white,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
-                                            SizedBox(height: size * 0.005),
-                                            SizedBox(
-                                              height: size * 0.1,
-                                              width: size * 0.12,
-                                              child: GetBuilder<LoginController>(
-                                                builder: (controller) {
-                                                  if (controller
-                                                      .jobImages
-                                                      .isNotEmpty) {
-                                                    final file = controller
-                                                        .jobImages
-                                                        .first;
-                                                    return _buildSingleImageWidget(
-                                                      image: file,
-                                                    );
-                                                  }
-                                                  if (controller
-                                                      .jobFileImages
-                                                      .isNotEmpty) {
-                                                    final img = controller
-                                                        .jobFileImages
-                                                        .first;
-                                                    print(
-                                                      'web img url${img.url}',
-                                                    );
-                                                    return _buildSingleImageWidget(
-                                                      image: img,
-                                                    );
-                                                  }
-                                                  return GestureDetector(
-                                                    onTap: () =>
-                                                        pickSingleJobImage1(),
-                                                    child: Center(
-                                                      child: Container(
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                10,
-                                                              ),
-                                                          border: Border.all(
-                                                            color: Colors.grey,
-                                                          ),
-                                                          color: Colors
-                                                              .grey
-                                                              .shade200,
-                                                        ),
-                                                        child: const Center(
-                                                          child: Icon(
-                                                            Icons.add,
-                                                            size: 40,
-                                                            color: Colors.grey,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                            ),
-
-                                            const SizedBox(height: 20),
-                                          ],
-                                        ),
-                                        SizedBox(height: size * 0.02),
-
-                                        Center(
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                colors: [
-                                                  AppColors.primary,
-                                                  AppColors.secondary,
-                                                ],
-                                                begin: Alignment.topLeft,
-                                                end: Alignment.bottomRight,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                            ),
-                                            child: ElevatedButton(
-                                              onPressed: () async {
-                                                if (_formKeyCreateJobWeb
-                                                    .currentState!
-                                                    .validate()) {
-                                                  saveDocument();
-                                                  print(
-                                                    "selectedJobType= ${loginController
-                                                        .selectedJobType}",
-                                                  );
-                                                  print(
-                                                    "jobTitleController = ${loginController
-                                                        .jobTitleController
-                                                        .text}",
-                                                  );
-                                                  print(
-                                                    "jobDescController = ${loginController
-                                                        .jobDescController
-                                                        .text}",
-                                                  );
-                                                  print(
-                                                    "selectedSalary = ${loginController
-                                                        .selectedSalary}",
-                                                  );
-                                                  print(
-                                                    "STATE = ${loginController
-                                                        .stateController.text}",
-                                                  );
-                                                  print(
-                                                    "DISTRICT = ${loginController
-                                                        .districtController
-                                                        .text}",
-                                                  );
-                                                  print(
-                                                    "CITY = ${loginController
-                                                        .cityController.text}",
-                                                  );
-                                                  print(
-                                                    "qualificationJobController = ${loginController
-                                                        .qualificationJobController
-                                                        .text}",
-                                                  );
-                                                  print(
-                                                    "selectedExperience = ${loginController
-                                                        .selectedExperience
-                                                        .toString()}",
-                                                  );
-                                                  print(
-                                                    "name = ${loginController
-                                                        .typeNameController.text
-                                                        .toString()}",
-                                                  );
-                                                  print(
-                                                    "CERTIFICATES = ${loginController
-                                                        .certificates}",
-                                                  );
-                                                  print(
-                                                    'job category${loginController
-                                                        .selectedCategories}',
-                                                  );
-                                                  if ((jobController
-                                                      .startHour !=
-                                                      null &&
-                                                      jobController
-                                                          .startHour!
-                                                          .isNotEmpty) &&
-                                                      (jobController
-                                                          .startMinutes !=
-                                                          null &&
-                                                          jobController
-                                                              .startMinutes!
-                                                              .isNotEmpty) &&
-                                                      (jobController
-                                                          .startPeriod !=
-                                                          null &&
-                                                          jobController
-                                                              .startPeriod!
-                                                              .isNotEmpty)) {
-                                                    jobStartTime =
-                                                    "${jobController
-                                                        .startHour}:${jobController
-                                                        .startMinutes} ${jobController
-                                                        .startPeriod}";
-                                                  } else {
-                                                    startTime = null;
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please Choose Start Time",
-                                                    );
-                                                    return;
-                                                  }
-                                                  if ((jobController.endHour !=
-                                                      null &&
-                                                      jobController
-                                                          .endHour!
-                                                          .isNotEmpty) &&
-                                                      (jobController
-                                                          .endMinutes !=
-                                                          null &&
-                                                          jobController
-                                                              .endMinutes!
-                                                              .isNotEmpty) &&
-                                                      (jobController
-                                                          .endPeriod !=
-                                                          null &&
-                                                          jobController
-                                                              .endPeriod!
-                                                              .isNotEmpty)) {
-                                                    jobEndTime =
-                                                    "${jobController
-                                                        .endHour}:${jobController
-                                                        .endMinutes} ${jobController
-                                                        .endPeriod}";
-                                                  } else {
-                                                    endTime = null;
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please Choose End Time",
-                                                    );
-                                                    return;
-                                                  }
-                                                  if (loginController
-                                                      .selectedJobType ==
-                                                      null) {
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please Choose Job Type",
-                                                    );
-                                                    return;
-                                                  }
-                                                  if (loginController
-                                                      .selectedCategories
-                                                      .isEmpty) {
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please Choose Job category",
-                                                    );
-                                                    return;
-                                                  }
-
-                                                  if (loginController
-                                                      .typeNameController.text
-                                                      .trim()
-                                                      .isEmpty) {
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please update your profile name before posting a job",
-                                                    );
-                                                    return;
-                                                  }
-                                                  if (loginController
-                                                      .selectedSalary ==
-                                                      null) {
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please Choose salary",
-                                                    );
-                                                    return;
-                                                  }
-                                                  if (loginController
-                                                      .selectedExperience ==
-                                                      null) {
-                                                    showCustomToast(
-                                                      context,
-                                                      "Please Choose experience",
-                                                    );
-                                                    return;
-                                                  }
-                                                  final jobImageBytes =
-                                                  await convertImages(
-                                                    loginController
-                                                        .jobImages ??
-                                                        [],
-                                                  );
-
-                                                  // final jobDescription =
-                                                  // _controller.document.toDelta().toJson();
-                                                  // final delta = _controller.document.toDelta().toJson();
-                                                  //
-                                                  // final jobDescription = jsonEncode(
-                                                  //   List<Map<String, dynamic>>.from(delta),
-                                                  // );
-                                                  final jobDescription =
-                                                  jsonEncode(
-                                                    _controller.document
-                                                        .toDelta()
-                                                        .toJson(),
-                                                  );
-                                                  // if ((jobController.jobCount ?? 0) > 0) {
-                                                  //jobController.selectedJobId.toString().isNotEmpty? jobController.selectedJobId.toString():"0",
-                                                  bool isSameDay = false;
-                                                  if (jobController.job
-                                                      .isNotEmpty) {
-                                                    isSameDay = isWithinOneDay(
-                                                      jobController.job
-                                                          .first.createdDate
-                                                          .toString() ?? "",
-                                                    );
-                                                  }
-                                                  print('sameday$isSameDay');
-                                                  if (isSameDay || jobController
-                                                      .selectedJobId ==
-                                                      "0") {
-                                                    await jobController
-                                                        .postJobsAdmin(
-                                                      jobController
-                                                          .selectedJobId
-                                                          .toString() ?? "0",
-                                                      //jobController.selectedJobId.toString().isNotEmpty? jobController.selectedJobId.toString():"0",
-                                                      loginController
-                                                          .selectUserId!,
-                                                      loginController
-                                                          .selectedUserType!,
-                                                      loginController
-                                                          .selectedJobType ??
-                                                          "",
-                                                      loginController
-                                                          .selectedCategories,
-                                                      loginController
-                                                          .typeNameController
-                                                          .text.toString(),
-                                                      loginController
-                                                          .jobTitleController
-                                                          .text.toString(),
-                                                      jobDescription,
-                                                      loginController
-                                                          .selectedSalary
-                                                          .toString(),
-                                                      loginController
-                                                          .qualificationJobController
-                                                          .text.toString(),
-                                                      loginController.selectedExperience.toString(),
-                                                      Api.userInfo.read('state').toString() ?? "",
-                                                      // loginController.stateController.text.toString(),
-                                                      Api.userInfo.read('district').toString() ?? "",
-                                                      // loginController.districtController.text.toString(),
-                                                      Api.userInfo.read('city').toString() ?? "",
-                                                      //loginController.cityController.text.toString(),
-                                                      jobStartTime.toString(),
-                                                      jobEndTime.toString(),
-                                                      jobImageBytes,
-                                                      //loginController.jobImages.isNotEmpty?loginController.jobImages:[],
-                                                      context,
-                                                    );
-                                                    await jobController.getJobListAdmin(context);
-                                                    // }
-                                                    // else{
-                                                    //    showCustomToast(context,  "Please buy new plan");
-                                                    //    showSuccessDialog(context, title:"Alert",message :"Oops! Your plan has expired. Please purchase a new plan to continue posting jobs.",
-                                                    //        onOkPressed: () {
-                                                    //          kIsWeb?Get.toNamed('/viewPlanPageWeb'): Get.toNamed('/viewPlanPage');
-                                                    //        });
-                                                    //  //  planController.checkPlanList.isNotEmpty? showPlanAlerts(planController.checkPlanList??[],context):"";
-                                                    //
-                                                    //  }
-                                                  }
-                                                }
-                                              },
-                                              style: ElevatedButton.styleFrom(
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(12),
-                                                ),
-                                                backgroundColor:
-                                                    Colors.transparent,
-                                                shadowColor: Colors.transparent,
-                                              ),
-                                              child: Text(
-                                                job == 'new'
-                                                    ? "Create Job"
-                                                    : 'Edit Job',
-                                                style: AppTextStyles.body(
-                                                  context,
-                                                  color: AppColors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
                                           ),
                                         ),
-                                        const SizedBox(height: 30),
-                                      ],
-                                    ),
+                                      ),
+                                      const SizedBox(height: 30),
+                                    ],
                                   ),
+                                ),
                               ],
                             ),
                           ),

@@ -9,7 +9,6 @@ import 'package:locate_your_dentist/modules/contact_form/contact_controller.dart
 import 'package:locate_your_dentist/web_modules/common/common_side_bar.dart';
 import 'package:locate_your_dentist/web_modules/common/common_widgets_web.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../model/contact_model_web.dart';
 
 class ContactsWebPage extends StatefulWidget {

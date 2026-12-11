@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:locate_your_dentist/api/api.dart';
+import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
 import 'package:locate_your_dentist/modules/auth/password_page/change_password.dart';
 import 'package:locate_your_dentist/modules/auth/password_page/verify_otp_page.dart';
 import 'package:locate_your_dentist/modules/auth/register_page/add_branches.dart';
@@ -554,9 +556,13 @@ class _LandingRedirect extends GetMiddleware {
 class _RootRedirect extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
-    if (!kIsWeb) {
-      return const RouteSettings(name: AppRoutes.loginPage);
+    if (kIsWeb) return null;
+
+    final token = Api.userInfo.read('token');
+    if (token == null || (token is String && token.isEmpty)) {
+      return const RouteSettings(name: AppRoutes.patientDashboard);
     }
-    return null;
+    final userType = Api.userInfo.read('userType');
+    return RouteSettings(name: '/${pageUserType(userType ?? '')}');
   }
 }

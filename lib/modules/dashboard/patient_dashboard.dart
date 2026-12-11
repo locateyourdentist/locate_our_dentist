@@ -911,7 +911,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
                                 );
                                 String addOnsPlanStatus =
                                     doctor
-                                        .details?["plan"]?["addonsPlan"]?["isActive"]
+                                        .details["plan"]?["addonsPlan"]?["isActive"]
                                         ?.toString() ??
                                     "";
                                 return AnimationConfiguration.staggeredList(

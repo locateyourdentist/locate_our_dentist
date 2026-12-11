@@ -585,8 +585,9 @@ class _CreatePlanState extends State<CreatePlan> {
                                   ),
                                   onPressed: () async {
                                     if (!_formKeyPlanProfile.currentState!
-                                        .validate())
+                                        .validate()) {
                                       return;
+                                    }
                                     int days =
                                         int.tryParse(
                                           planController
@@ -758,7 +759,7 @@ class _CreatePlanState extends State<CreatePlan> {
                                       );
                                     } else if (planController.selectedString ==
                                         "WebinarPlan") {
-                                      print('web id${webinarPlanId}');
+                                      print('web id$webinarPlanId');
                                       await planController.createWebinarPlans(
                                         planController.selectedUserType!,
                                         webinarPlanId!,

@@ -614,8 +614,10 @@ class _ClinicProfileState extends State<ClinicProfile>
 
                                           if (!isMobilePlatform) return;
                                           if (!planActive) return;
-                                          if (!isMobileAllowed && !isAdminUser)
+                                          if (!isMobileAllowed &&
+                                              !isAdminUser) {
                                             return;
+                                          }
 
                                           WhatsAppUtils.openWhatsApp(
                                             phoneNumber:
@@ -728,9 +730,12 @@ class _ClinicProfileState extends State<ClinicProfile>
                                     ),
                                   if (user != null &&
                                       (user.userType == 'Dental Consultant' ||
-                                          user.userType == 'Dental Lab'))
+                                          user.userType == 'Dental Lab' ||
+                                          user.userType == 'Dental Clinic'))
                                     Padding(
-                                      padding: EdgeInsets.only(top: size * 0.02),
+                                      padding: EdgeInsets.only(
+                                        top: size * 0.02,
+                                      ),
                                       child: buildProfessionalDetailsCard(
                                         context,
                                         user,
@@ -1182,7 +1187,9 @@ class _ClinicProfileState extends State<ClinicProfile>
           );
         },
       ),
-      bottomNavigationBar: const CommonBottomNavigation(currentLabel: 'Profile'),
+      bottomNavigationBar: const CommonBottomNavigation(
+        currentLabel: 'Profile',
+      ),
     );
   }
 }

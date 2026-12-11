@@ -334,7 +334,7 @@ class Api {
     String? token = Api.userInfo.read('token');
     try {
       final headers = <String, String>{'Content-Type': 'application/json'};
-      Map<String, dynamic?> filters = {
+      Map<String, dynamic> filters = {
         'userType': userType,
         'state': state,
         'district': district,
@@ -489,7 +489,9 @@ class Api {
     String url =
         "${AppConstants.baseUrl}${AppConstants.userUrl}${AppConstants.verifyOtpPasswordUrl}";
     print('API create Mail $url');
-    print('verifyOtpPassword request: mail="$mail" otp="$otp" (length ${otp.length})');
+    print(
+      'verifyOtpPassword request: mail="$mail" otp="$otp" (length ${otp.length})',
+    );
     String? token = Api.userInfo.read('token');
     try {
       final response = await http.post(
@@ -2174,8 +2176,9 @@ class Api {
       final String token = Api.userInfo.read('token') ?? "";
       Map<String, dynamic> filters = {};
       if (state != null && state.isNotEmpty) filters['state'] = state;
-      if (district != null && district.isNotEmpty)
+      if (district != null && district.isNotEmpty) {
         filters['district'] = district;
+      }
       if (city != null && city.isNotEmpty) filters['city'] = city;
       if (jobType != null && jobType.isNotEmpty) filters['jobType'] = jobType;
       if (salary != null && salary.isNotEmpty) filters['salary'] = salary;

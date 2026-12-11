@@ -46,7 +46,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 22 : 0,
               offset: const Offset(0, 12),
             ),
@@ -79,9 +81,8 @@ class _SalePostRow {
     required this.mobileNumber,
     required this.postedAgo,
     required this.imageAsset,
-    this.pickedImages = const [],
     this.imageUrls = const [],
-  });
+  }) : pickedImages = const [];
 }
 
 String _timeAgo(DateTime date) {
@@ -274,7 +275,7 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                           borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withOpacity(0.25),
+                              color: AppColors.primary.withValues(alpha: 0.25),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -285,7 +286,7 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                             Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.16),
+                                color: Colors.white.withValues(alpha: 0.16),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
@@ -311,7 +312,9 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                                     "${posts.length} item(s) for sale",
                                     style: AppTextStyles.caption(
                                       context,
-                                      color: Colors.white.withOpacity(0.85),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.85,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -365,7 +368,7 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                           border: Border.all(color: Colors.grey.shade200),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color: Colors.black.withValues(alpha: 0.04),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -471,8 +474,8 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(
-                                                0.05,
+                                              color: Colors.black.withValues(
+                                                alpha: 0.05,
                                               ),
                                               blurRadius: 14,
                                               offset: const Offset(0, 6),
@@ -596,8 +599,9 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                                                                         progress,
                                                                       ) {
                                                                         if (progress ==
-                                                                            null)
+                                                                            null) {
                                                                           return child;
+                                                                        }
                                                                         return Container(
                                                                           width:
                                                                               52,
@@ -698,38 +702,38 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                                                     children: [
                                                       Flexible(
                                                         child: Container(
-                                                        padding:
-                                                            const EdgeInsets.symmetric(
-                                                              horizontal: 8,
-                                                              vertical: 3,
-                                                            ),
-                                                        decoration: BoxDecoration(
-                                                          color: AppColors
-                                                              .primary
-                                                              .withOpacity(
-                                                                0.08,
+                                                          padding:
+                                                              const EdgeInsets.symmetric(
+                                                                horizontal: 8,
+                                                                vertical: 3,
                                                               ),
-                                                          borderRadius:
-                                                              BorderRadius.circular(
-                                                                8,
-                                                              ),
-                                                        ),
-                                                        child: Text(
-                                                          post.userType,
-                                                          maxLines: 1,
-                                                          overflow:
-                                                              TextOverflow
-                                                                  .ellipsis,
-                                                          style:
-                                                              AppTextStyles.caption(
-                                                                context,
-                                                                color: AppColors
-                                                                    .primary,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
-                                                        ),
+                                                          decoration: BoxDecoration(
+                                                            color: AppColors
+                                                                .primary
+                                                                .withValues(
+                                                                  alpha: 0.08,
+                                                                ),
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                  8,
+                                                                ),
+                                                          ),
+                                                          child: Text(
+                                                            post.userType,
+                                                            maxLines: 1,
+                                                            overflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
+                                                            style:
+                                                                AppTextStyles.caption(
+                                                                  context,
+                                                                  color: AppColors
+                                                                      .primary,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                ),
+                                                          ),
                                                         ),
                                                       ),
                                                       const Spacer(),
@@ -823,8 +827,8 @@ class _SalePostListWebPageState extends State<SalePostListWebPage> {
                                                               ),
                                                           decoration: BoxDecoration(
                                                             color: Colors.green
-                                                                .withOpacity(
-                                                                  0.1,
+                                                                .withValues(
+                                                                  alpha: 0.1,
                                                                 ),
                                                             borderRadius:
                                                                 BorderRadius.circular(

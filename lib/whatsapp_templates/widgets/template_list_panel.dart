@@ -9,7 +9,13 @@ import 'custom_button.dart';
 import 'template_card.dart';
 import 'whatsapp_preview_panel.dart';
 
-const List<String> kStatusFilters = ['All', 'Approved', 'Pending', 'Rejected', 'Draft'];
+const List<String> kStatusFilters = [
+  'All',
+  'Approved',
+  'Pending',
+  'Rejected',
+  'Draft',
+];
 
 class TemplateListPanel extends StatefulWidget {
   final WhatsappTemplateController listController;
@@ -32,13 +38,16 @@ class _TemplateListPanelState extends State<TemplateListPanel> {
 
   WhatsappTemplateController get listController => widget.listController;
   TemplateBuilderController get builderController => widget.builderController;
-  ValueChanged<WhatsappTemplateModel> get onSelectTemplate => widget.onSelectTemplate;
+  ValueChanged<WhatsappTemplateModel> get onSelectTemplate =>
+      widget.onSelectTemplate;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController()
-      ..addListener(() => listController.setSearchQuery(_searchController.text));
+      ..addListener(
+        () => listController.setSearchQuery(_searchController.text),
+      );
   }
 
   @override
@@ -70,7 +79,7 @@ class _TemplateListPanelState extends State<TemplateListPanel> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.6),
+        color: Colors.white.withValues(alpha: 0.6),
         border: const Border(right: BorderSide(color: Colors.black12)),
       ),
       child: AnimatedBuilder(
@@ -143,7 +152,9 @@ class _TemplateListPanelState extends State<TemplateListPanel> {
                       onPressed: builderController.current.id == null
                           ? null
                           : () => listController.duplicateTemplate(
-                              builderController.current.id!, context),
+                              builderController.current.id!,
+                              context,
+                            ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -157,7 +168,9 @@ class _TemplateListPanelState extends State<TemplateListPanel> {
                           ? null
                           : () async {
                               await listController.deleteTemplate(
-                                  builderController.current.id!, context);
+                                builderController.current.id!,
+                                context,
+                              );
                               builderController.newTemplate();
                             },
                     ),
@@ -169,26 +182,37 @@ class _TemplateListPanelState extends State<TemplateListPanel> {
                 child: ctrl.isLoading
                     ? const Center(child: CircularProgressIndicator())
                     : ctrl.filteredTemplates.isEmpty
-                        ? Center(
-                            child: Text(
-                              'No templates yet',
-                              style: AppTextStyles.caption(context, color: AppColors.textSecondary),
-                            ),
-                          )
-                        : ListView.builder(
-                            itemCount: ctrl.filteredTemplates.length,
-                            itemBuilder: (context, index) {
-                              final template = ctrl.filteredTemplates[index];
-                              return TemplateCard(
-                                template: template,
-                                selected: builderController.current.id == template.id,
-                                onEdit: () => onSelectTemplate(template),
-                                onClone: () => listController.duplicateTemplate(template.id!, context),
-                                onDelete: () => listController.deleteTemplate(template.id!, context),
-                                onPreview: () => _previewTemplate(context, template),
-                              );
-                            },
+                    ? Center(
+                        child: Text(
+                          'No templates yet',
+                          style: AppTextStyles.caption(
+                            context,
+                            color: AppColors.textSecondary,
                           ),
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: ctrl.filteredTemplates.length,
+                        itemBuilder: (context, index) {
+                          final template = ctrl.filteredTemplates[index];
+                          return TemplateCard(
+                            template: template,
+                            selected:
+                                builderController.current.id == template.id,
+                            onEdit: () => onSelectTemplate(template),
+                            onClone: () => listController.duplicateTemplate(
+                              template.id!,
+                              context,
+                            ),
+                            onDelete: () => listController.deleteTemplate(
+                              template.id!,
+                              context,
+                            ),
+                            onPreview: () =>
+                                _previewTemplate(context, template),
+                          );
+                        },
+                      ),
               ),
             ],
           );

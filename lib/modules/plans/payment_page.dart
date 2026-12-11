@@ -9,7 +9,6 @@ import 'package:locate_your_dentist/utills/constants.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:open_filex/open_filex.dart';
 
 String formatDate(String date) {
   if (date.isEmpty) return '';

@@ -160,6 +160,7 @@ class _AddProductState extends State<AddProduct> {
         ? serviceController.selectedServiceId.toString()
         : "0";
   }
+
   bool isPicking = false;
 
   Future<void> pickImages() async {
@@ -179,7 +180,7 @@ class _AddProductState extends State<AddProduct> {
     try {
       final List<XFile> selected = await _picker.pickMultiImage();
 
-      if (selected != null && selected.isNotEmpty) {
+      if (selected.isNotEmpty) {
         final limited = selected.take(remaining).toList();
 
         for (final x in limited) {
@@ -606,7 +607,7 @@ class _AddProductState extends State<AddProduct> {
 
     try {
       final List<XFile> selected = await _picker.pickMultiImage();
-      if (selected != null && selected.isNotEmpty) {
+      if (selected.isNotEmpty) {
         final limited = selected.take(remaining).toList();
         final newImages = limited
             .map((x) => AppImage2(file: File(x.path)))

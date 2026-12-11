@@ -141,10 +141,11 @@ class _JobSeekerDashboardWebState extends State<JobSeekerDashboardWeb> {
                                     const SizedBox(height: 20),
                                     GetBuilder<PlanController>(
                                       builder: (pController) {
-                                        if (loginController.isLoading)
+                                        if (loginController.isLoading) {
                                           return const Center(
                                             child: CircularProgressIndicator(),
                                           );
+                                        }
                                         final imageUrls = pController
                                             .editUploadImage1
                                             .map((clinic) => clinic.url ?? "")

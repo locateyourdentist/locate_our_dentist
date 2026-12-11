@@ -39,6 +39,27 @@ Widget buildEmptyState(
   );
 }
 
+// Plan models have no free-text "description" field, so both the mobile and
+// web plan pages explain what each plan TYPE unlocks via this fixed text,
+// keyed by the same planType string already used to pick each plan's list
+// ("BasePlan", "AddOnsPlan", "JobPlan", "WebinarPlan", "PostImagePlan").
+String planTypeDescription(String planType) {
+  switch (planType) {
+    case "BasePlan":
+      return "Lets the public view your clinic's details like mobile number, photos, Google Map location, and videos.";
+    case "AddOnsPlan":
+      return "Displays your listing first in search results based on filters.";
+    case "JobPlan":
+      return "Lets you post jobs for job seekers.";
+    case "WebinarPlan":
+      return "Displays your webinar details for job seekers.";
+    case "PostImagePlan":
+      return "Displays your ads and for job seekers and Patients,Dental Communities.";
+    default:
+      return "";
+  }
+}
+
 class DoctorCardWidget extends StatelessWidget {
   final dynamic doctor;
   final double size;
@@ -591,6 +612,7 @@ Widget buildActiveFilters(bool isMobile, dynamic context) {
       loginController.selectedTaluka != null ||
       loginController.selectedJobType != null ||
       loginController.selectedSalary != null ||
+      loginController.filterUserType != null ||
       loginController.selectedCategories.isNotEmpty;
   if (!hasFilters) return const SizedBox.shrink();
   return Padding(
@@ -599,6 +621,20 @@ Widget buildActiveFilters(bool isMobile, dynamic context) {
       spacing: 8,
       runSpacing: 8,
       children: [
+        if (loginController.filterUserType != null)
+          InputChip(
+            label: Text(
+              loginController.filterUserType!,
+              style: AppTextStyles.caption(context),
+            ),
+            onDeleted: () {
+              loginController.filterUserType = null;
+              loginController.filterSelectedDegree = null;
+              loginController.filterSelectedAvailableLocations = [];
+              loginController.filterSelectedTimingSlots = [];
+              loginController.update();
+            },
+          ),
         if (loginController.selectedState != null)
           InputChip(
             label: Text(
@@ -610,36 +646,33 @@ Widget buildActiveFilters(bool isMobile, dynamic context) {
               loginController.update();
             },
           ),
-        if (loginController.selectedDistricts != null)
-          ...loginController.selectedDistricts.map(
-            (district) => InputChip(
-              label: Text(district, style: AppTextStyles.caption(context)),
-              onDeleted: () {
-                loginController.selectedDistricts.remove(district);
-                loginController.update();
-              },
-            ),
+        ...loginController.selectedDistricts.map(
+          (district) => InputChip(
+            label: Text(district, style: AppTextStyles.caption(context)),
+            onDeleted: () {
+              loginController.selectedDistricts.remove(district);
+              loginController.update();
+            },
           ),
-        if (loginController.selectedTalukas != null)
-          ...loginController.selectedTalukas.map(
-            (taluka) => InputChip(
-              label: Text(taluka, style: AppTextStyles.caption(context)),
-              onDeleted: () {
-                loginController.selectedTalukas.remove(taluka);
-                loginController.update();
-              },
-            ),
+        ),
+        ...loginController.selectedTalukas.map(
+          (taluka) => InputChip(
+            label: Text(taluka, style: AppTextStyles.caption(context)),
+            onDeleted: () {
+              loginController.selectedTalukas.remove(taluka);
+              loginController.update();
+            },
           ),
-        if (loginController.selectedVillages != null)
-          ...loginController.selectedVillages.map(
-            (village) => InputChip(
-              label: Text(village, style: AppTextStyles.caption(context)),
-              onDeleted: () {
-                loginController.selectedVillages.remove(village);
-                loginController.update();
-              },
-            ),
+        ),
+        ...loginController.selectedVillages.map(
+          (village) => InputChip(
+            label: Text(village, style: AppTextStyles.caption(context)),
+            onDeleted: () {
+              loginController.selectedVillages.remove(village);
+              loginController.update();
+            },
           ),
+        ),
         TextButton(
           onPressed: () => _clearAllFilters(context),
           child: const Text(
@@ -717,7 +750,7 @@ String pageUserType(String userType) {
       page = "superAdminDashboardMobile";
       break;
     default:
-      page = "";
+      page = "patientDashboard";
   }
   return page;
 }
@@ -1270,7 +1303,7 @@ Widget postAdsBannerMobile(BuildContext context) {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
@@ -1281,7 +1314,7 @@ Widget postAdsBannerMobile(BuildContext context) {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.18),
+              color: Colors.white.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
@@ -1308,7 +1341,7 @@ Widget postAdsBannerMobile(BuildContext context) {
                   "List items for sale and reach clinics, shops & labs.",
                   style: AppTextStyles.caption(
                     context,
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -1352,7 +1385,7 @@ Widget scrollingAdsBannerMobile(BuildContext context) {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
@@ -1363,7 +1396,7 @@ Widget scrollingAdsBannerMobile(BuildContext context) {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.18),
+              color: Colors.white.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
@@ -1390,7 +1423,7 @@ Widget scrollingAdsBannerMobile(BuildContext context) {
                   "Create a scrolling ads post for the homepage.",
                   style: AppTextStyles.caption(
                     context,
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -1433,8 +1466,8 @@ Widget buildProfessionalDetailsCard(BuildContext context, dynamic user) {
   final String gender = (details["gender"] ?? "").toString();
   final String course = (details["course"] ?? "").toString();
   final String otherCourse = (details["otherCourse"] ?? "").toString();
-  final String registrationNumber =
-      (details["registrationNumber"] ?? "").toString();
+  final String registrationNumber = (details["registrationNumber"] ?? "")
+      .toString();
   final List locations = details["availableLocations"] is List
       ? details["availableLocations"] as List
       : [];

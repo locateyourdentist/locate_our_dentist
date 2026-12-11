@@ -35,8 +35,9 @@ class _SettingsPageWebState extends State<SettingsPageWeb> {
     String? value,
     TextEditingController passwordController,
   ) {
-    if (value == null || value.isEmpty)
+    if (value == null || value.isEmpty) {
       return "Confirm Password cannot be empty";
+    }
     if (value != passwordController.text) return "Passwords do not match";
     return null;
   }
@@ -400,8 +401,9 @@ class _SettingsPageWebState extends State<SettingsPageWeb> {
                                                                   .oldPasswordController,
                                                           validator: (value) {
                                                             if (value == null ||
-                                                                value.isEmpty)
+                                                                value.isEmpty) {
                                                               return "Password cannot be empty";
+                                                            }
                                                             // if (value.length < 6) return "Password must be at least 6 characters";
                                                             return null;
                                                           },

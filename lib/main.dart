@@ -177,7 +177,7 @@ Future<void> setupFCM() async {
 
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
     try {
-      if (!kIsWeb && Platform.isIOS) {
+      if (!kIsWeb && (Platform.isIOS || Platform.isMacOS)) {
         final apnsToken = await messaging.getAPNSToken();
         if (apnsToken == null) {
           print(

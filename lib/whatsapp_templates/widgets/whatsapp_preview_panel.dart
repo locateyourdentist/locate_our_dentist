@@ -45,7 +45,9 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
       builder: (context, _) {
         final ctrl = widget.controller;
         final t = ctrl.current;
-        final chatBg = darkMode ? const Color(0xFF0B141A) : const Color(0xFFECE5DD);
+        final chatBg = darkMode
+            ? const Color(0xFF0B141A)
+            : const Color(0xFFECE5DD);
         final bubbleColor = darkMode ? const Color(0xFF202C33) : Colors.white;
         final textColor = darkMode ? Colors.white70 : AppColors.textPrimary;
 
@@ -58,10 +60,14 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
                 Text('Live Preview', style: AppTextStyles.subtitle(context)),
                 Row(
                   children: [
-                    Icon(darkMode ? Icons.dark_mode : Icons.light_mode, size: 16, color: AppColors.textSecondary),
+                    Icon(
+                      darkMode ? Icons.dark_mode : Icons.light_mode,
+                      size: 16,
+                      color: AppColors.textSecondary,
+                    ),
                     Switch(
                       value: darkMode,
-                      activeColor: AppColors.primary,
+                      activeThumbColor: AppColors.primary,
                       onChanged: (v) => setState(() => darkMode = v),
                     ),
                   ],
@@ -80,24 +86,39 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
                 children: [
                   Container(
                     color: const Color(0xFF075E54),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
                     child: Row(
                       children: [
                         const CircleAvatar(
                           radius: 16,
                           backgroundColor: Colors.white24,
-                          child: Icon(Icons.storefront, color: Colors.white, size: 18),
+                          child: Icon(
+                            Icons.storefront,
+                            color: Colors.white,
+                            size: 18,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             'Locate Your Dentist',
-                            style: AppTextStyles.body(context, color: Colors.white, fontWeight: FontWeight.w600),
+                            style: AppTextStyles.body(
+                              context,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                         const Icon(Icons.call, color: Colors.white70, size: 18),
                         const SizedBox(width: 12),
-                        const Icon(Icons.more_vert, color: Colors.white70, size: 18),
+                        const Icon(
+                          Icons.more_vert,
+                          color: Colors.white70,
+                          size: 18,
+                        ),
                       ],
                     ),
                   ),
@@ -112,7 +133,11 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
                             color: bubbleColor,
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: const [
-                              BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2)),
+                              BoxShadow(
+                                color: Colors.black12,
+                                blurRadius: 4,
+                                offset: Offset(0, 2),
+                              ),
                             ],
                           ),
                           child: Column(
@@ -124,7 +149,10 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Text(
                                     _withSampleValues(t.body),
-                                    style: AppTextStyles.caption(context, color: textColor),
+                                    style: AppTextStyles.caption(
+                                      context,
+                                      color: textColor,
+                                    ),
                                   ),
                                 ),
                               if (t.footer != null && t.footer!.isNotEmpty)
@@ -132,14 +160,23 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Text(
                                     t.footer!,
-                                    style: AppTextStyles.caption(context, color: AppColors.textSecondary),
+                                    style: AppTextStyles.caption(
+                                      context,
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                 ),
                               const Padding(
                                 padding: EdgeInsets.only(top: 6),
                                 child: Align(
                                   alignment: Alignment.centerRight,
-                                  child: Text('12:00 PM', style: TextStyle(fontSize: 9, color: AppColors.textSecondary)),
+                                  child: Text(
+                                    '12:00 PM',
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -160,18 +197,31 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
                                 return InkWell(
                                   onTap: () {},
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(vertical: 10),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 10,
+                                    ),
                                     decoration: const BoxDecoration(
-                                      border: Border(top: BorderSide(color: Colors.black12)),
+                                      border: Border(
+                                        top: BorderSide(color: Colors.black12),
+                                      ),
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        Icon(_buttonIcon(btn.type), size: 15, color: AppColors.secondary),
+                                        Icon(
+                                          _buttonIcon(btn.type),
+                                          size: 15,
+                                          color: AppColors.secondary,
+                                        ),
                                         const SizedBox(width: 6),
                                         Text(
                                           label,
-                                          style: AppTextStyles.caption(context, color: AppColors.secondary, fontWeight: FontWeight.w600),
+                                          style: AppTextStyles.caption(
+                                            context,
+                                            color: AppColors.secondary,
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -193,12 +243,20 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
     );
   }
 
-  Widget _buildHeaderPreview(BuildContext context, WhatsappTemplateModel t, Color textColor) {
+  Widget _buildHeaderPreview(
+    BuildContext context,
+    WhatsappTemplateModel t,
+    Color textColor,
+  ) {
     switch (t.headerType) {
       case 'TEXT':
         return Text(
           t.headerText ?? '',
-          style: AppTextStyles.body(context, color: textColor, fontWeight: FontWeight.w700),
+          style: AppTextStyles.body(
+            context,
+            color: textColor,
+            fontWeight: FontWeight.w700,
+          ),
         );
       case 'IMAGE':
         return ClipRRect(
@@ -217,7 +275,11 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
             height: 120,
             width: double.infinity,
             color: Colors.grey.shade800,
-            child: const Icon(Icons.play_circle_fill, color: Colors.white, size: 32),
+            child: const Icon(
+              Icons.play_circle_fill,
+              color: Colors.white,
+              size: 32,
+            ),
           ),
         );
       case 'DOCUMENT':
@@ -234,7 +296,10 @@ class _WhatsappPreviewPanelState extends State<WhatsappPreviewPanel> {
               Expanded(
                 child: Text(
                   'Document.pdf',
-                  style: AppTextStyles.caption(context, color: AppColors.textPrimary),
+                  style: AppTextStyles.caption(
+                    context,
+                    color: AppColors.textPrimary,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),

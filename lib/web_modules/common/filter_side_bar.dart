@@ -29,6 +29,7 @@ class _FilterSidebarState extends State<FilterSidebar> {
     jobController.getJobCategoryLists("", context);
     _initSelectedStateFromLocation();
   }
+
   Future<void> _initSelectedStateFromLocation() async {
     if (loginController.selectedState != null &&
         loginController.selectedState!.isNotEmpty) {
@@ -118,8 +119,11 @@ class _FilterSidebarState extends State<FilterSidebar> {
                               ],
                               loginController.filterUserType,
                               (val) {
-                               loginController.filterUserType = val;
-                                 Api.userInfo.write('sUserType1', loginController.filterUserType);
+                                loginController.filterUserType = val;
+                                Api.userInfo.write(
+                                  'sUserType1',
+                                  loginController.filterUserType,
+                                );
                                 if (val != 'Dental Consultant') {
                                   loginController.filterSelectedDegree = null;
                                   loginController
@@ -252,8 +256,10 @@ class _FilterSidebarState extends State<FilterSidebar> {
                           _sectionTitle("Location"),
 
                           _dropdown(
-                            "${Api.userInfo.read('state')??""}",
-                            loginController.states.map((e) => e.toString()).toList(),
+                            "${Api.userInfo.read('state') ?? ""}",
+                            loginController.states
+                                .map((e) => e.toString())
+                                .toList(),
                             loginController.selectedState,
                             (val) {
                               loginController.selectedState = val;
@@ -627,7 +633,8 @@ class _FilterSidebarState extends State<FilterSidebar> {
       width: double.infinity,
       child: DropdownButtonFormField<String>(
         isExpanded: true,
-        value: (selectedValue != null && uniqueList.contains(selectedValue))
+        initialValue:
+            (selectedValue != null && uniqueList.contains(selectedValue))
             ? selectedValue
             : null,
 
@@ -704,7 +711,7 @@ class _FilterSidebarState extends State<FilterSidebar> {
 
                 if (Api.userInfo.read('userType') == "superAdmin") {
                   await loginController.getProfileDetails(
-                    await Api.userInfo.read('sUserType1'),
+                    Api.userInfo.read('sUserType1'),
                     //loginController.filterUserType ?? '',
                     loginController.selectedState,
                     loginController.selectedDistricts,

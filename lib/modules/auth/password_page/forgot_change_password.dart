@@ -20,8 +20,9 @@ class _ForgotChangePasswordState extends State<ForgotChangePassword> {
     String? value,
     TextEditingController passwordController,
   ) {
-    if (value == null || value.isEmpty)
+    if (value == null || value.isEmpty) {
       return "Confirm Password cannot be empty";
+    }
     if (value != passwordController.text) return "Passwords do not match";
     return null;
   }

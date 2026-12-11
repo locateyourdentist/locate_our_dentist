@@ -51,7 +51,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 20 : 0,
               offset: const Offset(0, 10),
             ),
@@ -225,7 +227,7 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
           border: Border.all(color: Colors.grey.shade100),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -298,7 +300,7 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
             border: Border.all(color: Colors.grey.shade100),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -328,7 +330,7 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.first.withOpacity(0.12),
+                      color: colors.first.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -577,7 +579,9 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.black.withOpacity(0.05),
+                                        color: Colors.black.withValues(
+                                          alpha: 0.05,
+                                        ),
                                         blurRadius: 10,
                                         offset: const Offset(0, 4),
                                       ),
@@ -588,8 +592,8 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
                                       Container(
                                         padding: const EdgeInsets.all(6),
                                         decoration: BoxDecoration(
-                                          color: AppColors.primary.withOpacity(
-                                            0.1,
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.1,
                                           ),
                                           borderRadius: BorderRadius.circular(
                                             10,
@@ -1166,7 +1170,7 @@ class SuperAdminProfileCard extends StatelessWidget {
     this.onCall,
   });
   bool isBasePlanActive(ProfileModel profile) {
-    final isActive = profile.details?["plan"]?["basePlan"]?["isActive"];
+    final isActive = profile.details["plan"]?["basePlan"]?["isActive"];
     return isActive == true || isActive == "true";
   }
 
@@ -1184,12 +1188,15 @@ class SuperAdminProfileCard extends StatelessWidget {
       orElse: () => "",
     );
     List<String> parts = [];
-    if ((profile.address["state"] ?? "").isNotEmpty)
+    if ((profile.address["state"] ?? "").isNotEmpty) {
       parts.add(profile.address["state"]);
-    if ((profile.address["district"] ?? "").isNotEmpty)
+    }
+    if ((profile.address["district"] ?? "").isNotEmpty) {
       parts.add(profile.address["district"]);
-    if ((profile.address["city"] ?? "").isNotEmpty)
+    }
+    if ((profile.address["city"] ?? "").isNotEmpty) {
       parts.add(profile.address["city"]);
+    }
     String address = parts.join(", ");
     final loginController = Get.put(LoginController());
     return Padding(
@@ -1204,7 +1211,7 @@ class SuperAdminProfileCard extends StatelessWidget {
             border: Border.all(color: Colors.grey.shade100),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 12,
                 offset: const Offset(0, 5),
               ),
@@ -1237,15 +1244,19 @@ class SuperAdminProfileCard extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
                                     colors: [
-                                      AppColors.primary.withOpacity(0.12),
-                                      AppColors.secondary.withOpacity(0.12),
+                                      AppColors.primary.withValues(alpha: 0.12),
+                                      AppColors.secondary.withValues(
+                                        alpha: 0.12,
+                                      ),
                                     ],
                                   ),
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Icon(
                                   Icons.image_outlined,
-                                  color: AppColors.primary.withOpacity(0.6),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.6,
+                                  ),
                                   size: size * 0.08,
                                 ),
                               );
@@ -1301,14 +1312,14 @@ class SuperAdminProfileCard extends StatelessWidget {
                                       (profile.isActive
                                               ? Colors.green
                                               : Colors.redAccent)
-                                          .withOpacity(0.12),
+                                          .withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
                                     color:
                                         (profile.isActive
                                                 ? Colors.green
                                                 : Colors.redAccent)
-                                            .withOpacity(0.4),
+                                            .withValues(alpha: 0.4),
                                   ),
                                 ),
                                 child: Text(
@@ -1339,11 +1350,11 @@ class SuperAdminProfileCard extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.primary.withOpacity(0.08),
+                              color: AppColors.primary.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              "${profile.userType}",
+                              profile.userType,
                               style: AppTextStyles.caption(
                                 context,
                                 color: AppColors.primary,
@@ -1363,7 +1374,7 @@ class SuperAdminProfileCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               if ((planActive == true &&
-                                      profile.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                      profile.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                           true) ||
                                   isAdminUser)
                                 Text(
@@ -1371,7 +1382,7 @@ class SuperAdminProfileCard extends StatelessWidget {
                                   style: AppTextStyles.caption(context),
                                 ),
                               if ((planActive == true &&
-                                      profile.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                      profile.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                           true) ||
                                   isAdminUser)
                                 Text(
@@ -1432,7 +1443,7 @@ class SuperAdminProfileCard extends StatelessWidget {
 
                     const SizedBox(width: 10),
                     if ((planActive == true &&
-                            profile.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                            profile.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                 true) ||
                         isAdminUser)
                       Expanded(
@@ -1666,7 +1677,7 @@ class AdminDashboardWidget extends StatelessWidget {
             label,
             style: AppTextStyles.caption(
               context,
-              color: textColor.withOpacity(0.8),
+              color: textColor.withValues(alpha: 0.8),
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.center,

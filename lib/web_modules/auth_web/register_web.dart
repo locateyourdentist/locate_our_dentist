@@ -126,10 +126,10 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
       await loginController.fetchDistricts(loginController.selectedState!);
     }
     if (loginController.selectedDistrict!.isNotEmpty) {
-      await loginController.fetchTalukas(loginController.selectedDistricts!);
+      await loginController.fetchTalukas(loginController.selectedDistricts);
     }
     if (loginController.selectedTaluka!.isNotEmpty) {
-      await loginController.fetchVillages(loginController.selectedTalukas!);
+      await loginController.fetchVillages(loginController.selectedTalukas);
     }
 
     loginController.update();
@@ -175,9 +175,10 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
     await loginController.fetchStates();
     if (loginController.userData.isNotEmpty) {
       await setProfileData(loginController.userData.first);
-      await getPlanLimits();
-      if (Api.userInfo.read('token') == null)
+      getPlanLimits();
+      if (Api.userInfo.read('token') == null) {
         loginController.clearProfileData();
+      }
       _syncSelectedUserTypeKey();
     }
     await jobController.getJobCategoryLists("", context);
@@ -623,34 +624,44 @@ class _RegisterWebPageState extends State<RegisterWebPage> {
     final isNewRegistration =
         Api.userInfo.read('token') == null || Get.arguments?['userId'] == "0";
 
-    if (loginController.fullNameController.text.trim().isEmpty)
+    if (loginController.fullNameController.text.trim().isEmpty) {
       missing.add("Full Name");
+    }
     if (loginController.dobController.text.trim().isEmpty) missing.add("DOB");
-    if (loginController.emailController.text.trim().isEmpty)
+    if (loginController.emailController.text.trim().isEmpty) {
       missing.add("Email");
-    if (loginController.mobileController.text.trim().isEmpty)
+    }
+    if (loginController.mobileController.text.trim().isEmpty) {
       missing.add("Mobile");
+    }
     if (isNewRegistration) {
-      if (loginController.passwordController.text.trim().isEmpty)
+      if (loginController.passwordController.text.trim().isEmpty) {
         missing.add("Password");
-      if (loginController.confirmPasswordController.text.trim().isEmpty)
+      }
+      if (loginController.confirmPasswordController.text.trim().isEmpty) {
         missing.add("Confirm Password");
+      }
     }
     if ((loginController.selectedUserType ?? '').isEmpty) {
       missing.add("User Type");
     }
-    if (loginController.addressLine1Controller.text.trim().isEmpty)
+    if (loginController.addressLine1Controller.text.trim().isEmpty) {
       missing.add("Address Line 1");
-    if (loginController.addressLine2Controller.text.trim().isEmpty)
+    }
+    if (loginController.addressLine2Controller.text.trim().isEmpty) {
       missing.add("Address Line 2");
+    }
     if ((loginController.selectedState ?? '').isEmpty) missing.add("State");
-    if ((loginController.selectedDistrict ?? '').isEmpty)
+    if ((loginController.selectedDistrict ?? '').isEmpty) {
       missing.add("District");
-    if ((loginController.selectedTaluka ?? '').isEmpty)
+    }
+    if ((loginController.selectedTaluka ?? '').isEmpty) {
       missing.add("Taluka/Town");
+    }
     if ((loginController.selectedVillage ?? '').isEmpty) missing.add("Area");
-    if (loginController.pinCodeController.text.trim().isEmpty)
+    if (loginController.pinCodeController.text.trim().isEmpty) {
       missing.add("Pin Code");
+    }
 
     return missing;
   }

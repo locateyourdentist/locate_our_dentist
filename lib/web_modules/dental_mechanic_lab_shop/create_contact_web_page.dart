@@ -35,7 +35,8 @@ class _ContactFormWebPageState extends State<ContactFormWebPage> {
   String district = '';
   String city = '';
   final ImagePicker _picker = ImagePicker();
-  final GlobalKey<ScaffoldState> _scaffoldKeyCreateContact = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> _scaffoldKeyCreateContact =
+      GlobalKey<ScaffoldState>();
 
   final int maxFiles = 3;
   String? selectName;
@@ -78,7 +79,7 @@ class _ContactFormWebPageState extends State<ContactFormWebPage> {
     try {
       final List<XFile> selected = await _picker.pickMultiImage();
 
-      if (selected != null && selected.isNotEmpty) {
+      if (selected.isNotEmpty) {
         final limited = selected.take(remaining).toList();
 
         for (final x in limited) {
@@ -175,7 +176,9 @@ class _ContactFormWebPageState extends State<ContactFormWebPage> {
       key: _scaffoldKeyCreateContact,
       backgroundColor: AppColors.white,
       appBar: buildAppBar(),
-      drawer: (isLoggedIn && !isDesktop) ? const Drawer(width: 250, child: AdminSideBar()) : null,
+      drawer: (isLoggedIn && !isDesktop)
+          ? const Drawer(width: 250, child: AdminSideBar())
+          : null,
       body: GetBuilder<LoginController>(
         builder: (controller) {
           return Row(

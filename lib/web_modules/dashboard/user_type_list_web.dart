@@ -16,6 +16,8 @@ import 'package:locate_your_dentist/web_modules/common/filter_side_bar.dart';
 import 'package:excel/excel.dart';
 
 class ModernUserTable extends StatefulWidget {
+  const ModernUserTable({super.key});
+
   @override
   State<ModernUserTable> createState() => _ModernUserTableState();
 }
@@ -417,7 +419,7 @@ class _ModernUserTableState extends State<ModernUserTable> {
             : () async {
                 setState(() => isExporting = true);
                 try {
-                  await generateExcel(filteredProfiles);
+                  generateExcel(filteredProfiles);
                 } finally {
                   setState(() => isExporting = false);
                 }
@@ -458,7 +460,7 @@ class _ModernUserTableState extends State<ModernUserTable> {
     bool isTablet,
   ) {
     bool isBasePlanActive(ProfileModel profile) {
-      final isActive = profile.details?["plan"]?["basePlan"]?["isActive"];
+      final isActive = profile.details["plan"]?["basePlan"]?["isActive"];
       return isActive == true || isActive == "true";
     }
 
@@ -503,6 +505,7 @@ class _ModernUserTableState extends State<ModernUserTable> {
                     //     firstProfile?.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] == true) ||
                     //     isAdminUser)
                     _headerCell("Mobile", 2),
+                    _headerCell("Email", 2),
                     _headerCell("View", 1),
                     if (Api.userInfo.read('userType') == "superAdmin")
                       _headerCell("Status", 1),
@@ -549,7 +552,7 @@ class _ModernUserTableState extends State<ModernUserTable> {
   Widget _buildDataRow(ProfileModel user, int index) {
     final isEven = index % 2 == 0;
     bool isBasePlanActive(ProfileModel profile) {
-      final isActive = profile.details?["plan"]?["basePlan"]?["isActive"];
+      final isActive = profile.details["plan"]?["basePlan"]?["isActive"];
       return isActive == true || isActive == "true";
     }
 
@@ -591,10 +594,24 @@ class _ModernUserTableState extends State<ModernUserTable> {
             child: Center(
               child: Text(
                 (planActive == true &&
-                            user.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                            user.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                 true) ||
                         isAdminUser
                     ? user.mobileNumber
+                    : "-",
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Center(
+              child: Text(
+                (planActive == true &&
+                            user.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                true) ||
+                        isAdminUser
+                    ? user.email
                     : "-",
                 style: const TextStyle(fontSize: 12),
               ),

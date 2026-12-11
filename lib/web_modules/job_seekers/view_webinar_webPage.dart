@@ -99,14 +99,16 @@ class _WebinarViewWebPageState extends State<WebinarViewWebPage> {
       appBar: buildAppBar(context),
       body: GetBuilder<JobController>(
         builder: (controller) {
-          if (controller.isLoading)
+          if (controller.isLoading) {
             return buildShimmerEmptyWidget(width);
-          if (controller.webinar.isEmpty)
+          }
+          if (controller.webinar.isEmpty) {
             return buildEmptyState(
               context,
               message: "No webinar found",
               icon: Icons.video_camera_back_outlined,
             );
+          }
           final webinar = controller.webinar.first;
           return Row(
             children: [

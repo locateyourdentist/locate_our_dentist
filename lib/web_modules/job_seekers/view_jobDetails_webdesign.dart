@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -54,6 +53,7 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
       setState(() {});
     }
   }
+
   @override
   void initState() {
     super.initState();
@@ -64,8 +64,10 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
     );
     WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
   }
+
   Future<void> _refresh() async {
-    final selectJobId = Get.parameters['id'] ?? Api.userInfo.read('selectJobId') ?? "";
+    final selectJobId =
+        Get.parameters['id'] ?? Api.userInfo.read('selectJobId') ?? "";
     await jobController.getJobsById(selectJobId, context);
     await jobController.getAppliedJobsAdmin(selectJobId, context);
     await jobController.getJobSeekersAppliedLists(
@@ -74,6 +76,7 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
     );
     loadJobDescription(jobController.jobDescriptionData);
   }
+
   Widget _networkImageSafe(
     String? url, {
     required double width,
@@ -113,6 +116,7 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -194,33 +198,35 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
                                         ),
                                       if (url.isNotEmpty)
                                         ClipRRect(
-                                        borderRadius: BorderRadius.circular(10),
-                                        child: SizedBox(
-                                          height: screenWidth * 0.15,
-                                          width: double.infinity,
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              if (url.isNotEmpty) {
-                                                try {
-                                                  Get.toNamed(
-                                                    '/viewImagePage',
-                                                    arguments: {"url": url},
-                                                  );
-                                                } catch (_) {}
-                                              }
-                                            },
-                                            child: _networkImageSafe(
-                                              url,
-                                              width: double.infinity,
-                                              height: isDesktop
-                                                  ? screenWidth * 0.15
-                                                  : screenWidth * 0.35,
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                          child: SizedBox(
+                                            height: screenWidth * 0.15,
+                                            width: double.infinity,
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                if (url.isNotEmpty) {
+                                                  try {
+                                                    Get.toNamed(
+                                                      '/viewImagePage',
+                                                      arguments: {"url": url},
+                                                    );
+                                                  } catch (_) {}
+                                                }
+                                              },
+                                              child: _networkImageSafe(
+                                                url,
+                                                width: double.infinity,
+                                                height: isDesktop
+                                                    ? screenWidth * 0.15
+                                                    : screenWidth * 0.35,
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
 
                                       const SizedBox(height: 12),
 
@@ -339,7 +345,8 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
                                                 const SizedBox(width: 6),
                                                 InkWell(
                                                   onTap: () => shareJobPost(
-                                                    jobTitle: job.jobTitle ?? '',
+                                                    jobTitle:
+                                                        job.jobTitle ?? '',
                                                     orgName: job.orgName ?? '',
                                                     jobType: job.jobType,
                                                     salary: job.salary,
@@ -724,20 +731,19 @@ class _ViewJobPageWebState extends State<ViewJobPageWeb> {
                                                         onPressed: isJobApplied
                                                             ? null
                                                             : () async {
-                                                                await jobController
-                                                                    .applyJobsJobSeekers(
-                                                                      job.jobId ??
-                                                                          '',
-                                                                      Api.userInfo.read(
-                                                                            'userId',
-                                                                          ) ??
-                                                                          '',
-                                                                      job.userType ??
-                                                                          '',
-                                                                      job.orgName ??
-                                                                          '',
-                                                                      context,
-                                                                    );
+                                                                await jobController.applyJobsJobSeekers(
+                                                                  job.jobId ??
+                                                                      '',
+                                                                  Api.userInfo.read(
+                                                                        'userId',
+                                                                      ) ??
+                                                                      '',
+                                                                  job.userType ??
+                                                                      '',
+                                                                  job.orgName ??
+                                                                      '',
+                                                                  context,
+                                                                );
                                                                 setState(() {});
                                                               },
                                                         style: ElevatedButton.styleFrom(
@@ -870,11 +876,7 @@ class JobSeekerAppliedCard extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: _buildNetworkImageSafe(
-                imageUrl,
-                130,
-               120,
-              ),
+              child: _buildNetworkImageSafe(imageUrl, 130, 120),
             ),
             SizedBox(width: width * 0.01),
             Expanded(

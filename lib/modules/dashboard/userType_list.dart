@@ -113,14 +113,14 @@ class _userTypeListState extends State<userTypeList> {
   }
 
   @override
-  void iniState() {
+  void initState() {
     super.initState();
     _refresh();
   }
 
   bool isAnyBasePlanActive(List<ProfileModel> profiles) {
     return profiles.any((profile) {
-      final isActive = profile.details?["plan"]?["basePlan"]?["isActive"];
+      final isActive = profile.details["plan"]?["basePlan"]?["isActive"];
       return isActive == true || isActive == "true";
     });
   }
@@ -341,7 +341,7 @@ class _userTypeListState extends State<userTypeList> {
                             borderRadius: BorderRadius.circular(14),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.05),
+                                color: Colors.black.withValues(alpha: 0.05),
                                 blurRadius: 8,
                                 offset: const Offset(0, 3),
                               ),
@@ -375,9 +375,8 @@ class _userTypeListState extends State<userTypeList> {
                                     ),
                                   ),
                                   onSubmitted: (value) async {
-                                    String userType = Api.userInfo.read(
-                                      'sUserType',
-                                    );
+                                    String userType =
+                                        Api.userInfo.read('sUserType') ?? "";
                                     print("ssuser$userType");
                                     String distance =
                                         (loginController.selectedDistance1 ?? 0)
@@ -490,9 +489,11 @@ class _userTypeListState extends State<userTypeList> {
                                               'distance${loginController.selectedDistance}',
                                             );
 
-                                            String userType = Api.userInfo.read(
-                                              'sUserType',
-                                            );
+                                            String userType =
+                                                Api.userInfo.read(
+                                                  'sUserType',
+                                                ) ??
+                                                "";
                                             print("ssuser$userType");
                                             //  filteredProfiles.map((e) => searchController.text.toString());
                                             //   await loginController.getProfileDetails(
@@ -809,13 +810,14 @@ class _userTypeListState extends State<userTypeList> {
                                           ).size.width,
                                           onCall: () async {
                                             if ((planActive == true &&
-                                                    profile.details?["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
+                                                    profile.details["plan"]?["basePlan"]?["details"]?["mobileNumber"] ==
                                                         true) ||
                                                 isAdminUser ||
-                                                userId == editUserId)
+                                                userId == editUserId) {
                                               await launchCall(
                                                 profile.mobileNumber,
                                               );
+                                            }
                                           },
                                         ),
                                       ),

@@ -50,7 +50,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 20 : 0,
               offset: const Offset(0, 10),
             ),
@@ -245,7 +247,7 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withValues(alpha: 0.6),
                     width: 1.5,
                   ),
                 ),
@@ -375,7 +377,7 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                               borderRadius: BorderRadius.circular(18),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withValues(alpha: 0.1),
                                   blurRadius: 14,
                                   offset: const Offset(0, 6),
                                 ),
@@ -387,7 +389,9 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                                 Container(
                                   padding: const EdgeInsets.all(6),
                                   decoration: BoxDecoration(
-                                    color: AppColors.primary.withOpacity(0.1),
+                                    color: AppColors.primary.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: const Icon(
@@ -688,7 +692,9 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                                                   boxShadow: [
                                                     BoxShadow(
                                                       color: Colors.black
-                                                          .withOpacity(0.05),
+                                                          .withValues(
+                                                            alpha: 0.05,
+                                                          ),
                                                       blurRadius: 12,
                                                       offset: const Offset(
                                                         0,
@@ -797,8 +803,9 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                                                                   decoration: BoxDecoration(
                                                                     color: AppColors
                                                                         .primary
-                                                                        .withOpacity(
-                                                                          0.08,
+                                                                        .withValues(
+                                                                          alpha:
+                                                                              0.08,
                                                                         ),
                                                                     borderRadius:
                                                                         BorderRadius.circular(
@@ -1066,7 +1073,9 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
-                                                        .withOpacity(0.05),
+                                                        .withValues(
+                                                          alpha: 0.05,
+                                                        ),
                                                     blurRadius: 12,
                                                     offset: const Offset(0, 5),
                                                   ),
@@ -1095,13 +1104,15 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                                                               colors: [
                                                                 AppColors
                                                                     .primary
-                                                                    .withOpacity(
-                                                                      0.1,
+                                                                    .withValues(
+                                                                      alpha:
+                                                                          0.1,
                                                                     ),
                                                                 AppColors
                                                                     .secondary
-                                                                    .withOpacity(
-                                                                      0.1,
+                                                                    .withValues(
+                                                                      alpha:
+                                                                          0.1,
                                                                     ),
                                                               ],
                                                             ),
@@ -1183,8 +1194,9 @@ class _JobSeekerDashboardState extends State<JobSeekerDashboard> {
                                                                 decoration: BoxDecoration(
                                                                   color: AppColors
                                                                       .primary
-                                                                      .withOpacity(
-                                                                        0.08,
+                                                                      .withValues(
+                                                                        alpha:
+                                                                            0.08,
                                                                       ),
                                                                   borderRadius:
                                                                       BorderRadius.circular(
@@ -1389,7 +1401,7 @@ Widget _buildRowCard({
         border: Border.all(color: Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:locate_your_dentist/api/api.dart';
 import 'package:locate_your_dentist/common_widgets/common-alertdialog.dart';
 import 'package:locate_your_dentist/common_widgets/common_textstyles.dart';
+import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
 import 'package:locate_your_dentist/model/plan_model.dart';
 import 'package:locate_your_dentist/model/addOns_plan_model.dart';
 import 'package:locate_your_dentist/model/jobPlan_model.dart';
@@ -425,8 +426,9 @@ class _ViewPlanWebState extends State<ViewPlanWeb> {
   }
 
   Widget _buildPlanSelector(String userType, BuildContext context, double s) {
-    if (userType == "superAdmin" || userType == "admin")
+    if (userType == "superAdmin" || userType == "admin") {
       return const SizedBox.shrink();
+    }
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -554,7 +556,9 @@ class _ViewPlanWebState extends State<ViewPlanWeb> {
   }
 
   Widget _buildPlanList(List plans, String planType) {
-    if (plans.isEmpty) return const Center(child: Text("No plans available"));
+    if (plans.isEmpty) {
+      return buildEmptyState(context, message: "No plans available");
+    }
     final userType = Api.userInfo.read('userType')?.toString() ?? "";
     final userId = Api.userInfo.read('userId')?.toString() ?? "";
     final scrollController = _planScrollControllers.putIfAbsent(
@@ -700,6 +704,14 @@ class _ViewPlanWebState extends State<ViewPlanWeb> {
                               style: AppTextStyles.caption(
                                 context,
                                 color: Colors.grey,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              planTypeDescription(planType),
+                              style: AppTextStyles.caption(
+                                context,
+                                color: AppColors.black,
                               ),
                             ),
                             const Divider(height: 10),
@@ -1011,11 +1023,13 @@ class PlanDetailsWidget extends StatelessWidget {
   const PlanDetailsWidget({super.key, required this.planList});
   @override
   Widget build(BuildContext context) {
-    if (planList.isEmpty)
+    if (planList.isEmpty) {
       return const Center(child: Text("No plan details found"));
+    }
     final plans = planList.first["details"]?["plan"];
-    if (plans == null)
+    if (plans == null) {
       return const Center(child: Text("No plan data available"));
+    }
 
     final planCards = [
       if (plans["basePlan"] != null)

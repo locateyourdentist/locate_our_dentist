@@ -51,7 +51,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 20 : 0,
               offset: const Offset(0, 10),
             ),
@@ -171,6 +173,7 @@ class _SalePostPageState extends State<SalePostPage> {
   void _removeImage(int index) {
     setState(() => images.removeAt(index));
   }
+
   Future<void> _submitSalePost() async {
     if (!_formKey.currentState!.validate()) return;
     if (selectedUserType == null) {
@@ -211,7 +214,7 @@ class _SalePostPageState extends State<SalePostPage> {
           context,
           title: "Poster Plan Required",
           message:
-          "You need an active poster plan to post a sale listing. Please choose a plan to continue.",
+              "You need an active poster plan to post a sale listing. Please choose a plan to continue.",
           onOkPressed: () {
             Get.toNamed('/viewPlanPage');
           },
@@ -293,7 +296,7 @@ class _SalePostPageState extends State<SalePostPage> {
         border: Border.all(color: Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
@@ -387,7 +390,7 @@ class _SalePostPageState extends State<SalePostPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withOpacity(0.18),
+                          color: Colors.white.withValues(alpha: 0.18),
                         ),
                         child: const Padding(
                           padding: EdgeInsets.all(8.0),
@@ -414,7 +417,7 @@ class _SalePostPageState extends State<SalePostPage> {
                           "Post details for buyers to reach you",
                           style: TextStyle(
                             fontSize: size * 0.03,
-                            color: Colors.white.withOpacity(0.85),
+                            color: Colors.white.withValues(alpha: 0.85),
                           ),
                         ),
                       ],
@@ -463,11 +466,12 @@ class _SalePostPageState extends State<SalePostPage> {
                                             borderRadius: BorderRadius.circular(
                                               14,
                                             ),
-                                            color: AppColors.primary
-                                                .withOpacity(0.06),
+                                            color: AppColors.primary.withValues(
+                                              alpha: 0.06,
+                                            ),
                                             border: Border.all(
                                               color: AppColors.primary
-                                                  .withOpacity(0.25),
+                                                  .withValues(alpha: 0.25),
                                               style: BorderStyle.solid,
                                             ),
                                           ),
@@ -615,7 +619,7 @@ class _SalePostPageState extends State<SalePostPage> {
                                       ),
                                       Switch(
                                         value: negotiable,
-                                        activeColor: AppColors.primary,
+                                        activeThumbColor: AppColors.primary,
                                         onChanged: (val) =>
                                             setState(() => negotiable = val),
                                       ),
@@ -674,7 +678,7 @@ class _SalePostPageState extends State<SalePostPage> {
                             borderRadius: BorderRadius.circular(14),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primary.withOpacity(0.3),
+                                color: AppColors.primary.withValues(alpha: 0.3),
                                 blurRadius: 16,
                                 offset: const Offset(0, 8),
                               ),

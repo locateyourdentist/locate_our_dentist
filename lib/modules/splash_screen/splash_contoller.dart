@@ -1,12 +1,9 @@
 import 'dart:io';
-import 'dart:ui';
-import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:locate_your_dentist/api/api.dart';
 import 'package:locate_your_dentist/common_widgets/common_widget_all.dart';
-import 'package:locate_your_dentist/modules/auth/login_screen/login_controller.dart';
 import 'package:new_version_plus/new_version_plus.dart';
 import '../../common_widgets/common-alertdialog.dart';
 import '../auth/login_screen/service_locations.dart';
@@ -121,8 +118,8 @@ class SplashController extends GetxController
 
     if (token == null || token.isEmpty) {
       platform != "Web"
-          ? Get.offAllNamed("/")
-          : Get.offAllNamed("/welcomeEntryPage");
+          ? Get.offAllNamed("/patientDashboard")
+          : Get.offAllNamed("/landingPage");
     } else {
       String? userType = Api.userInfo.read('userType');
       platform == "Web"

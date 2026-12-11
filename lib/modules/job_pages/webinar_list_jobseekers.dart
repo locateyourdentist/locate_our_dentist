@@ -163,8 +163,10 @@ class _WebinarCardState extends State<WebinarCard> {
 
                                     ElevatedButton(
                                       onPressed: () async {
-                                        if (fromDate == null || toDate == null)
+                                        if (fromDate == null ||
+                                            toDate == null) {
                                           return;
+                                        }
 
                                         final from = DateFormat(
                                           'yyyy-MM-dd',
@@ -307,8 +309,9 @@ class _WebinarCardState extends State<WebinarCard> {
 
                                   ElevatedButton(
                                     onPressed: () async {
-                                      if (fromDate == null || toDate == null)
+                                      if (fromDate == null || toDate == null) {
                                         return;
+                                      }
 
                                       final from = DateFormat(
                                         'yyyy-MM-dd',

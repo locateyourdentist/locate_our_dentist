@@ -429,8 +429,8 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             hint: "Job Title",
                             icon: Icons.title,
                             controller: loginController.jobTitleController,
-                            fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            fillColor: Colors.white,
+                            borderColor: AppColors.primaryLight2,
                           ),
                           SizedBox(height: size * 0.03),
                           // CustomTextField(
@@ -488,7 +488,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             hint: "Select JobType",
                             //icon: Icons.timelapse,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                             items: const ["Full Time", "Part Time", "Remote"],
                             //selectedValue: loginController.selectedJobType,
                             selectedValue:
@@ -564,7 +564,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "Start Hour",
                                   // icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "1",
                                     "2",
@@ -608,7 +608,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                 child: CustomDropdownField(
                                   hint: "Start Minutes",
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "00",
                                     "05",
@@ -653,7 +653,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "AM/PM",
                                   // icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const ["am", "pm"],
                                   selectedValue:
                                       ([
@@ -690,7 +690,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "End Hour",
                                   // icon: Icons.timelapse,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "1",
                                     "2",
@@ -735,7 +735,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "End Minutes",
                                   //icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "00",
                                     "05",
@@ -780,7 +780,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "AM/PM",
                                   // icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const ["am", "pm"],
                                   selectedValue:
                                       ([
@@ -804,7 +804,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             hint: "Select Salary(Per Month)",
                             //icon: Icons.monetization_on,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                             items: const [
                               "8,000 - 10,000",
                               "10,000 - 15,000",
@@ -854,7 +854,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             controller:
                                 loginController.qualificationJobController,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                             maxLines: 3,
                           ),
                           SizedBox(height: size * 0.04),
@@ -862,7 +862,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             hint: "Select Experience",
                             // icon: Icons.place,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                             items: const [
                               "Fresher",
                               "1 Year",
@@ -1006,7 +1006,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                     print(
                                       "selectedExperience = ${loginController.selectedExperience.toString()}",
                                     );
-                                  //  print("name = ${loginController.typeNameController.text.toString()}",);
+                                    //  print("name = ${loginController.typeNameController.text.toString()}",);
                                     print(
                                       "CERTIFICATES = ${loginController.certificates}",
                                     );
@@ -1199,7 +1199,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             controller:
                                 loginController.webinarTitleJobController,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                           ),
                           SizedBox(height: size * 0.03),
                           Column(
@@ -1257,7 +1257,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             hint: "Webinar Date",
                             controller: loginController.webinarDateController,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                             readOnly: true,
                             onTap: () async {
                               DateTime? pickedDate = await showDatePicker(
@@ -1281,7 +1281,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                             maxLines: 2,
                             controller: loginController.webinarLinkController,
                             fillColor: AppColors.white,
-                            borderColor: AppColors.grey,
+                            borderColor: AppColors.primaryLight2,
                           ),
                           SizedBox(height: size * 0.03),
                           Align(
@@ -1318,7 +1318,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "Start Hour",
                                   // icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "1",
                                     "2",
@@ -1362,7 +1362,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                 child: CustomDropdownField(
                                   hint: "Start Minutes",
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "00",
                                     "05",
@@ -1407,7 +1407,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "AM/PM",
                                   // icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const ["am", "pm"],
                                   selectedValue:
                                       ([
@@ -1448,7 +1448,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "End Hour",
                                   // icon: Icons.timelapse,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "1",
                                     "2",
@@ -1493,7 +1493,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "End Minutes",
                                   //icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const [
                                     "00",
                                     "05",
@@ -1538,7 +1538,7 @@ class _CreateJobPostState extends State<CreateJobPost> {
                                   hint: "AM/PM",
                                   // icon: Icons.place,
                                   fillColor: AppColors.white,
-                                  borderColor: AppColors.grey,
+                                  borderColor: AppColors.primaryLight2,
                                   items: const ["am", "pm"],
                                   selectedValue:
                                       ([

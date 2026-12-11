@@ -45,7 +45,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 20 : 0,
               offset: const Offset(0, 10),
             ),
@@ -78,9 +80,8 @@ class _SalePostRow {
     required this.mobileNumber,
     required this.postedAgo,
     required this.imageAsset,
-    this.pickedImages = const [],
     this.imageUrls = const [],
-  });
+  }) : pickedImages = const [];
 }
 
 String _timeAgo(DateTime date) {
@@ -244,7 +245,7 @@ class _SalePostListPageState extends State<SalePostListPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withOpacity(0.18),
+                          color: Colors.white.withValues(alpha: 0.18),
                         ),
                         child: const Padding(
                           padding: EdgeInsets.all(8.0),
@@ -271,7 +272,7 @@ class _SalePostListPageState extends State<SalePostListPage> {
                           "${posts.length} item(s) for sale",
                           style: TextStyle(
                             fontSize: size * 0.03,
-                            color: Colors.white.withOpacity(0.85),
+                            color: Colors.white.withValues(alpha: 0.85),
                           ),
                         ),
                       ],
@@ -285,7 +286,7 @@ class _SalePostListPageState extends State<SalePostListPage> {
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.18),
+                          color: Colors.white.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Icon(Icons.add, color: Colors.white),
@@ -307,7 +308,7 @@ class _SalePostListPageState extends State<SalePostListPage> {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.06),
+                      color: Colors.black.withValues(alpha: 0.06),
                       blurRadius: 12,
                       offset: const Offset(0, 5),
                     ),
@@ -377,7 +378,7 @@ class _SalePostListPageState extends State<SalePostListPage> {
                                 border: Border.all(color: Colors.grey.shade100),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
+                                    color: Colors.black.withValues(alpha: 0.05),
                                     blurRadius: 12,
                                     offset: const Offset(0, 5),
                                   ),
@@ -394,8 +395,8 @@ class _SalePostListPageState extends State<SalePostListPage> {
                                           vertical: 3,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: AppColors.primary.withOpacity(
-                                            0.08,
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.08,
                                           ),
                                           borderRadius: BorderRadius.circular(
                                             8,
@@ -546,8 +547,9 @@ class _SalePostListPageState extends State<SalePostListPage> {
                                                             progress,
                                                           ) {
                                                             if (progress ==
-                                                                null)
+                                                                null) {
                                                               return child;
+                                                            }
                                                             return Container(
                                                               width: 96,
                                                               height: 96,
@@ -651,8 +653,8 @@ class _SalePostListPageState extends State<SalePostListPage> {
                                             vertical: 2,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: Colors.green.withOpacity(
-                                              0.1,
+                                            color: Colors.green.withValues(
+                                              alpha: 0.1,
                                             ),
                                             borderRadius: BorderRadius.circular(
                                               20,

@@ -50,7 +50,9 @@ class _HoverLiftState extends State<_HoverLift> {
           borderRadius: widget.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(_hovering ? 0.18 : 0.0),
+              color: AppColors.primary.withValues(
+                alpha: _hovering ? 0.18 : 0.0,
+              ),
               blurRadius: _hovering ? 20 : 0,
               offset: const Offset(0, 10),
             ),
@@ -130,6 +132,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
         return Icons.category_rounded;
     }
   }
+
   @override
   void initState() {
     super.initState();
@@ -286,7 +289,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
           border: Border.all(color: Colors.grey.shade100),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -349,7 +352,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -383,7 +386,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withOpacity(0.3),
+                color: AppColors.primary.withValues(alpha: 0.3),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               ),
@@ -394,7 +397,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.18),
+                  color: Colors.white.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Icon(
@@ -421,7 +424,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                       "Hire staff & host learning sessions",
                       style: AppTextStyles.caption(
                         context,
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withValues(alpha: 0.85),
                       ),
                     ),
                   ],
@@ -430,7 +433,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.18),
+                  color: Colors.white.withValues(alpha: 0.18),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -460,7 +463,7 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
             border: Border.all(color: Colors.grey.shade100),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -549,8 +552,8 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.primary.withOpacity(
-                                        0.25,
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.25,
                                       ),
                                       blurRadius: 16,
                                       offset: const Offset(0, 8),
@@ -566,7 +569,9 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                       child: Container(
                                         padding: const EdgeInsets.all(10),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.18),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.18,
+                                          ),
                                           shape: BoxShape.circle,
                                         ),
                                         child: const Icon(
@@ -580,7 +585,9 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                     Container(
                                       padding: const EdgeInsets.all(10),
                                       decoration: BoxDecoration(
-                                        color: Colors.white.withOpacity(0.18),
+                                        color: Colors.white.withValues(
+                                          alpha: 0.18,
+                                        ),
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Icon(
@@ -599,8 +606,8 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                             "Welcome back",
                                             style: AppTextStyles.caption(
                                               context,
-                                              color: Colors.white.withOpacity(
-                                                0.85,
+                                              color: Colors.white.withValues(
+                                                alpha: 0.85,
                                               ),
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -662,7 +669,9 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                       borderRadius: BorderRadius.circular(18),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
+                                          color: Colors.black.withValues(
+                                            alpha: 0.1,
+                                          ),
                                           blurRadius: 14,
                                           offset: const Offset(0, 6),
                                         ),
@@ -674,8 +683,9 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                         Container(
                                           padding: const EdgeInsets.all(6),
                                           decoration: BoxDecoration(
-                                            color: AppColors.primary
-                                                .withOpacity(0.1),
+                                            color: AppColors.primary.withValues(
+                                              alpha: 0.1,
+                                            ),
                                             borderRadius: BorderRadius.circular(
                                               10,
                                             ),
@@ -907,8 +917,8 @@ class _DentalClinicDashboardState extends State<DentalClinicDashboard> {
                                           color: Colors.grey.shade100,
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(
-                                                0.05,
+                                              color: Colors.black.withValues(
+                                                alpha: 0.05,
                                               ),
                                               blurRadius: 8,
                                               offset: const Offset(0, 3),
@@ -1263,7 +1273,7 @@ class JobCard extends StatelessWidget {
               border: Border.all(color: Colors.grey.shade100),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 12,
                   offset: const Offset(0, 5),
                 ),
@@ -1355,7 +1365,7 @@ class JobCard extends StatelessWidget {
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.green.withOpacity(0.1),
+                                color: Colors.green.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -1418,10 +1428,10 @@ class JobCard extends StatelessWidget {
                               const Spacer(),
                               Container(
                                 decoration: BoxDecoration(
-                                  color: statusColor.withOpacity(0.15),
+                                  color: statusColor.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
-                                    color: statusColor.withOpacity(0.4),
+                                    color: statusColor.withValues(alpha: 0.4),
                                   ),
                                 ),
                                 padding: const EdgeInsets.symmetric(

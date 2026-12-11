@@ -43,13 +43,16 @@ class _UploadImagesWebState extends State<UploadImagesWeb> {
 
   String _formatAddress(Map<String, dynamic>? address) {
     if (address == null) return "";
-    final parts = [
-      address['addressLine1'],
-      address['area'],
-      address['city'],
-      address['district'],
-      address['state'],
-    ].where((e) => e != null && e.toString().trim().isNotEmpty).map((e) => e.toString());
+    final parts =
+        [
+              address['addressLine1'],
+              address['area'],
+              address['city'],
+              address['district'],
+              address['state'],
+            ]
+            .where((e) => e != null && e.toString().trim().isNotEmpty)
+            .map((e) => e.toString());
     return parts.join(', ');
   }
 
@@ -114,8 +117,7 @@ class _UploadImagesWebState extends State<UploadImagesWeb> {
       Get.snackbar("No Users", "No users found for the selected user type");
       return null;
     }
-    String? tempSelected =
-        users.any((u) => u.userId == selectedTargetUserId)
+    String? tempSelected = users.any((u) => u.userId == selectedTargetUserId)
         ? selectedTargetUserId
         : null;
 
@@ -172,7 +174,10 @@ class _UploadImagesWebState extends State<UploadImagesWeb> {
                   onPressed: () => Navigator.of(context).pop(),
                   child: Text(
                     "Cancel",
-                    style: AppTextStyles.caption(context, color: AppColors.grey),
+                    style: AppTextStyles.caption(
+                      context,
+                      color: AppColors.grey,
+                    ),
                   ),
                 ),
                 ElevatedButton(
@@ -187,7 +192,10 @@ class _UploadImagesWebState extends State<UploadImagesWeb> {
                       : () => Navigator.of(context).pop(tempSelected),
                   child: Text(
                     "Continue",
-                    style: AppTextStyles.caption(context, color: AppColors.white),
+                    style: AppTextStyles.caption(
+                      context,
+                      color: AppColors.white,
+                    ),
                   ),
                 ),
               ],
@@ -208,34 +216,34 @@ class _UploadImagesWebState extends State<UploadImagesWeb> {
     }
     final bool isSuperAdmin = Api.userInfo.read('userType') == 'superAdmin';
     String? targetUserId = Api.userInfo.read('userId')?.toString() ?? "";
-if (!isSuperAdmin) {
-  if (!isBasePlanActive) {
-    showSuccessDialog(
-      context,
-      title: "Alert",
-      message: "Oops! Base plan not Activated.please activate base plan..",
-      onOkPressed: () {},
-    );
-    return;
-  }
+    if (!isSuperAdmin) {
+      if (!isBasePlanActive) {
+        showSuccessDialog(
+          context,
+          title: "Alert",
+          message: "Oops! Base plan not Activated.please activate base plan..",
+          onOkPressed: () {},
+        );
+        return;
+      }
 
-  if (!isPosterPlanActive) {
-    showSuccessDialog(
-      context,
-      title: "Poster Plan Required",
-      message:
-      "You need an active poster plan to post scrolling ads. Please choose a plan to continue.",
-      onOkPressed: () {
-        Get.toNamed('/viewPlanPageWeb');
-      },
-    );
-    return;
-  }
-} else {
-  targetUserId = await _pickTargetUserDialog(context);
-  if (targetUserId == null || targetUserId.isEmpty) return;
-  selectedTargetUserId = targetUserId;
-}
+      if (!isPosterPlanActive) {
+        showSuccessDialog(
+          context,
+          title: "Poster Plan Required",
+          message:
+              "You need an active poster plan to post scrolling ads. Please choose a plan to continue.",
+          onOkPressed: () {
+            Get.toNamed('/viewPlanPageWeb');
+          },
+        );
+        return;
+      }
+    } else {
+      targetUserId = await _pickTargetUserDialog(context);
+      if (targetUserId == null || targetUserId.isEmpty) return;
+      selectedTargetUserId = targetUserId;
+    }
 
     if (!context.mounted) return;
     final List<XFile> pickedImages = await picker.pickMultiImage();
@@ -266,7 +274,6 @@ if (!isSuperAdmin) {
   Map<String, dynamic>? getSafePosterPlan(PlanController controller) {
     if (controller.checkPlanList.isEmpty) return null;
     final data = controller.checkPlanList.first;
-    if (data is! Map<String, dynamic>) return null;
     return data["details"]?["plan"]?["posterPlan"];
   }
 
@@ -661,8 +668,7 @@ if (!isSuperAdmin) {
                                 storedUserType.toLowerCase() == 'superadmin';
                             String currentUserId = isSuperAdmin
                                 ? (image.userId ?? "")
-                                : Api.userInfo.read('userId')?.toString() ??
-                                      "";
+                                : Api.userInfo.read('userId')?.toString() ?? "";
                             String targetUserType = isSuperAdmin
                                 ? (controller.selectedUserType ??
                                       "Dental Clinic")

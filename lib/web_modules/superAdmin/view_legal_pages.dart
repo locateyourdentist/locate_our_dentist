@@ -83,7 +83,8 @@ class _LegalPagesWebViewState extends State<LegalPagesWebView> {
     try {
       List<Map<String, dynamic>> delta = [];
 
-      final bool isEmpty = data == null ||
+      final bool isEmpty =
+          data == null ||
           (data is String && data.trim().isEmpty) ||
           (data is List && data.isEmpty);
 
@@ -199,7 +200,7 @@ class _LegalPagesWebViewState extends State<LegalPagesWebView> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primary.withOpacity(0.25),
+                        color: AppColors.primary.withValues(alpha: 0.25),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
@@ -227,7 +228,7 @@ class _LegalPagesWebViewState extends State<LegalPagesWebView> {
                             Container(
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.16),
+                                color: Colors.white.withValues(alpha: 0.16),
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(
@@ -241,7 +242,7 @@ class _LegalPagesWebViewState extends State<LegalPagesWebView> {
                               "Legal & Policies",
                               style: AppTextStyles.caption(
                                 context,
-                                color: Colors.white.withOpacity(0.8),
+                                color: Colors.white.withValues(alpha: 0.8),
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -268,48 +269,50 @@ class _LegalPagesWebViewState extends State<LegalPagesWebView> {
                         Center(
                           child: _RevealIn(
                             child: Container(
-                            constraints: const BoxConstraints(maxWidth: 1100),
-                            width: double.infinity,
-                            margin: const EdgeInsets.symmetric(horizontal: 20),
-                            padding: EdgeInsets.symmetric(
-                              vertical: isDesktop ? 44 : 26,
-                              horizontal: isDesktop ? 50 : 22,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(color: Colors.grey.shade100),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 24,
-                                  offset: const Offset(0, 10),
-                                ),
-                              ],
-                            ),
-                            child: SizedBox(
+                              constraints: const BoxConstraints(maxWidth: 1100),
                               width: double.infinity,
-                              child: KeyedSubtree(
-                                key: ValueKey(selectedTitle),
-                                child: IgnorePointer(
-                                  child: QuillEditor(
-                                    controller: controller,
-                                    scrollController: _scrollController,
-                                    focusNode: focusNode,
-                                    config: const QuillEditorConfig(
-                                      showCursor: false,
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                vertical: isDesktop ? 44 : 26,
+                                horizontal: isDesktop ? 50 : 22,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(color: Colors.grey.shade100),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.05),
+                                    blurRadius: 24,
+                                    offset: const Offset(0, 10),
+                                  ),
+                                ],
+                              ),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: KeyedSubtree(
+                                  key: ValueKey(selectedTitle),
+                                  child: IgnorePointer(
+                                    child: QuillEditor(
+                                      controller: controller,
+                                      scrollController: _scrollController,
+                                      focusNode: focusNode,
+                                      config: const QuillEditorConfig(
+                                        showCursor: false,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
                             ),
                           ),
                         ),
 
                         const SizedBox(height: 60),
 
-                      //  if (!isLoggedIn) const CommonFooter(),
+                        //  if (!isLoggedIn) const CommonFooter(),
                       ],
                     ),
                   ),
@@ -319,7 +322,7 @@ class _LegalPagesWebViewState extends State<LegalPagesWebView> {
           ),
         ],
       ),
-    //  bottomNavigationBar: !isLoggedIn ?SizedBox(height:isDesktop?320:150,child: const CommonFooter()):SizedBox(),
+      //  bottomNavigationBar: !isLoggedIn ?SizedBox(height:isDesktop?320:150,child: const CommonFooter()):SizedBox(),
     );
   }
 }

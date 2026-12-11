@@ -44,7 +44,9 @@ class TemplateCard extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       margin: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
-        color: selected ? AppColors.primaryLight : Colors.white.withOpacity(0.85),
+        color: selected
+            ? AppColors.primaryLight
+            : Colors.white.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: selected ? AppColors.primary : Colors.black12,
@@ -92,14 +94,21 @@ class TemplateCard extends StatelessWidget {
                           _tag(context, template.category),
                           _tag(context, template.language),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
-                              color: color.withOpacity(0.15),
+                              color: color.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
                               template.status.toUpperCase(),
-                              style: AppTextStyles.caption(context, color: color, fontWeight: FontWeight.w700),
+                              style: AppTextStyles.caption(
+                                context,
+                                color: color,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ],
@@ -107,13 +116,19 @@ class TemplateCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         'Updated ${template.updatedDate != null ? dateFmt.format(template.updatedDate!) : '-'}',
-                        style: AppTextStyles.caption(context, color: AppColors.textSecondary),
+                        style: AppTextStyles.caption(
+                          context,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 PopupMenuButton<String>(
-                  icon: const Icon(Icons.more_vert, color: AppColors.textSecondary),
+                  icon: const Icon(
+                    Icons.more_vert,
+                    color: AppColors.textSecondary,
+                  ),
                   onSelected: (value) {
                     switch (value) {
                       case 'edit':
@@ -152,7 +167,10 @@ class TemplateCard extends StatelessWidget {
         color: AppColors.background,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(text, style: AppTextStyles.caption(context, color: AppColors.textPrimary)),
+      child: Text(
+        text,
+        style: AppTextStyles.caption(context, color: AppColors.textPrimary),
+      ),
     );
   }
 }

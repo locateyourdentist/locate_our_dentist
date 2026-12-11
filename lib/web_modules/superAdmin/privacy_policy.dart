@@ -41,8 +41,7 @@ class PrivacyPolicyPagesWebView extends StatefulWidget {
       _PrivacyPolicyPagesWebViewState();
 }
 
-class _PrivacyPolicyPagesWebViewState
-    extends State<PrivacyPolicyPagesWebView> {
+class _PrivacyPolicyPagesWebViewState extends State<PrivacyPolicyPagesWebView> {
   final ServiceController serviceController = Get.put(ServiceController());
   final GlobalKey<ScaffoldState> _scaffoldKeyLegal = GlobalKey<ScaffoldState>();
   final ScrollController _scrollController = ScrollController();
@@ -70,7 +69,8 @@ class _PrivacyPolicyPagesWebViewState
     try {
       List<Map<String, dynamic>> delta = [];
 
-      final bool isEmpty = data == null ||
+      final bool isEmpty =
+          data == null ||
           (data is String && data.trim().isEmpty) ||
           (data is List && data.isEmpty);
 
@@ -154,7 +154,13 @@ class _PrivacyPolicyPagesWebViewState
           Expanded(
             child: Column(
               children: [
-                _buildHeader(context, isDesktop, isMobile, isLoggedIn, canGoBack),
+                _buildHeader(
+                  context,
+                  isDesktop,
+                  isMobile,
+                  isLoggedIn,
+                  canGoBack,
+                ),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: EdgeInsets.symmetric(
@@ -166,7 +172,9 @@ class _PrivacyPolicyPagesWebViewState
                         constraints: const BoxConstraints(maxWidth: 780),
                         child: isLoading
                             ? _buildLoadingState(context)
-                            : _RevealIn(child: _buildContentCard(context, isMobile)),
+                            : _RevealIn(
+                                child: _buildContentCard(context, isMobile),
+                              ),
                       ),
                     ),
                   ),
@@ -221,7 +229,7 @@ class _PrivacyPolicyPagesWebViewState
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.08),
+                    color: AppColors.primary.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Icon(
@@ -275,7 +283,10 @@ class _PrivacyPolicyPagesWebViewState
             const SizedBox(height: 16),
             Text(
               "Loading policy...",
-              style: AppTextStyles.caption(context, color: AppColors.textSecondary),
+              style: AppTextStyles.caption(
+                context,
+                color: AppColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -296,7 +307,7 @@ class _PrivacyPolicyPagesWebViewState
         border: Border.all(color: const Color(0xFFECEEF2)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),

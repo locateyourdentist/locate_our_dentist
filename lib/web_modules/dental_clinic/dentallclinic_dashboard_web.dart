@@ -509,8 +509,9 @@ class _DentalClinicDashboardWebPageState
     String Function(List<Map<String, dynamic>>?) getPlainText,
   ) {
     if (controller.isLoading) return _shimmerGrid(context);
-    if (jobController.jobList.isEmpty)
+    if (jobController.jobList.isEmpty) {
       return _buildEmptyStateWithShimmer(context);
+    }
     return AnimationLimiter(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -584,8 +585,9 @@ class _DentalClinicDashboardWebPageState
     String Function(List<Map<String, dynamic>>?) getPlainText,
   ) {
     if (controller.isLoading) return _shimmerGrid(context);
-    if (jobController.webinarList.isEmpty)
+    if (jobController.webinarList.isEmpty) {
       return _buildEmptyStateWithShimmer(context);
+    }
     return AnimationLimiter(
       child: LayoutBuilder(
         builder: (context, constraints) {

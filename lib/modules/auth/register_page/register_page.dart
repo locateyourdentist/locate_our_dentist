@@ -153,8 +153,9 @@ class _RegisterPageState extends State<RegisterPage> {
     String? value,
     TextEditingController passwordController,
   ) {
-    if (value == null || value.isEmpty)
+    if (value == null || value.isEmpty) {
       return "Confirm Password cannot be empty";
+    }
     if (value != passwordController.text) return "Passwords do not match";
     //if(passwordController.text.length>6) return "Password length must be 6 characters";
     return null;
@@ -284,8 +285,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
     if (Platform.isAndroid || Platform.isIOS || Platform.isWindows) {
       try {
-        final List<XFile>? selectedCertificates = await _picker
-            .pickMultiImage();
+        final List<XFile> selectedCertificates = await _picker.pickMultiImage();
         if (selectedCertificates != null) {
           int currentCount = loginController.certificates.length;
           int remainingSlots = 3 - currentCount;
@@ -332,7 +332,7 @@ class _RegisterPageState extends State<RegisterPage> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.primaryLight.withOpacity(0.35),
+        color: AppColors.primaryLight.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.primaryLight2, width: 1.2),
       ),
@@ -814,7 +814,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 //     });
                                 //   },
                                 // ),
-                                if (userType != 'superAdmin')
+                                if (userType == 'superAdmin')
                                   CustomDropdownField(
                                     hint: "User Type",
                                     fillColor: Colors.white,
@@ -857,7 +857,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                       CustomTextField(
                                         hint:
                                             loginController.selectedUserType ==
-                                                'Dental Shop'
+                                                'Job Seekers'
                                             ? "College Name"
                                             : "${loginController.selectedUserType?.split(' ').sublist(1).join(' ')} Name",
                                         fillColor: Colors.white,
@@ -1200,7 +1200,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                       GetBuilder<JobController>(
                                         builder: (jobController) {
                                           final List<MultiSelectItem<String>>
-                                          categoryItems = jobController!
+                                          categoryItems = jobController
                                               .jobCategoryAdmin
                                               .map(
                                                 (e) => MultiSelectItem<String>(

@@ -1,6 +1,7 @@
 class AppConstants {
   static const baseUrl = 'https://locateyourdentist.onrender.com/';
-  static const razorPayKey = 'rzp_live_TXtm0JoNVwGIdZ'
+  static const razorPayKey =
+      'rzp_live_TXtm0JoNVwGIdZ'
       '';
   //'rzp_test_RzNhGYRP9d54Ca';
   static const webFireBaseVAPID_KEY =

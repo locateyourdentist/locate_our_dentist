@@ -172,7 +172,7 @@ class _AddProductWebPageState extends State<AddProductWebPage> {
     try {
       final List<XFile> selected = await _picker.pickMultiImage();
 
-      if (selected != null && selected.isNotEmpty) {
+      if (selected.isNotEmpty) {
         final limited = selected.take(remaining).toList();
 
         for (final x in limited) {

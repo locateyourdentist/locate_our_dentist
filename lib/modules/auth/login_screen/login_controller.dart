@@ -1209,7 +1209,7 @@ class LoginController extends GetxController {
           selectedDistrict = user.address["district"] ?? "";
         }
         if (selectedDistrict != null && selectedDistrict!.isNotEmpty) {
-          await fetchTalukas(selectedDistricts!);
+          await fetchTalukas(selectedDistricts);
           selectedTaluka = user.address["city"] ?? "";
         }
         if (selectedTaluka != null && selectedTaluka!.isNotEmpty) {
@@ -1520,7 +1520,7 @@ class LoginController extends GetxController {
         clearProfileData();
         update();
         if (userId != "0") {
-          List<String> _parseList(dynamic value) {
+          List<String> parseList(dynamic value) {
             if (value == null) return [];
             if (value is List) return value.map((e) => e.toString()).toList();
             if (value is String && value.isNotEmpty) return [value];
@@ -1536,10 +1536,10 @@ class LoginController extends GetxController {
               isVideo: url.toLowerCase().endsWith(".mp4"),
             );
           }).toList();
-          logoImage = _parseList(
+          logoImage = parseList(
             updatedUser.logoImages,
           ).map((e) => e.replaceAll("\\", "/")).toList();
-          editCertificates = _parseList(
+          editCertificates = parseList(
             updatedUser.certificates,
           ).map((e) => AppImage(url: e.replaceAll("\\", "/"))).toList();
           logoImages.clear();

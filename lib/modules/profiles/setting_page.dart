@@ -452,7 +452,6 @@ import 'package:locate_your_dentist/common_widgets/common-alertdialog.dart';
 import 'package:locate_your_dentist/modules/auth/login_screen/login_controller.dart';
 import 'package:locate_your_dentist/modules/dashboard/jobController.dart';
 import '../../common_widgets/common_bottom_navigation.dart';
-import '../../common_widgets/common_textstyles.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:locate_your_dentist/common_widgets/color_code.dart';
 
